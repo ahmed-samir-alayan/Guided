@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/cover.png" alt="Reason Before Build — Many possibilities. One deliberate change. Made by Eng. Ahmed Samir." width="100%">
+  <a href="docs/assets/cover.png"><img src="docs/assets/cover.webp" alt="Reason Before Build — Many possibilities. One deliberate change. Made by Eng. Ahmed Samir." width="100%"></a>
 </p>
 
 <p align="center">

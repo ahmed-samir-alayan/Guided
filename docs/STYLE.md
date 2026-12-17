@@ -16,7 +16,8 @@ The GitHub README body retains GitHub's normal typography. A generic artwork lab
 
 ## Files and reproduction
 
-- `docs/assets/cover.png`: original 1774 × 887 cover, used in the README.
+- `docs/assets/cover.webp` — 1774 × 887 cover optimized for the README.
+- `docs/assets/cover.png` — original cover, available by clicking the README banner.
 - `docs/assets/social-preview.jpg`: 1280 × 640 export under 1 MB, for GitHub's social-preview upload.
 - [artwork-prompt.md](assets/artwork-prompt.md): the exact prompt used with the built-in imagegen tool.
 
