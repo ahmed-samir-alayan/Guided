@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="examples/README.md">Examples</a> · <a href="examples/behavior-checks.md">Behavior checks</a> · <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="examples/README.md">Examples</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 ---
@@ -38,7 +38,7 @@ These are instructions for an agent, rather than an enforcement mechanism. Resul
 
 ## Install
 
-The installable folder follows the open [Agent Skills format](https://agentskills.io/specification), which is supported by products including Codex, GitHub Copilot CLI, and Cursor. The same core files can be used where the format is supported, but installation paths and discovery features vary by host. Start with the [installation guide](docs/INSTALLATION.md) for locations documented by each host.
+The installable folder follows the open [Agent Skills format](https://agentskills.io/specification). Copy the whole [reason-before-build folder](skills/reason-before-build) into the skill directory documented by your agent. Keep `SKILL.md` directly inside `reason-before-build/` with its supporting files.
 
 Already have a skill called `reason-before-build`? Compare it first and choose which copy to keep. The installer or a manual copy should never silently replace your existing version.
 
@@ -80,15 +80,13 @@ The skill preserves the requested delivery stage: review, plan, UI preview, or f
 
 Project context stays inside the repository. Review-only tasks do not write context files. The skill does not grant permission to publish, deploy, push, change accounts, or edit global settings.
 
-The installable core follows the open Agent Skills format: `SKILL.md` plus focused supporting files. `agents/openai.yaml` is an optional Codex metadata adapter; other hosts can ignore it. Host-specific discovery and invocation differ, and behavior has not been independently evaluated across agents.
-
 ## Inside the repository
 
 ```text
 skills/reason-before-build/
 ├── SKILL.md                        Core instructions and trigger description
 ├── LICENSE                         MIT license included with the skill
-├── agents/openai.yaml              Optional Codex metadata adapter
+├── agents/                        Optional host metadata
 ├── references/
 │   ├── data-consistency.md         Shared measures and coherent demo fixtures
 │   └── project-context.md          Durable repository context rules
@@ -97,7 +95,7 @@ skills/reason-before-build/
     └── project-context.template.md Optional context starting point
 ```
 
-Read the [example prompts](examples/README.md), [behavior scenarios](examples/behavior-checks.md), [preparation checks](docs/VALIDATION.md), and [maintenance notes](docs/MAINTAINING.md) to understand the intended behavior and review future changes.
+Read the [example prompts](examples/README.md) for common requests or the [maintenance notes](docs/MAINTAINING.md) if you’re updating the skill.
 
 The [Nocturne visual style](docs/STYLE.md) records the palette, artwork treatment, and reproduction notes for this repository.
 
