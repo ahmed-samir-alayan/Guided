@@ -15,3 +15,11 @@ Only these exact additional texts are permitted:
 "One deliberate change."
 
 All text must be spelled exactly, easy to read, and clearly separated; no overlapping text, no duplicate name or GitHub handle. Do not add a platform name, logo, or product-specific invocation syntax. Use reference palette cohesively across the whole cover rather than tinting the previous layout. Preserve a professional, unique, memorable visual identity that could support future related skill covers.
+
+## Guided Build title update
+
+The Guided Build edition used the prior cover as the image reference:
+
+> Edit this exact graphic for a GitHub skill rebrand. Only change its left-side large lettering: replace the three-line title 'Reason before build' with the exact two words 'Guided Build' on two lines. 'Guided' on first line in majestic sharp ivory high-contrast editorial serif, 'Build' on second line in matching italic ivory high-contrast editorial serif. Balance the two lines in original title's footprint. Keep top-left A SKILL and byline By Eng. Ahmed Samir exactly, and preserve the right half (exact Many possibilities. and One deliberate change., luminous branches and peach end, paint composition and color). Preserve the 2:1 wide panorama framing of the provided source, artwork fills canvas without borders, no new text. Sharp elegant typography at GitHub README width.
+
+For the final family layout, Guided UI supplied the typography reference. The label and rule align to its upper-left inset, the ivory title takes the same first line, the second line uses lavender italic, and the author line matches its baseline. Guided Build retains its own branching-path illustration and both taglines.

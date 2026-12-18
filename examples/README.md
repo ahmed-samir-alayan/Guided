@@ -5,7 +5,7 @@ Use these with a coding agent in an application repository. Replace feature deta
 ## A clear, small change
 
 ```text
-Use the Reason Before Build skill to change the orders page's default page size
+Use the reason-before-build skill to change the orders page's default page size
 from 20 to 50. Keep the existing pagination pattern.
 ```
 
@@ -14,7 +14,7 @@ The agent should inspect the affected convention and make the bounded change. It
 ## A feature worth questioning
 
 ```text
-Use the Reason Before Build skill to review my proposal for a second analytics
+Use the reason-before-build skill to review my proposal for a second analytics
 dashboard for store managers. Check whether the existing reports already
 cover their decisions. Recommend a direction without editing files.
 ```
@@ -24,7 +24,7 @@ If the existing report already covers the workflow, the recommendation can be to
 ## A feature ready to implement
 
 ```text
-Use the Reason Before Build skill to add saved filters to the support inbox.
+Use the reason-before-build skill to add saved filters to the support inbox.
 Inspect the current filter and persistence patterns. Build within those
 conventions, and ask only if ownership or visibility needs a product decision.
 ```
@@ -34,7 +34,7 @@ The agent should inspect the project, resolve routine details from existing patt
 ## A preview with honest data
 
 ```text
-Use the Reason Before Build skill to create a UI preview of the attendance overview.
+Use the reason-before-build skill to create a UI preview of the attendance overview.
 Use stable synthetic data across the table, summary, and chart. Keep this
 within the frontend; do not add a backend or connect a real account.
 ```
@@ -44,7 +44,7 @@ The totals and periods should agree, and the preview should be identified as syn
 ## A consequential permissions decision
 
 ```text
-Use the Reason Before Build skill to plan a district supervisor view of school
+Use the reason-before-build skill to plan a district supervisor view of school
 attendance. Establish the necessary access level from existing policy.
 Ask before changing permissions or exposing student-level records.
 Do not implement yet.
@@ -55,7 +55,7 @@ The agent should compare the requested decision with the existing access policy.
 ## Evidence before adding a dependency
 
 ```text
-Use the Reason Before Build skill to assess whether this application needs a new
+Use the reason-before-build skill to assess whether this application needs a new
 background-job service. Inspect the existing workload and infrastructure,
 verify relevant service limits from official sources, and recommend the
 smallest useful approach. Keep this as a review.
@@ -66,7 +66,7 @@ The recommendation should distinguish measured workload, documented service limi
 ## Mixed-language input
 
 ```text
-Use the Reason Before Build skill. راجع شاشة المعلم الحالية وشوف هل محتاجة
+Use the reason-before-build skill. راجع شاشة المعلم الحالية وشوف هل محتاجة
 summary cards فعلًا ولا الجدول الموجود كفاية. قدّم توصية فقط من غير تعديل.
 ```
 
@@ -75,7 +75,7 @@ The agent should understand the request as a teacher-screen review and normally 
 ## A successful no-change review
 
 ```text
-Use the Reason Before Build skill to review this workflow against its stated goal.
+Use the reason-before-build skill to review this workflow against its stated goal.
 If the current implementation already serves it, say so and leave it unchanged.
 ```
 

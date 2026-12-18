@@ -14,12 +14,16 @@ The title uses custom generated high-contrast editorial serif lettering. Support
 
 The GitHub README body retains GitHub's normal typography. A generic artwork label does not establish compatibility with agent hosts beyond those described in the installation guide.
 
+## Guided family layout
+
+Use Guided UI as the layout reference for the shared identity. Align the **A SKILL** label and its rule near the upper left, set **Guided** in ivory and the skill name in lavender italic, and place the author below the title once. Keep those positions proportional across sizes. Use the right side for an illustration of the individual skill's job.
+
 ## Files and reproduction
 
 - `docs/assets/cover.webp` — 1774 × 887 cover optimized for the README.
 - `docs/assets/cover.png` — original cover, available by clicking the README banner.
 - `docs/assets/social-preview.jpg`: 1280 × 640 export under 1 MB, for GitHub's social-preview upload.
-- [artwork-prompt.md](assets/artwork-prompt.md): the exact prompt used with the built-in imagegen tool.
+- [artwork-prompt.md](assets/artwork-prompt.md): the original artwork prompt and the layout changes used for this edition.
 
 The profile image was a palette and mood reference and is not bundled in the public package. Reproduction requires an appropriate reference image and a generation tool; the same prompt does not guarantee an identical result.
 

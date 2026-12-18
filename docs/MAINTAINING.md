@@ -2,7 +2,7 @@
 
 ## Package contract
 
-- Repository: `ahmed-samir-alayan/Reason-Before-Build`.
+- Repository: `ahmed-samir-alayan/Guided-Build`.
 - Installable directory: `skills/reason-before-build`.
 - Skill name: `reason-before-build`; host-specific invocation syntax varies.
 - Author credit: **Eng. Ahmed Samir**.
@@ -12,7 +12,7 @@
 
 The supplied skill is the source of this package. Preserve its proportional reasoning, evidence boundaries, coherent data, existing-system fit, direct execution when clear, informed-choice behavior, and durable repository context.
 
-Keep conditional detail in the two focused references. The optional templates are starting points, rather than mandatory files to create in every application. Keep repository presentation assets outside the installed skill. Optional icons are not required for installation.
+Keep conditional detail in the focused references and load each only when relevant. The optional templates are starting points, rather than mandatory files to create in every application. Keep repository presentation assets outside the installed skill. Optional icons are not required for installation.
 
 The selected cover is the Nocturne design, inspired by the author's blue profile painting. It uses midnight navy, ocean blue, teal, lavender, ivory, and a restrained peach highlight. See [visual style](STYLE.md) and its reusable palette tokens. The profile image itself is not bundled.
 

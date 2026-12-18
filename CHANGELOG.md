@@ -4,6 +4,13 @@ Record changes that affect skill behavior, installation, or compatibility. A rel
 
 ## Unreleased
 
+### Guided Build update
+
+- Rename the public project and display title to Guided Build. Keep the portable ID `reason-before-build`, its install path, and its invocation policy.
+- Carry forward the authorized deliverable and settled decisions. Keep previews, integration, and release scoped to their approved stage.
+- Trace real tasks across roles, records, and receiving views. Add targeted guidance for navigation, controls, and human review of assisted work.
+- Verify the normal user path and relevant saved state. Keep shared demo records, totals, and handoff states coherent.
+
 ### Added
 
 - Initial GitHub package for Reason Before Build by Eng. Ahmed Samir.

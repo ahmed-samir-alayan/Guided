@@ -1,6 +1,6 @@
 # Install in an AI coding agent
 
-The installable folder is `skills/reason-before-build`. Its `SKILL.md` and supporting files follow the open [Agent Skills format](https://agentskills.io/specification). The format defines a portable skill package; it does not define where every agent stores skills or how each one discovers and invokes them. Use the host's documented installation location and activation method.
+Guided Build uses the existing skill ID `reason-before-build`. The installable folder is `skills/reason-before-build`. Its `SKILL.md` and supporting files follow the open [Agent Skills format](https://agentskills.io/specification). The format defines a portable skill package; it does not define where every agent stores skills or how each one discovers and invokes them. Use the host's documented installation location and activation method.
 
 ## Host documentation
 
@@ -9,7 +9,7 @@ The installable folder is `skills/reason-before-build`. Its `SKILL.md` and suppo
 Ask Codex to install the skill from GitHub:
 
 ```text
-$skill-installer install the skill from https://github.com/ahmed-samir-alayan/Reason-Before-Build/tree/main/skills/reason-before-build
+$skill-installer install the skill from https://github.com/ahmed-samir-alayan/Guided-Build/tree/main/skills/reason-before-build
 ```
 
 Codex's [skill documentation](https://learn.chatgpt.com/docs/build-skills) describes its installer, local locations, and discovery behavior.
@@ -60,13 +60,13 @@ The optional `AGENT_SKILLS_DIR` variable lets you choose any host-supported or p
 To get the repository, clone it or use GitHub's **Code → Download ZIP**:
 
 ```sh
-git clone https://github.com/ahmed-samir-alayan/Reason-Before-Build.git
-cd Reason-Before-Build
+git clone https://github.com/ahmed-samir-alayan/Guided-Build.git
+cd Guided-Build
 ```
 
 ## Confirm discovery
 
-Use your host's skill list, reload, or selector to confirm **Reason Before Build** is available. Invocation syntax and automatic selection vary by host. If it does not appear, check the documented location, exact `SKILL.md` filename, folder nesting, and whether another skill with the same name is installed.
+Use your host's skill list, reload, or selector to confirm **Guided Build** or `reason-before-build` is available. Invocation syntax and automatic selection vary by host. If it does not appear, check the documented location, exact `SKILL.md` filename, folder nesting, and whether another skill with the same name is installed.
 
 The optional [AGENTS.md snippet](../skills/reason-before-build/assets/AGENTS.md.snippet) can be added to a project's `AGENTS.md` when the host reads that file. Otherwise, use the host's project-instruction mechanism. Preserve existing project instructions; this addition is not required for explicit skill use.
 

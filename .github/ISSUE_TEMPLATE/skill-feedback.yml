@@ -16,7 +16,7 @@ body:
     id: expected
     attributes:
       label: Expected behavior
-      description: What useful action should Codex have taken?
+      description: What useful action should the agent have taken?
     validations:
       required: true
   - type: textarea
@@ -30,4 +30,4 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Codex version, model if known, operating system, and skill commit or release.
+      description: Agent and version, model if known, operating system, and skill commit or release.

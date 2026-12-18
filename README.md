@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="docs/assets/cover.png"><img src="docs/assets/cover.webp" alt="Reason Before Build — Many possibilities. One deliberate change. Made by Eng. Ahmed Samir." width="100%"></a>
+  <a href="docs/assets/cover.png"><img src="docs/assets/cover.webp" alt="Guided Build — Many possibilities. One deliberate change. Made by Eng. Ahmed Samir." width="100%"></a>
 </p>
 
 <p align="center">
-  <strong>Evidence-led decisions for AI coding agents.</strong><br>
+  <strong>Guide your coding agent from the first decision to a verified change.</strong><br>
   Made by <a href="https://github.com/ahmed-samir-alayan">Eng. Ahmed Samir</a>
 </p>
 
@@ -19,7 +19,9 @@
 
 ---
 
-A request like “add a dashboard” leaves real decisions open: who uses it, what they need to decide, which data exists, and whether the application already solves the problem. This skill helps a coding agent resolve those questions before turning them into code.
+**Guided Build**, formerly **Reason Before Build**, helps coding agents decide what a change needs, fit it into the existing app, and check that it works where people use it. It’s part of the Guided family alongside [Guided UI](https://github.com/ahmed-samir-alayan/Guided-UI).
+
+A request like “add an approval step” leaves important questions open. Who can approve, which record changes, and what does the next person see? Guided Build follows that task through the app and checks the result from the normal entry point.
 
 When the direction is clear, it moves straight into the authorized work. Small changes stay small. A review may correctly end with no change.
 
@@ -30,7 +32,9 @@ When the direction is clear, it moves straight into the authorized work. Small c
 | A new feature or screen | Establish the user need and inspect the connected workflow before building. |
 | Another card, chart, or tab | Check its purpose and reuse existing capabilities where they fit. |
 | An important tradeoff | Use evidence, explain the concern once, and ask about unresolved material choices. |
-| Demo data across screens | Keep one stable synthetic scenario; reconcile records, totals, filters, and rates. |
+| Demo data across screens | Use one coherent scenario to verify the demo from its starting state through completion. |
+| A workflow crosses roles | Check who can act, what changes, who receives it, and what they can do next. |
+| A fix behaves differently for a user | Check their actual route, role, running version, and saved state. |
 | A clear implementation request | Follow the existing architecture and design system, then execute directly. |
 | A durable project decision changes | Update the repository's existing context in the smallest useful way. |
 
@@ -40,7 +44,7 @@ These are instructions for an agent, rather than an enforcement mechanism. Resul
 
 The installable folder follows the open [Agent Skills format](https://agentskills.io/specification). Copy the whole [reason-before-build folder](skills/reason-before-build) into the skill directory documented by your agent. Keep `SKILL.md` directly inside `reason-before-build/` with its supporting files.
 
-Already have a skill called `reason-before-build`? Compare it first and choose which copy to keep. The installer or a manual copy should never silently replace your existing version.
+The skill still uses the ID `reason-before-build` for existing installations and calls such as `$reason-before-build`. If you already have it installed, follow the update steps in the installation guide.
 
 See the [installation guide](docs/INSTALLATION.md) for project-only installation, manual setup, updates, and removal. There is no package manager dependency, API key, MCP server, or bundled executable required by this skill.
 
@@ -49,7 +53,7 @@ See the [installation guide](docs/INSTALLATION.md) for project-only installation
 Open your application project in a coding agent that supports Agent Skills and describe the task:
 
 ```text
-Use the Reason Before Build skill to assess and implement a saved-search feature.
+Use the reason-before-build skill to assess and implement a saved-search feature.
 Inspect the existing search flow, reuse the current design system, and
 ask only about decisions that materially affect scope or user behavior.
 ```
@@ -57,7 +61,7 @@ ask only about decisions that materially affect scope or user behavior.
 For analysis without edits:
 
 ```text
-Use the Reason Before Build skill to review this proposed admin dashboard.
+Use the reason-before-build skill to review this proposed admin dashboard.
 Explain what should be built, reused, deferred, or left unchanged.
 Do not edit files.
 ```
@@ -89,7 +93,8 @@ skills/reason-before-build/
 ├── agents/                        Optional host metadata
 ├── references/
 │   ├── data-consistency.md         Shared measures and coherent demo fixtures
-│   └── project-context.md          Durable repository context rules
+│   ├── project-context.md          Durable repository context rules
+│   └── workflow-verification.md    Handoffs, controls, and assisted workflows
 └── assets/
     ├── AGENTS.md.snippet           Optional project guidance
     └── project-context.template.md Optional context starting point
