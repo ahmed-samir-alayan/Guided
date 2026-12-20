@@ -103,7 +103,11 @@ The [Nocturne visual style](docs/STYLE.md) records the palette, artwork treatmen
 
 ## Guided family
 
-[Guided UI](https://github.com/ahmed-samir-alayan/Guided-UI) · [Guided Decisions](https://github.com/ahmed-samir-alayan/Guided-Decisions)
+Guided is a family of reusable guidelines for AI agents. Each skill teaches the agent what to inspect, how to handle the task, and how to check its result.
+
+- **Guided Build** — Evaluate and verify application changes.
+- [Guided UI](https://github.com/ahmed-samir-alayan/Guided-UI) — Build walkthroughs that help people use a product.
+- [Guided Decisions](https://github.com/ahmed-samir-alayan/Guided-Decisions) — Compare options and make evidence-backed recommendations.
 
 ## Author and license
 
