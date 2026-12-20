@@ -4,6 +4,8 @@ Record changes that affect skill behavior, installation, or compatibility. A rel
 
 ## Unreleased
 
+- Apply the Ivory & Sun Gold family banner and clarify author and family links.
+
 ### Guided Build update
 
 - Rename the public project and display title to Guided Build. Keep the portable ID `reason-before-build`, its install path, and its invocation policy.

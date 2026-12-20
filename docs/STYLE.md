@@ -1,6 +1,6 @@
 # Nocturne visual style
 
-This is the selected artwork direction for this repository. It draws its palette and painted atmosphere from the author's supplied blue profile image.
+Ivory & Sun Gold is the artwork direction for the Guided family. It draws its palette and painted atmosphere from the author's supplied blue profile image.
 
 ## Palette and material
 
@@ -16,7 +16,7 @@ The GitHub README body retains GitHub's normal typography. A generic artwork lab
 
 ## Guided family layout
 
-Use Guided UI as the layout reference for the shared identity. Align the **A SKILL** label and its rule near the upper left, set **Guided** in ivory and the skill name in lavender italic, and place the author below the title once. Keep those positions proportional across sizes. Use the right side for an illustration of the individual skill's job.
+Use Guided UI as the layout reference for the shared identity. Align the **A SKILL** label and its rule near the upper left, set **Guided** in ivory and the skill name in italic sunset gold, and place the author below the title once. Keep those positions proportional across sizes. Use the right side for an illustration of the individual skill's job.
 
 ## Files and reproduction
 

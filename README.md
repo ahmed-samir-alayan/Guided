@@ -2,16 +2,9 @@
   <a href="docs/assets/cover.png"><img src="docs/assets/cover.webp" alt="Guided Build — Many possibilities. One deliberate change. Made by Eng. Ahmed Samir." width="100%"></a>
 </p>
 
-<p align="center">
-  <strong>Guide your coding agent from the first decision to a verified change.</strong><br>
-  Made by <a href="https://github.com/ahmed-samir-alayan">Eng. Ahmed Samir</a>
-</p>
+<h1 align="center">Guided Build</h1>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6B86A9?style=flat-square&amp;labelColor=05141F&amp;color=6B86A9" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/format-Agent_Skills-6B86A9?style=flat-square&amp;labelColor=05141F&amp;color=6B86A9" alt="Agent Skills format">
-  <img src="https://img.shields.io/badge/runtime-instructions_only-6B86A9?style=flat-square&amp;labelColor=05141F&amp;color=6B86A9" alt="Instruction-only skill">
-</p>
+<p align="center"><strong>Guide your coding agent from the first decision to a verified change.</strong></p>
 
 <p align="center">
   <a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="examples/README.md">Examples</a> · <a href="CONTRIBUTING.md">Contribute</a>
@@ -19,7 +12,7 @@
 
 ---
 
-**Guided Build**, formerly **Reason Before Build**, helps coding agents decide what a change needs, fit it into the existing app, and check that it works where people use it. It’s part of the Guided family alongside [Guided UI](https://github.com/ahmed-samir-alayan/Guided-UI).
+**Guided Build**, formerly **Reason Before Build**, helps coding agents decide what a change needs, fit it into the existing app, and check that it works where people use it.
 
 A request like “add an approval step” leaves important questions open. Who can approve, which record changes, and what does the next person see? Guided Build follows that task through the app and checks the result from the normal entry point.
 
@@ -103,6 +96,10 @@ skills/reason-before-build/
 Read the [example prompts](examples/README.md) for common requests or the [maintenance notes](docs/MAINTAINING.md) if you’re updating the skill.
 
 The [Nocturne visual style](docs/STYLE.md) records the palette, artwork treatment, and reproduction notes for this repository.
+
+## Guided family
+
+[Guided UI](https://github.com/ahmed-samir-alayan/Guided-UI) · [Guided Decisions](https://github.com/ahmed-samir-alayan/Guided-Decisions)
 
 ## Author and license
 
