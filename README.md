@@ -14,9 +14,9 @@
 
 **Guided Build**, formerly **Reason Before Build**, helps coding agents decide what a change needs, fit it into the existing app, and check that it works where people use it.
 
-A request like “add an approval step” leaves important questions open. Who can approve, which record changes, and what does the next person see? Guided Build follows that task through the app and checks the result from the normal entry point.
+Tell the agent what you want to achieve, who needs it, and whether you want a review, a plan, or an implementation. It checks the project for relevant behavior and conventions, then scales its work to the size and risk of the request.
 
-When the direction is clear, it moves straight into the authorized work. Small changes stay small. A review may correctly end with no change.
+Use it for frontend, backend, mobile, or workflows that span multiple parts of an app. When the direction is clear, the agent can move straight into the approved work. A review can end with a recommendation to reuse an existing feature or leave the workflow as it is.
 
 ## What changes in your workflow
 
@@ -31,7 +31,11 @@ When the direction is clear, it moves straight into the authorized work. Small c
 | A clear implementation request | Follow the existing architecture and design system, then execute directly. |
 | A durable project decision changes | Update the repository's existing context in the smallest useful way. |
 
-These are instructions for an agent, rather than an enforcement mechanism. Results still depend on the model, project context, available tools, and your review.
+## Example workflow
+
+Suppose you ask for an approval step on expense claims. The agent checks how claims are submitted today, who can approve them, and whether an existing review queue can handle the job. If the approval policy is still open, the agent identifies the decision you need to make. Once you approve implementation, it follows a claim from the employee’s normal entry point through review and checks what both roles see afterward.
+
+For a targeted fix, such as a total that looks wrong only in an existing session, the agent can go straight to the affected screen and check the saved records that explain the difference. A useful handoff tells you what changed, which workflow was exercised, and which checks still depend on access or data.
 
 ## Install
 
@@ -105,4 +109,6 @@ The [Nocturne visual style](docs/STYLE.md) records the palette, artwork treatmen
 
 Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan).
 
-Licensed under the [MIT License](LICENSE). If it improves your workflow, a GitHub star helps others discover it. Useful feedback includes the prompt, relevant project context, and what the agent did differently from what you expected.
+Licensed under the [MIT License](LICENSE).
+
+If it improves your workflow, a GitHub star helps others discover it.
