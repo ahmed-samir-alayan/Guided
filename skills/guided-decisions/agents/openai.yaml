@@ -1,0 +1,12 @@
+interface:
+  display_name: Guided Decisions
+  short_description: Test claims and decisions against evidence
+  default_prompt: "Use $guided-decisions to evaluate my options, explain the evidence, and recommend the next step."
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - atlas

@@ -1,0 +1,8 @@
+# Usable deliverables
+
+1. Identify each item the user asked for and who will use it. Include the actual wording, brief, decision, calculation, or file they asked for.
+2. Read each item on its own. Name the event, project, or request it belongs to when the recipient could lack that context. Put the decision, binding facts, deadline, action, relevant fallback, and completion check where the intended reader needs them. For an outbound message, ask explicitly for the response that could unblock the goal. Keep private rationale in the surrounding answer.
+3. If a condition blocks the preferred path, check for a materially different viable route. If the requested wording assumes the blocked path is approved or a claim is verified, give an accurate draft that the intended reader can act on. Include the decisive evidence and the next decision or verification in the draft itself when they matter to that reader. State what can proceed now, who can approve an exception or revised terms, and what would make that route valid. Write the actionable request into the outgoing message when the user asks for one.
+4. Check that figures, dates, permission, and status agree across the items. Respect copy-ready formatting, length, and language. Add the missing detail in place and stop when each item can do its job.
+
+Example: A simulated funding offer has a cash shortfall and a deadline to acknowledge receipt. Recommend an authorized receipt-only route. In the draft to the officer, ask both for instructions to acknowledge receipt and whether revised terms are available in writing if that would preserve the underlying opportunity. Give the internal reader the current funding status and the one outstanding condition.

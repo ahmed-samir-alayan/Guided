@@ -2,7 +2,7 @@
 
 ## Package contract
 
-- Repository: `ahmed-samir-alayan/Guided-Build`.
+- Repository: `ahmed-samir-alayan/Guided`.
 - Installable directory: `skills/reason-before-build`.
 - Skill name: `reason-before-build`; host-specific invocation syntax varies.
 - Author credit: **Eng. Ahmed Samir**.

@@ -9,7 +9,7 @@ Guided Build uses the existing skill ID `reason-before-build`. The installable f
 Ask Codex to install the skill from GitHub:
 
 ```text
-$skill-installer install the skill from https://github.com/ahmed-samir-alayan/Guided-Build/tree/main/skills/reason-before-build
+$skill-installer install the skill from https://github.com/ahmed-samir-alayan/Guided/tree/main/skills/reason-before-build
 ```
 
 Codex's [skill documentation](https://learn.chatgpt.com/docs/build-skills) describes its installer, local locations, and discovery behavior.
@@ -60,8 +60,8 @@ The optional `AGENT_SKILLS_DIR` variable lets you choose any host-supported or p
 To get the repository, clone it or use GitHub's **Code → Download ZIP**:
 
 ```sh
-git clone https://github.com/ahmed-samir-alayan/Guided-Build.git
-cd Guided-Build
+git clone https://github.com/ahmed-samir-alayan/Guided.git
+cd Guided
 ```
 
 ## Confirm discovery
