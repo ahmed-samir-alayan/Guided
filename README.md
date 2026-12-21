@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/sunbreak-moving-crests.gif" alt="Sunbreak · Moving crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling wave crests." width="100%">
+  <a href="docs/assets/sunbreak-moving-crests.gif"><img src="docs/assets/sunbreak-moving-crests.webp" alt="Sunbreak · Moving crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling wave crests." width="100%"></a>
 </p>
 
 # Guided
