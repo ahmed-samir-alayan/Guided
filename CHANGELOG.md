@@ -1,12 +1,16 @@
 # Changelog
 
-Record changes that affect skill behavior, installation, or compatibility. A release date is added only when a version is published.
+Record changes that affect skill behavior, installation, or compatibility.
 
-## Unreleased
+## 1.0.0 (2026-12-22)
+
+- Bring Guided Build, Guided UI, and Guided Decisions together in one collection, with individual setup guides, examples, and author and license information.
+- Offer a skills-only ZIP for manual installation and exclude the animated hero files from GitHub's source archive. The animated README hero and individual skill banners remain available on GitHub.
+- Add collection-wide guidance for contributions and future releases.
+
+## Earlier Guided Build changes
 
 - Apply the Ivory & Sun Gold family banner and clarify author and family links.
-
-### Guided Build update
 
 - Rename the public project and display title to Guided Build. Keep the portable ID `reason-before-build`, its install path, and its invocation policy.
 - Carry forward the authorized deliverable and settled decisions. Keep previews, integration, and release scoped to their approved stage.
@@ -33,5 +37,3 @@ Record changes that affect skill behavior, installation, or compatibility. A rel
 - Research guidance that preserves user instructions, source attribution, and private project information.
 - Challenge guidance that continues independent work and respects settled decisions.
 - Cleanup guidance that stays within the authorized change.
-
-No published release is claimed by this entry.

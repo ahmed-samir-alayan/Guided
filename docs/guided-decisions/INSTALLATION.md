@@ -14,7 +14,7 @@ See [Build skills](https://learn.chatgpt.com/docs/build-skills) for installation
 
 ## Manual copy
 
-From the root of a downloaded or cloned copy, run:
+Extract the [skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip) or clone the repository. From the directory containing `skills/`, run:
 
 ```sh
 (

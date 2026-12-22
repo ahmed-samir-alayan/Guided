@@ -12,9 +12,9 @@
 
 ---
 
-Guided UI gives your coding agent a workflow for designing, building, and checking in-app guidance. Point it at a screen or task and describe the audience. The agent maps the real controls and states, then builds a walkthrough people can start, leave, and revisit.
+Guided UI helps your agent build a walkthrough into your product. Point it at a screen or task and describe who needs help. The agent maps the real controls and states, then uses your existing components and styles to build a guide people can start, leave, and revisit.
 
-Guided UI is an [Agent Skill](https://agentskills.io/specification) that helps you build walkthroughs into your product. Whether you’re working on a web app, mobile app, desktop tool, or browser extension, the guide uses your existing components, styles, and controls. Users can find their way around and learn a real task as they do it.
+Use it for a web app, mobile app, desktop tool, or browser extension. A walkthrough can teach a first task, show users where a feature moved, or help them complete a workflow with several steps.
 
 ## Choose the right depth
 

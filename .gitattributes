@@ -5,3 +5,7 @@
 *.svg text eol=lf
 *.snippet text eol=lf
 *.png binary
+
+# README artwork is served from GitHub. Keep source downloads lightweight.
+/docs/assets/sunbreak-moving-crests*.gif export-ignore
+/docs/assets/sunbreak-moving-crests*.webp export-ignore

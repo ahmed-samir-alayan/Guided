@@ -57,7 +57,7 @@ From a downloaded or cloned repository, run this on macOS, Linux, or another POS
 
 The optional `AGENT_SKILLS_DIR` variable lets you choose any host-supported or project-only parent folder. On Windows, use your file manager to copy the skill folder into the destination documented by your host.
 
-To get the repository, clone it or use GitHub's **Code → Download ZIP**:
+For manual setup, extract the [skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip) and run the copy command from the directory containing `skills/`. To get the source documentation and examples too, use GitHub's **Code → Download ZIP** or clone the repository:
 
 ```sh
 git clone https://github.com/ahmed-samir-alayan/Guided.git

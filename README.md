@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="docs/assets/sunbreak-moving-crests-hd.gif"><img src="docs/assets/sunbreak-moving-crests-hd.webp" alt="Sunbreak · Moving crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling wave crests." width="100%"></a>
+  <a href="https://github.com/ahmed-samir-alayan/Guided/raw/refs/heads/main/docs/assets/sunbreak-moving-crests-hd.gif"><img src="https://github.com/ahmed-samir-alayan/Guided/raw/refs/heads/main/docs/assets/sunbreak-moving-crests-hd.webp" alt="Sunbreak · Moving crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling wave crests." width="100%"></a>
 </p>
 
 # Guided
@@ -18,10 +18,12 @@ Guided is a collection of reusable skills for AI agents. They give agents a prac
 
 ## Get started
 
-1. Open a skill page and follow its setup guide for your agent.
+1. Open a skill page and follow its setup guide for your agent. For manual setup, [download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip), unzip it, and copy the skill folder you want.
 2. Use the skill by name in a real project request. Each page includes example prompts you can adapt.
 
 The skills follow the [Agent Skills format](https://agentskills.io/specification). Install the ones you need using your agent’s documented skill directory and discovery method.
+
+Use **Code → Download ZIP** if you also want the source documentation and examples.
 
 ## More to come
 

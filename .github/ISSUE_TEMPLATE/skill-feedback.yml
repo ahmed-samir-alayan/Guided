@@ -5,6 +5,13 @@ body:
   - type: markdown
     attributes:
       value: Please remove secrets, personal records, and private repository details from all examples.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Name the skill and include its version or commit if known.
+    validations:
+      required: true
   - type: textarea
     id: prompt
     attributes:
@@ -30,4 +37,4 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Agent and version, model if known, operating system, and skill commit or release.
+      description: Agent and version, model if known, and operating system.
