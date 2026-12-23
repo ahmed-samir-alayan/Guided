@@ -1,5 +1,5 @@
 ---
-name: guided-ui
+name: guided-tour
 description: Build, design, or fix in-app UI tours, spotlights, coach marks, and interactive walkthroughs for a dashboard tab, workflow, app screen, or browser extension popup, settings page, or side panel. Use for a quick overview, a task guide, a deep tour, or a review of an existing guide.
 license: MIT
 metadata:

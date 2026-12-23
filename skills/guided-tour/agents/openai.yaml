@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guided Tour"
+  short_description: "Build and verify consistent in-app walkthroughs"
+  default_prompt: "Use $guided-tour to add an opt-in guide to the current app surface. Use the app’s existing UI patterns and verify the actual flow."

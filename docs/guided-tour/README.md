@@ -38,7 +38,7 @@ The same approach fits a browser extension’s popup or side panel, a mobile set
 
 ## Install
 
-Copy the whole [guided-ui folder](../../skills/guided-ui) into the skill directory documented by your agent. Keep `SKILL.md` directly inside `guided-ui/` with its supporting files.
+Copy the whole [guided-tour folder](../../skills/guided-tour) into the skill directory documented by your agent. Keep `SKILL.md` directly inside `guided-tour/` with its supporting files.
 
 Pick a coding agent that supports Agent Skills and can access your project. See the [installation guide](INSTALLATION.md) for copy and setup options.
 
@@ -67,6 +67,6 @@ Guided is a family of reusable guidelines for AI agents. Each skill teaches the 
 
 Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan).
 
-Licensed under the [MIT License](../../skills/guided-ui/LICENSE).
+Licensed under the [MIT License](../../skills/guided-tour/LICENSE).
 
 If it improves your workflow, a GitHub star helps others discover it.

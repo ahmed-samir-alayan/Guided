@@ -1,5 +1,9 @@
 # Changelog
 
+## Guided collection 1.1.0
+
+- Align the package, examples, and documentation paths with the Guided Tour name. Install and invoke the skill as `guided-tour`.
+
 ## Guided collection 1.0.1
 
 - Rename the public skill title to Guided Tour. Existing install paths and the `guided-ui` ID continue to work.

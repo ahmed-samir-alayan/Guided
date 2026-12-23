@@ -108,7 +108,7 @@ The [Nocturne visual style](../STYLE.md) records the palette, artwork treatment,
 Guided is a family of reusable guidelines for AI agents. Each skill teaches the agent what to inspect, how to handle the task, and how to check its result.
 
 - **Guided Build** — Evaluate and verify application changes.
-- [Guided Tour](../guided-ui/README.md) — Build walkthroughs that help people use a product.
+- [Guided Tour](../guided-tour/README.md) — Build walkthroughs that help people use a product.
 - [Guided Decisions](../guided-decisions/README.md) — Compare options and make evidence-backed recommendations.
 
 ## Author and license

@@ -2,6 +2,10 @@
 
 Record changes that affect skill behavior, installation, or compatibility.
 
+## 1.1.0
+
+- Use `guided-tour` as the skill ID, install folder, and documentation path for Guided Tour.
+
 ## 1.0.1 (2026-12-23)
 
 - Rename Guided UI to Guided Tour across the skill and its documentation. Keep the `guided-ui` package ID and existing links for compatibility.

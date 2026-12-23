@@ -8,13 +8,13 @@
 - Credit **Eng. Ahmed Samir** consistently and keep any upstream notices with the package they cover.
 - Keep core instructions portable and place optional host-specific settings in that skill’s adapter. Document any optional helpers or dependencies in that skill’s page.
 
-Guided Build keeps the original portable ID `reason-before-build`. Guided Tour keeps the portable ID `guided-ui` and the existing documentation URLs. Guided Decisions uses `guided-decisions`. Keep conditional detail in focused references and keep presentation artwork outside the installed packages. See the [visual style](STYLE.md) for the family palette.
+Guided Build keeps the original portable ID `reason-before-build`. Guided Tour uses `guided-tour` for its package ID and documentation directory. Guided Decisions uses `guided-decisions`. Keep conditional detail in focused references and keep presentation artwork outside the installed packages. See the [visual style](STYLE.md) for the family palette.
 
 ## Review changes
 
 Validate the required format and naming rules using the [Agent Skills specification](https://agentskills.io/specification) and its `skills-ref` validator when available. The optional Codex `skill-creator` validator can check that host's metadata too. Also inspect activation boundaries, read-only behavior, relative links, and metadata assets manually. Do not hardcode the maintainer's private installation paths into public instructions.
 
-Use the [Guided Build behavior checks](../examples/behavior-checks.md), [Guided Tour examples](guided-ui/examples/README.md), or [Guided Decisions examples](guided-decisions/examples/README.md) as appropriate. Record actual results when performed. Test installation, discovery, and behavior in a disposable project for each host before claiming compatibility with that host.
+Use the [Guided Build behavior checks](../examples/behavior-checks.md), [Guided Tour examples](guided-tour/examples/README.md), or [Guided Decisions examples](guided-decisions/examples/README.md) as appropriate. Record actual results when performed. Test installation, discovery, and behavior in a disposable project for each host before claiming compatibility with that host.
 
 Run the checks relevant to the change. Guided Decisions includes an optional Python helper whose input and output can be tested independently.
 
