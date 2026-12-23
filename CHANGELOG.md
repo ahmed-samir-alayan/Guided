@@ -2,6 +2,10 @@
 
 Record changes that affect skill behavior, installation, or compatibility.
 
+## 1.0.1 (2026-12-23)
+
+- Rename Guided UI to Guided Tour across the skill and its documentation. Keep the `guided-ui` package ID and existing links for compatibility.
+
 ## 1.0.0 (2026-12-22)
 
 - Bring Guided Build, Guided UI, and Guided Decisions together in one collection, with individual setup guides, examples, and author and license information.

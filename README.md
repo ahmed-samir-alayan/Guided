@@ -13,7 +13,7 @@ Guided is a collection of reusable skills for AI agents. They give agents a prac
 | Skill | Use it when | Setup |
 | --- | --- | --- |
 | [Guided Build](docs/guided-build/README.md) | You want to shape a change around an existing application, then verify it where people will use it. | [Install](docs/INSTALLATION.md) |
-| [Guided UI](docs/guided-ui/README.md) | You want to build an in-product walkthrough that uses your existing components and teaches a real task. | [Install](docs/guided-ui/INSTALLATION.md) |
+| [Guided Tour](docs/guided-ui/README.md) | You want to build an in-product walkthrough that uses your existing components and teaches a real task. | [Install](docs/guided-ui/INSTALLATION.md) |
 | [Guided Decisions](docs/guided-decisions/README.md) | You need to compare options, weigh the evidence, and make a recommendation people can act on. | [Install](docs/guided-decisions/INSTALLATION.md) |
 
 ## Get started

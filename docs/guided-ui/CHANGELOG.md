@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## Guided collection 1.0.1
+
+- Rename the public skill title to Guided Tour. Existing install paths and the `guided-ui` ID continue to work.
+
+## Earlier updates
 
 - Apply the Ivory & Sun Gold family banner and clarify author and family links.
 

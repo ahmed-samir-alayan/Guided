@@ -16,7 +16,7 @@ The GitHub README body retains GitHub's normal typography. A generic artwork lab
 
 ## Guided family layout
 
-Use Guided UI as the layout reference for the shared identity. Align the **A SKILL** label and its rule near the upper left, set **Guided** in ivory and the skill name in italic sunset gold, and place the author below the title once. Keep those positions proportional across sizes. Use the right side for an illustration of the individual skill's job.
+Use Guided Tour as the layout reference for the shared identity. Align the **A SKILL** label and its rule near the upper left, set **Guided** in ivory and the skill name in italic sunset gold, and place the author below the title once. Keep those positions proportional across sizes. Use the right side for an illustration of the individual skill's job.
 
 ## Files and reproduction
 

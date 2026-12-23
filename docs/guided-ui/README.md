@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="assets/cover.png"><img src="assets/cover.webp" alt="Guided UI. From first step to done. A skill by Eng. Ahmed Samir." width="100%"></a>
+  <a href="assets/cover.png"><img src="assets/cover.webp" alt="Guided Tour. From first step to done. A skill by Eng. Ahmed Samir." width="100%"></a>
 </p>
 
-<h1 align="center">Guided UI</h1>
+<h1 align="center">Guided Tour</h1>
 
 <p align="center"><strong>Help people learn your app while they use it.</strong></p>
 
@@ -12,7 +12,7 @@
 
 ---
 
-Guided UI helps your agent build a walkthrough into your product. Point it at a screen or task and describe who needs help. The agent maps the real controls and states, then uses your existing components and styles to build a guide people can start, leave, and revisit.
+Guided Tour helps your agent build a walkthrough into your product. Point it at a screen or task and describe who needs help. The agent maps the real controls and states, then uses your existing components and styles to build a guide people can start, leave, and revisit.
 
 Use it for a web app, mobile app, desktop tool, or browser extension. A walkthrough can teach a first task, show users where a feature moved, or help them complete a workflow with several steps.
 
@@ -45,13 +45,13 @@ Pick a coding agent that supports Agent Skills and can access your project. See 
 ## Quick start
 
 ```text
-Use Guided UI to guide users through creating their first saved report.
+Use Guided Tour to guide users through creating their first saved report.
 Start from the Reports screen and reuse the app's existing UI.
 Have the learner save a real draft in the test environment.
 Verify that an error leaves the draft available and success advances once.
 ```
 
-Name **Guided UI** in your prompt or choose it from your agent’s skill selector. [More example prompts](examples/README.md) cover orientation, a deep tour, and an existing-guide review.
+Name **Guided Tour** in your prompt or choose it from your agent’s skill selector. [More example prompts](examples/README.md) cover orientation, a deep tour, and an existing-guide review.
 
 ## Guided family
 
@@ -60,7 +60,7 @@ Name **Guided UI** in your prompt or choose it from your agent’s skill selecto
 Guided is a family of reusable guidelines for AI agents. Each skill teaches the agent what to inspect, how to handle the task, and how to check its result.
 
 - [Guided Build](../guided-build/README.md) — Evaluate and verify application changes.
-- **Guided UI** — Build walkthroughs that help people use a product.
+- **Guided Tour** — Build walkthroughs that help people use a product.
 - [Guided Decisions](../guided-decisions/README.md) — Compare options and make evidence-backed recommendations.
 
 ## Author and license

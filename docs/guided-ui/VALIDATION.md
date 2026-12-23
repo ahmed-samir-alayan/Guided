@@ -1,6 +1,6 @@
 # Validation
 
-Guided UI provides instructions that an agent applies to the project it can inspect and run. These checks describe the local evaluation of the initial release candidate.
+Guided Tour provides instructions that an agent applies to the project it can inspect and run. These checks describe the local evaluation of the initial release candidate.
 
 | Area | Evidence |
 | --- | --- |

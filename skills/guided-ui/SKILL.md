@@ -6,7 +6,7 @@ metadata:
   author: "Eng. Ahmed Samir"
 ---
 
-# Guided UI
+# Guided Tour
 
 Build guidance people can start, leave, and revisit on their own terms. Teach a real task or orient users in a specific part of the app. Use the app's language, controls, permissions, and design system.
 

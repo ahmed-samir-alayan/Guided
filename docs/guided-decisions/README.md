@@ -56,7 +56,7 @@ Invoke the skill explicitly by name. In Codex, use `$guided-decisions`. [More ex
 Guided is a family of reusable guidelines for AI agents. Each skill teaches the agent what to inspect, how to handle the task, and how to check its result.
 
 - [Guided Build](../guided-build/README.md) — Evaluate and verify application changes.
-- [Guided UI](../guided-ui/README.md) — Build walkthroughs that help people use a product.
+- [Guided Tour](../guided-ui/README.md) — Build walkthroughs that help people use a product.
 - **Guided Decisions** — Compare options and make evidence-backed recommendations.
 
 ## Author and license
