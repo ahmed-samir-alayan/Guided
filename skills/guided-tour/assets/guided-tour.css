@@ -1,0 +1,184 @@
+/*
+ * Guided Tour styles 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Map these to the host's own tokens on :root or .gt-layer. Fonts and direction are inherited.
+ *   --gt-bg  --gt-fg  --gt-muted  --gt-line  --gt-accent  --gt-on-accent  --gt-danger  --gt-good
+ *   --gt-radius  --gt-button-radius  --gt-shadow  --gt-scrim  --gt-ring  --gt-width  --gt-size  --gt-z
+ */
+.gt-layer, .gt-scope {
+  --_bg: var(--gt-bg, light-dark(#ffffff, #1c1f24));
+  --_fg: var(--gt-fg, light-dark(#171a1f, #f1f2f4));
+  --_muted: var(--gt-muted, color-mix(in oklab, var(--_fg) 68%, var(--_bg)));
+  --_line: var(--gt-line, color-mix(in oklab, var(--_fg) 13%, var(--_bg)));
+  --_accent: var(--gt-accent, light-dark(#1d2733, #f1f2f4));
+  --_on-accent: var(--gt-on-accent, light-dark(#ffffff, #171a1f));
+  --_danger: var(--gt-danger, light-dark(#a3261b, #ffb4a9));
+  --_good: var(--gt-good, light-dark(#0f7a4d, #7fdcae));
+  --_ring: var(--gt-ring, light-dark(#d9480f, #ffa45c));
+  --_scrim: var(--gt-scrim, light-dark(rgb(15 20 28 / 0.42), rgb(0 0 0 / 0.58)));
+  --_radius: var(--gt-radius, 14px);
+}
+.gt-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gt-z, 2147483000);
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  pointer-events: none; /* the page stays fully usable */
+}
+.gt-layer[data-gt-dim="false"] { --_scrim: transparent; }
+.gt-layer [hidden] { display: none !important; }
+.gt-progress, .gt-title, .gt-body, .gt-status { margin: 0; }
+
+/* The ring's true box, never painted. The art below is drawn from it, and moved by transform only. */
+.gt-ring { position: fixed; box-sizing: border-box; pointer-events: none; }
+.gt-spot { position: fixed; inset: 0; pointer-events: none; }
+.gt-spot > i { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.gt-shade { width: 20px; height: 20px; background: var(--_scrim); }
+.gt-line { width: 20px; height: 20px; background: var(--_ring); }
+.gt-corner {
+  --_c: 100% 100%;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle at var(--_c), transparent calc(var(--r) - var(--t) - 0.4px), var(--_ring) calc(var(--r) - var(--t) + 0.2px), var(--_ring) calc(var(--r) - 0.5px), var(--_scrim) var(--r));
+}
+.gt-corner:nth-last-child(3) { --_c: 0 100%; }
+.gt-corner:nth-last-child(2) { --_c: 0 0; }
+.gt-corner:nth-last-child(1) { --_c: 100% 0; }
+.gt-wave { position: fixed; box-sizing: border-box; border: 2px solid var(--_good); }
+
+.gt-card {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875em;
+  margin: 0;
+  inline-size: min(var(--gt-width, 21.5em), var(--gt-free-inline, 100vw));
+  max-block-size: var(--gt-free-block, 100vh);
+  padding: 1em 1.125em 1em;
+  overflow: clip;
+  border: 1px solid var(--_line);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--gt-shadow, 0 1px 1px rgb(10 14 20 / 0.06), 0 6px 14px -4px rgb(10 14 20 / 0.16), 0 24px 48px -16px rgb(10 14 20 / 0.36));
+  font-size: var(--gt-size, 1rem);
+  line-height: 1.5;
+  text-align: start;
+  pointer-events: auto;
+}
+.gt-layer[data-gt-narrow="true"] .gt-card { inline-size: var(--gt-free-inline, 100vw); }
+.gt-card:focus { outline: none; }
+.gt-card:focus-visible { outline: 2px solid color-mix(in oklab, var(--_fg) 55%, var(--_bg)); outline-offset: 2px; }
+
+/* How far along, as a hairline on the card's own top edge. The words beside it say the same. */
+.gt-track { position: absolute; inset: 0 0 auto; height: 3px; background: color-mix(in oklab, var(--_fg) 8%, transparent); }
+.gt-track > i { display: block; height: 100%; background: var(--_ring); transform: scaleX(0); transform-origin: 0 0; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+[dir="rtl"] .gt-track > i, .gt-track:dir(rtl) > i { transform-origin: 100% 0; }
+
+.gt-top, .gt-actions { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+.gt-top { justify-content: space-between; min-block-size: 1.75em; }
+.gt-progress { color: var(--_muted); font-size: 0.8125em; font-variant-numeric: tabular-nums; }
+.gt-text { min-block-size: 0; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.gt-title { font-size: 1.1875em; font-weight: 650; line-height: 1.3; letter-spacing: -0.006em; text-wrap: balance; }
+.gt-body { margin-block-start: 0.375em; color: color-mix(in oklab, var(--_fg) 86%, var(--_bg)); text-wrap: pretty; }
+.gt-status { margin-block-start: 0.75em; padding-inline-start: 0.75em; border-inline-start: 2px solid var(--_line); color: var(--_muted); font-size: 0.9375em; }
+.gt-status:empty { display: none; }
+.gt-status[data-gt-tone="busy"] { border-color: var(--_ring); }
+.gt-status[data-gt-tone="error"] { border-color: currentColor; color: var(--_danger); font-weight: 550; }
+.gt-tick { float: inline-start; margin-block-start: 0.05em; margin-inline-end: 0.5em; inline-size: 1.625em; block-size: 1.625em; border-radius: 50%; background: var(--_good); }
+.gt-tick svg { display: block; fill: none; stroke: var(--_bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Arabic script needs taller lines or its marks are cut, and tracking breaks its joins. */
+.gt-card:lang(ar), .gt-card:lang(fa), .gt-card:lang(ur) { line-height: 1.75; }
+.gt-card:is(:lang(ar), :lang(fa), :lang(ur)) .gt-title { line-height: 1.6; letter-spacing: 0; }
+
+.gt-actions [data-gt-action="next"], .gt-actions [data-gt-action="skip"] { margin-inline-start: auto; }
+
+/* Help in the page. It takes its own room, so it covers nothing, and it does not dim. */
+.gt-layer[data-gt-layout="inline"] { --_scrim: transparent; }
+.gt-strip { box-sizing: border-box; margin: 0 0 12px; min-inline-size: 0; overflow-anchor: none; flex: none; grid-column: 1 / -1; font-size: var(--gt-size, 1rem); }
+.gt-strip .gt-card {
+  position: relative; inline-size: auto; max-block-size: none; gap: 0.5em 1.25em; padding: 0.875em 1.125em;
+  border-inline-start: 4px solid var(--_ring); background: color-mix(in oklab, var(--_fg) 3%, var(--_bg)); box-shadow: none;
+}
+.gt-strip .gt-track { display: none; }
+.gt-strip .gt-top { min-block-size: 0; }
+.gt-strip .gt-text { overflow: visible; }
+.gt-strip .gt-title { font-size: 1.0625em; }
+.gt-strip .gt-body { margin-block-start: 0.125em; }
+.gt-strip { container-type: inline-size; }
+@container (min-width: 34em) {
+  .gt-strip .gt-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .gt-strip .gt-top { grid-column: 1 / -1; }
+}
+.gt-also { margin: 0.375em 0 0; color: var(--_muted); font-size: 0.9375em; }
+.gt-also:empty { display: none; }
+
+/* Little room, such as an open keyboard: a short card, and the text scrolls. */
+.gt-top:not(:has(> :not([hidden]))) { display: none; }
+.gt-layer[data-gt-compact="true"] .gt-card { gap: 0.375em; padding: 0.75em 0.875em 0.625em; }
+.gt-layer[data-gt-compact="true"] .gt-top { min-block-size: 0; }
+.gt-layer[data-gt-compact="true"] .gt-title { font-size: 1em; }
+.gt-layer[data-gt-compact="true"] .gt-body { margin-block-start: 0; font-size: 0.9375em; }
+.gt-layer[data-gt-compact="true"] .gt-text { max-block-size: 5.25em; }
+.gt-layer[data-gt-compact="true"] .gt-actions .gt-button { min-block-size: 2.5em; }
+
+/* Used only for buttons that did not get a host class through options.classes. */
+.gt-button {
+  min-block-size: 2.625em;
+  margin: 0;
+  padding: 0.375em 1em;
+  border: 1px solid transparent;
+  border-radius: var(--gt-button-radius, calc(var(--_radius) * 0.65));
+  background: transparent;
+  color: var(--_fg);
+  font: inherit;
+  font-size: 0.9375em;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms, border-color 140ms, box-shadow 140ms, transform 140ms;
+}
+@media (pointer: coarse) { .gt-button { min-block-size: 2.9375em; } }
+.gt-button:hover { background: color-mix(in oklab, var(--_fg) 8%, transparent); }
+.gt-button:active { background: color-mix(in oklab, var(--_fg) 14%, transparent); transform: scale(0.975); }
+.gt-button:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.gt-next { min-inline-size: 5.5em; background: var(--_accent); color: var(--_on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(10 14 20 / 0.24); }
+.gt-next:hover { background: color-mix(in oklab, var(--_accent) 88%, var(--_ring)); }
+.gt-next:active { background: color-mix(in oklab, var(--_accent) 78%, var(--_ring)); }
+.gt-retry { border-color: var(--_line); }
+.gt-skip { margin-inline-end: -1em; }
+.gt-back, .gt-skip { color: var(--_muted); }
+/* Quiet buttons line up by their words, not by their invisible padding. */
+.gt-back { margin-inline-start: -1em; }
+.gt-exit { min-block-size: 2em; margin-block: -0.25em; margin-inline-end: -0.75em; padding: 0.25em 0.75em; color: var(--_muted); font-size: 0.8125em; }
+@media (pointer: coarse) { .gt-exit { min-block-size: 3.4em; margin-block: -0.75em; } }
+
+/* A blocked button looks blocked, whichever class it wears. It stays pressable so that it can say why. */
+.gt-card [data-gt-action][aria-disabled="true"] {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--_fg) 9%, var(--_bg));
+  color: color-mix(in oklab, var(--_fg) 52%, var(--_bg));
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.gt-live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .gt-button, .gt-track > i { transition: none; } .gt-button:active { transform: none; } }
+@media (forced-colors: active) {
+  .gt-spot, .gt-track, .gt-tick { forced-color-adjust: none; }
+  .gt-layer { --_ring: Highlight; --_scrim: rgb(0 0 0 / 0.5); --_good: Highlight; }
+  .gt-card { border-color: CanvasText; }
+  .gt-button { border-color: ButtonText; }
+  .gt-card [data-gt-action][aria-disabled="true"] { border-color: GrayText; color: GrayText; }
+}
+@media print { .gt-layer { display: none !important; } }

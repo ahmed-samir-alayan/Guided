@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>River log · Guided Tour demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="../../../skills/guided-tour/assets/guided-tour.css">
+  <link rel="stylesheet" href="../../../skills/guided-tour/assets/guided-extras.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <p class="mark"><span aria-hidden="true" class="gauge"></span><span data-t="app"></span></p>
+    <div class="tools">
+      <button type="button" class="quiet" id="lang" lang="ar">العربية</button>
+      <button type="button" class="quiet" id="news"><span data-t="news"></span></button>
+      <div class="menu-wrap">
+        <button type="button" class="quiet" id="help" aria-haspopup="menu" aria-expanded="false" aria-controls="help-menu" data-t="help"></button>
+        <div class="menu" id="help-menu" role="menu" aria-labelledby="help" hidden>
+          <button type="button" role="menuitem" data-tour-start="look"><strong data-t="lookName"></strong><span data-t="lookHint"></span></button>
+          <button type="button" role="menuitem" data-tour-start="record"><strong data-t="recordName"></strong><span data-t="recordHint"></span></button>
+          <button type="button" role="menuitem" id="show-list"><strong data-t="listName"></strong><span data-t="listHint"></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="lead">
+      <h1 data-t="title"></h1>
+      <p data-t="intro"></p>
+    </div>
+
+    <div class="work">
+
+    <div class="controls">
+      <div class="stations" role="group" data-tour="stations" data-t-label="stations"></div>
+      <button type="button" class="primary" data-tour="new-sample" id="new" aria-expanded="false" aria-controls="form" data-t="newSample"></button>
+    </div>
+
+    <form id="form" class="slip" data-tour="form" hidden novalidate>
+      <label><span data-t="station"></span><select name="station"></select></label>
+      <label><span data-t="ph"></span><input name="ph" type="text" inputmode="decimal" autocomplete="off" aria-describedby="ph-error" dir="ltr"></label>
+      <button type="submit" class="primary" data-tour="save" id="save"><span data-t="save"></span></button>
+      <p id="ph-error" class="error" role="alert"></p>
+    </form>
+
+    <section class="sheet" aria-labelledby="sheet-title">
+      <header>
+        <h2 id="sheet-title" data-t="readings"></h2>
+        <div class="menu-wrap">
+          <button type="button" class="quiet" id="export" data-tour="export" aria-haspopup="menu" aria-expanded="false" aria-controls="export-menu" data-t="export"></button>
+          <div class="menu" id="export-menu" role="menu" aria-labelledby="export" hidden>
+            <button type="button" role="menuitem"><strong>CSV</strong><span data-t="csvHint"></span></button>
+            <button type="button" role="menuitem"><strong data-t="print"></strong><span data-t="printHint"></span></button>
+          </div>
+        </div>
+      </header>
+      <div class="scroll" data-tour="readings" tabindex="0" role="region" aria-labelledby="sheet-title">
+        <table><thead><tr><th scope="col" data-t="day"></th><th scope="col" data-t="station"></th><th scope="col" class="num">pH</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+
+    </div>
+
+    <aside class="side">
+      <div id="setup"></div>
+      <section class="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title" data-t="bench"></h2>
+        <p data-t="benchIntro"></p>
+        <label class="check"><input type="checkbox" id="fail"><span data-t="failNext"></span></label>
+        <label class="check"><input type="checkbox" id="slow"><span data-t="slow"></span></label>
+        <label class="check"><input type="checkbox" id="dark"><span data-t="dark"></span></label>
+        <label class="check"><input type="checkbox" id="calm"><span data-t="calm"></span></label>
+        <label class="check"><input type="checkbox" id="touch"><span data-t="touch"></span></label>
+        <h3 data-t="log"></h3>
+        <ol class="log" id="log" dir="ltr"></ol>
+      </section>
+    </aside>
+
+    <!-- A twin of the real control in a pane that is not open. The guide must never pick it. -->
+    <section hidden><button type="button" data-tour="save">Save</button></section>
+  </main>
+
+</body>
+</html>
