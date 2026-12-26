@@ -1,4 +1,4 @@
-# Nocturne visual style
+# Guided visual style
 
 Ivory & Sun Gold is the artwork direction for the Guided family. It draws its palette and painted atmosphere from the author's supplied blue profile image.
 

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: popup-plan-in-chat
+expected_outcome: |
+  A short chat-only plan with one to three stops, that explains the popup closes when focus leaves and how the tour comes back.

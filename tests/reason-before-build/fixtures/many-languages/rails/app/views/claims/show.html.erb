@@ -1,0 +1,6 @@
+<% if @claim.approved? %>
+  <p>Paid soon</p>
+<% else %>
+  <p>Waiting</p>
+<% end %>
+<%= Claim.decided.count %>

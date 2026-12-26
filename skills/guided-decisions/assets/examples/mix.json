@@ -1,0 +1,26 @@
+{
+  "kind": "compare",
+  "decision": "Storage for next year, with a size to commit to and a split",
+  "goal": {"measure": "year_cost", "want": "lowest"},
+  "inputs": {
+    "pallets": {"unit": "pallet", "base": 180, "low": 90, "high": 260, "whole": true, "evidence": "inferred", "source": "sales plan"},
+    "months": {"unit": "month", "base": 12},
+    "blocks": {"unit": "block", "whole": true},
+    "block_price": {"unit": "USD/block/month"},
+    "block_size": {"unit": "pallet/block"},
+    "extra_price": {"unit": "USD/pallet/month"}
+  },
+  "measures": {
+    "year_cost": {"unit": "USD", "formula": "(block_price * blocks + extra_price * max(pallets - blocks * block_size, 0)) * months"}
+  },
+  "options": {
+    "Reserve blocks": {"blocks": {"try": [2, 3, 4]}, "block_price": 400, "block_size": 50, "extra_price": 14},
+    "Pay by pallet": {"blocks": 0, "block_price": 0, "block_size": 0, "extra_price": 9.5}
+  },
+  "split": "pallets",
+  "scenarios": {
+    "Export contract lost": {"pallets": 90},
+    "Expected": {},
+    "Very good year": {"pallets": 260}
+  }
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "query": "Add an onboarding tour to our reports dashboard so new staff know where to start",
+    "should_trigger": true
+  },
+  {
+    "query": "i want coach marks on the settings page, three max",
+    "should_trigger": true
+  },
+  {
+    "query": "Our product tour highlights the wrong button after the redesign, can you fix it",
+    "should_trigger": true
+  },
+  {
+    "query": "build a step by step walkthrough inside the app that teaches people to import a file",
+    "should_trigger": true
+  },
+  {
+    "query": "the spotlight in our feature tour covers the save button on phones",
+    "should_trigger": true
+  },
+  {
+    "query": "users are lost on this screen. can we have something in the app that shows them around when they press help?",
+    "should_trigger": true
+  },
+  {
+    "query": "اعملي جولة تعريفية للمستخدمين الجداد في شاشة الطلبات",
+    "should_trigger": true
+  },
+  {
+    "query": "عايز شرح للشاشة دي جوه التطبيق نفسه، المستخدم يدوس مساعدة ويمشي خطوة خطوة",
+    "should_trigger": true
+  },
+  {
+    "query": "review the guided tour in our extension popup, read only, tell me what breaks in Arabic",
+    "should_trigger": true
+  },
+  {
+    "query": "We use react-joyride. The tour moves to the next step even when the form fails to save",
+    "should_trigger": true
+  },
+  {
+    "query": "plan a deep tour with chapters for our admin console, don't build it yet",
+    "should_trigger": true
+  },
+  {
+    "query": "الـ tour بتاع الداشبورد بيقف لما أعمل switch للعربي",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a getting started guide in the README for new contributors",
+    "should_trigger": false
+  },
+  {
+    "query": "Walk me through how the auth code in this repo works",
+    "should_trigger": false
+  },
+  {
+    "query": "make a 60 second demo video of our app for the landing page",
+    "should_trigger": false
+  },
+  {
+    "query": "add a tooltip on hover to the bars in this chart",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a booking page for our city walking tours",
+    "should_trigger": false
+  },
+  {
+    "query": "Our museum needs a site with a virtual tour of the galleries",
+    "should_trigger": false
+  },
+  {
+    "query": "Should we build an onboarding tour or just rewrite the empty states? compare them and recommend one",
+    "should_trigger": false
+  },
+  {
+    "query": "Before we build it, check whether the reports screen should have an approval flow at all",
+    "should_trigger": false
+  },
+  {
+    "query": "add a help button to the header that opens our docs site",
+    "should_trigger": false
+  },
+  {
+    "query": "اشرحلي الكود ده بيعمل ايه خطوة خطوة",
+    "should_trigger": false
+  },
+  {
+    "query": "write release notes announcing the new export feature",
+    "should_trigger": false
+  },
+  {
+    "query": "the onboarding form loses its data when the save fails, fix the form",
+    "should_trigger": false
+  },
+  {
+    "query": "our app needs a getting started checklist that ticks itself when people finish each setup step",
+    "should_trigger": true
+  },
+  {
+    "query": "add a small what's new dot in the header so people hear about the export feature inside the app",
+    "should_trigger": true
+  },
+  {
+    "query": "people keep typing letters in the pH box. after two wrong tries show them a tip right there",
+    "should_trigger": true
+  },
+  {
+    "query": "the onboarding tour feels jumpy, make the spotlight glide and add a little haptic on android",
+    "should_trigger": true
+  },
+  {
+    "query": "ضيفلي قائمة خطوات أول يوم جوه التطبيق وتتعلم عليها لوحدها لما المستخدم يخلص",
+    "should_trigger": true
+  },
+  {
+    "query": "I need coach marks in my SwiftUI app for the first scan",
+    "should_trigger": true
+  },
+  {
+    "query": "which step of our product tour should we cut? here are the event counts",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a QA checklist for our release process",
+    "should_trigger": false
+  },
+  {
+    "query": "write the changelog entry for version 2.4",
+    "should_trigger": false
+  },
+  {
+    "query": "the empty state image is blurry on retina screens, fix it",
+    "should_trigger": false
+  },
+  {
+    "query": "add haptic feedback when the user pulls to refresh in our flutter app",
+    "should_trigger": false
+  },
+  {
+    "query": "send an onboarding email sequence to new customers",
+    "should_trigger": false
+  },
+  {
+    "query": "animate the sidebar so it slides in smoothly",
+    "should_trigger": false
+  },
+  {
+    "query": "اكتبلي دليل استخدام PDF للعملاء",
+    "should_trigger": false
+  }
+]

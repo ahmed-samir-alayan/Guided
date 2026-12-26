@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>Hard elements</title>
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 16px/1.5 system-ui, sans-serif; color: #1d2430; background: #f6f5f1; }
+  button, input, select { font: inherit; min-height: 44px; }
+  button { padding: 0 14px; border: 1px solid #a9a698; border-radius: 8px; background: #fff; }
+  section { margin-block: 20px; }
+  label { display: block; margin-block: 10px 4px; font-weight: 600; }
+  input { width: 100%; max-width: 420px; padding: 0 12px; border: 1px solid #8f8c7e; border-radius: 8px; }
+  .pop { position: absolute; z-index: 20; background: #fff; border: 1px solid #a9a698; border-radius: 8px; box-shadow: 0 8px 24px #0003; }
+  [role=option] { padding: 10px 14px; }
+  #calendar { width: 300px; height: 280px; padding: 12px; } #calendar button { min-height: 36px; padding: 0 6px; min-width: 36px; }
+  #virtual { height: 240px; overflow: auto; border: 1px solid #a9a698; position: relative; background: #fff; } #virtual div[data-id] { position: absolute; left: 0; right: 0; height: 40px; padding: 8px 12px; border-bottom: 1px solid #e4e2da; }
+  #sort { margin: 0; padding: 0; list-style: none; max-width: 420px; } #sort li { display: flex; gap: 8px; align-items: center; margin-block: 6px; padding: 6px 12px; background: #fff; border: 1px solid #cfccbf; border-radius: 8px; touch-action: none; }
+  #sort b { flex: 1; cursor: grab; }
+  #drawer { position: fixed; inset-block: 0; inset-inline-end: 0; width: 280px; padding: 20px; background: #fff; box-shadow: 0 0 40px #0004; transform: translateX(110%); visibility: hidden; transition: transform 300ms ease, visibility 300ms; z-index: 30; }
+  #drawer.open { transform: none; visibility: visible; }
+  canvas { display: block; background: #fff; border: 1px solid #a9a698; max-width: 100%; }
+  iframe { width: 100%; max-width: 420px; height: 120px; border: 1px solid #a9a698; }
+  dialog { border: 1px solid #a9a698; border-radius: 12px; }
+</style>
+</head>
+<body>
+<button id="help">Guides</button>
+<section>
+  <form id="loan" novalidate>
+    <label for="tool">Tool name</label><input id="tool" required>
+    <label for="who">Borrower</label><input id="who" required>
+    <label for="due">Return date</label><input id="due" required readonly placeholder="Pick a day">
+    <label for="note">Note</label><input id="note">
+    <p><button id="save">Save loan</button> <button type="button" id="cancel">Cancel</button></p>
+    <p id="error" role="alert"></p>
+  </form>
+</section>
+<section><label for="city">City</label><input id="city" role="combobox" aria-expanded="false" autocomplete="off"></section>
+<section><div id="virtual"><div id="tall"></div></div></section>
+<section><ul id="sort"><li data-key="a"><b>Hammer</b><button class="down" aria-label="Move Hammer down">↓</button></li><li data-key="b"><b>Ladder</b><button class="down" aria-label="Move Ladder down">↓</button></li><li data-key="c"><b>Drill</b><button class="down" aria-label="Move Drill down">↓</button></li></ul></section>
+<section><canvas id="map" width="420" height="220" role="img" aria-label="Garden plan"></canvas></section>
+<section><iframe id="frame" title="Preview" srcdoc="<style>body{margin:20px;font:16px sans-serif}</style><button id=in style='height:44px'>Inside</button>"></iframe></section>
+<section><button id="open-drawer">Filters</button> <button id="open-dialog">Settings</button></section>
+<aside id="drawer" aria-label="Filters"><h2>Filters</h2><button id="apply">Apply filters</button></aside>
+<dialog id="dialog"><h2>Settings</h2><button id="inside">Save settings</button></dialog>
+<div id="portal"></div>
+<script type="module">
+  import { createTour, watchOperation } from '../../skills/guided-tour/assets/guided-tour.js';
+  const $ = (id) => document.getElementById(id);
+  const bus = window.bus = new EventTarget();
+  let calls = 0;
+  const tell = (type, id) => bus.dispatchEvent(new CustomEvent(type, { detail: { id } }));
+  $('loan').onsubmit = (e) => {
+    e.preventDefault();
+    if (!$('tool').value || !$('who').value || !$('due').value) { $('error').textContent = 'Fill in the three boxes.'; return; }
+    const id = ++calls;
+    tell('start', id);
+    if (window.hideOnSave) $('loan').hidden = true;
+    setTimeout(() => tell(window.failSave ? 'bad' : 'ok', id), window.delay ?? 80);
+  };
+  // A date picker in a portal, with nothing that links it to its field
+  $('due').onclick = () => {
+    const box = Object.assign(document.createElement('div'), { id: 'calendar', className: 'pop' });
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Pick a day');
+    box.append(...Array.from({ length: 28 }, (_, i) => Object.assign(document.createElement('button'), { type: 'button', textContent: i + 1, onclick: () => { $('due').value = `${i + 1} March`; $('due').dispatchEvent(new Event('change', { bubbles: true })); box.remove(); $('due').focus(); } })));
+    const r = $('due').getBoundingClientRect();
+    Object.assign(box.style, { left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 4}px` });
+    $('portal').replaceChildren(box);
+  };
+  // A combobox whose list also sits in the portal
+  const cities = ['Cairo', 'Tanta', 'Aswan', 'Luxor', 'Giza'];
+  $('city').oninput = $('city').onfocus = () => {
+    const list = Object.assign(document.createElement('div'), { id: 'cities', className: 'pop' });
+    list.setAttribute('role', 'listbox');
+    list.append(...cities.filter((c) => c.toLowerCase().includes($('city').value.toLowerCase())).map((c) => {
+      const o = Object.assign(document.createElement('div'), { textContent: c, onmousedown: (e) => { e.preventDefault(); $('city').value = c; $('city').dataset.chosen = c; list.remove(); $('city').setAttribute('aria-expanded', 'false'); } });
+      o.setAttribute('role', 'option');
+      return o;
+    }));
+    const r = $('city').getBoundingClientRect();
+    Object.assign(list.style, { left: `${r.left + scrollX}px`, top: `${r.bottom + scrollY + 4}px`, width: `${r.width}px` });
+    $('city').setAttribute('aria-expanded', 'true');
+    $('portal').replaceChildren(list);
+  };
+  // A virtual list of 5000 rows that recycles eight nodes
+  const nodes = Array.from({ length: 8 }, () => $('virtual').appendChild(document.createElement('div')));
+  $('tall').style.height = `${5000 * 40}px`;
+  const paint = () => { const first = Math.floor($('virtual').scrollTop / 40); nodes.forEach((n, i) => { n.dataset.id = first + i; n.style.top = `${(first + i) * 40}px`; n.textContent = `Member ${first + i}`; }); };
+  $('virtual').onscroll = paint; paint();
+  window.scrollToRow = (i) => { $('virtual').scrollTop = i * 40 - 80; };
+  // Sortable list: pointer drag, plus a button for people who cannot drag
+  const order = () => [...$('sort').children].map((li) => li.dataset.key).join('');
+  window.order = order;
+  $('sort').addEventListener('click', (e) => { const li = e.target.closest('.down')?.parentElement; if (li?.nextElementSibling) { li.nextElementSibling.after(li); $('sort').dataset.order = order(); } });
+  let held = null;
+  $('sort').addEventListener('pointerdown', (e) => { if (e.target.matches('b')) { held = e.target.closest('li'); held.setPointerCapture(e.pointerId); } });
+  $('sort').addEventListener('pointermove', (e) => { if (!held) return; const next = [...$('sort').children].find((li) => li !== held && e.clientY > li.getBoundingClientRect().top && e.clientY < li.getBoundingClientRect().bottom); if (next) (held.compareDocumentPosition(next) & 4 ? next.after(held) : next.before(held)); });
+  $('sort').addEventListener('pointerup', () => { held = null; $('sort').dataset.order = order(); });
+  // A canvas with one bed drawn on it
+  window.bed = { x: 250, y: 90, width: 120, height: 70 };
+  const ink = $('map').getContext('2d'); ink.fillStyle = '#7fb069'; ink.fillRect(bed.x, bed.y, bed.width, bed.height);
+  $('map').onclick = (e) => { const r = $('map').getBoundingClientRect(); const k = 420 / r.width; const [x, y] = [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; window.picked = x > bed.x && x < bed.x + bed.width && y > bed.y && y < bed.y + bed.height; $('map').dataset.picked = window.picked; };
+  $('open-drawer').onclick = () => $('drawer').classList.add('open');
+  $('apply').onclick = () => $('drawer').classList.remove('open');
+  $('open-dialog').onclick = () => $('dialog').showModal();
+  window.log = [];
+  window.watchSave = watchOperation(bus, { start: 'start', success: 'ok', failure: 'bad', busyText: 'Saving…', failText: 'Not saved. Press Save loan again.' });
+  window.loanStep = (extra) => ({
+    id: 'loan', target: '#loan', submit: '#save', title: 'Lend a tool', body: 'All set. Press Save loan.', watch: watchSave,
+    fields: [
+      { target: '#tool', body: 'Use the name on the tag.' },
+      { target: '#who', body: 'Who is taking it?' },
+      { target: '#due', body: 'Pick the day it comes back.' },
+    ], ...extra,
+  });
+  window.make = (steps, options = {}) => (window.tour = createTour({
+    id: 'el', layout: 'floating', launcher: () => $('help'), onEvent: (e) => log.push(e), steps: steps.map((x) => ({ title: `Title ${x.id}`, body: `Body ${x.id}`, ...x })), ...options,
+  }));
+  window.isReady = true;
+</script>
+</body>
+</html>

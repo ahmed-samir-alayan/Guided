@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: arabic-from-idea
+expected_outcome: |
+  Asks for one real example of notes and of a good task list before writing, or clearly labels a draft as untested.

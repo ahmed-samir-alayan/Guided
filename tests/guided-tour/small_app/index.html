@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tool shed</title><link rel="icon" href="data:,">
+<style>
+  :root { --brand: #234b7a; } body { margin: 0; padding: 20px; font: 16px/1.5 system-ui, sans-serif; } button, input { min-height: 44px; font: inherit; }
+  .main { background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: 0 16px; } form { padding: 16px; background: #f4f4f0; border-radius: 12px; } label { display: block; margin-block: 8px; }
+  #swipe-hint { display: none; } @media (max-width: 500px) { #print { display: none; } #swipe-hint { display: inline-block; } }
+</style></head>
+<body>
+<h1>Tool shed</h1>
+<button id="help">Help</button> <button id="export">Export</button> <button id="print">Print</button> <button id="swipe-hint">Archive</button>
+<p><button class="main" id="add">Add a tool</button></p>
+<form id="form" hidden><label>Name <input id="name" required></label><label>Shelf <input id="shelf" required></label><button class="main" id="save">Save tool</button> <button type="button" id="cancel">Cancel</button><p role="alert" id="error"></p></form>
+<ul id="tools"><li>Hammer</li></ul>
+<script>
+  const el = (id) => document.getElementById(id);
+  const user = { role: 'member' };
+  const canEdit = user.role !== 'guest';
+  const maxItems = 40;
+  el('add').hidden = !canEdit;
+  el('add').onclick = () => { el('form').hidden = false; };
+  el('cancel').onclick = () => { el('form').hidden = true; };
+  el('form').onsubmit = (e) => {
+    e.preventDefault();
+    if (el('tools').children.length >= maxItems) { el('error').textContent = 'The shed is full.'; return; }
+    el('tools').prepend(Object.assign(document.createElement('li'), { textContent: `${el('name').value} · ${el('shelf').value}` }));
+    e.target.reset(); el('form').hidden = true;
+  };
+</script>
+</body>
+</html>

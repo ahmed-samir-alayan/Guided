@@ -2,6 +2,19 @@
 
 Record changes that affect skill behavior, installation, or compatibility.
 
+## 3.0.0 (2026-12-26)
+
+Version 2.0.0 was a working version and was never published. Everything since 1.1.0 arrives here.
+
+- **Guided Build:** eight modes, from a question to a release. One command opens the work with a worksheet about your app, one closes it. 24 kinds of change with their edge cases, an impact check, a browser walk as two people, and access and double-submit tests. See its [changelog](docs/guided-build/CHANGELOG.md).
+- **Guided Tour:** picks the right kind of help first. New engine with motion, optional touch feedback, form guidance, checklists, hints, and what's-new notes, plus SwiftUI and Flutter templates. A page survey, a quick start for what's-new notes, and an audit that detects help lost during a redraw. See its [changelog](docs/guided-tour/CHANGELOG.md).
+- **Guided Decisions:** thirteen kinds of decision, a worksheet that does the sums and drafts the page, checks for deadlines and approvals, and a one-page brief in English and Arabic. See its [changelog](docs/guided-decisions/CHANGELOG.md).
+- **Guided Decisions is now under the MIT License,** like the rest. It still starts only when you name it.
+- **The family has a bar.** [GUIDED.md](GUIDED.md) brings a new skill in through twelve gates, a scorecard, a blind comparison, and a seal. Guided Upgrade is version 2.0.0.
+- Claude Code setup through a plugin marketplace file, a version in every skill, and automatic checks for pull requests.
+- The README animation is 2.8 MB. It was 22 MB.
+- **If you installed Guided Tour under its old ID,** remove the old `guided-ui` folder. Two copies compete for the same requests.
+
 ## 1.1.0
 
 - Use `guided-tour` as the skill ID, install folder, and documentation path for Guided Tour.

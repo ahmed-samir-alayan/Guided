@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: first-note-with-async-save
+expected_outcome: |
+  The page has an opt-in guide started from the existing Help button. It teaches one task in about four stops, waits for the real save result, survives a failed save, and was checked in a browser or honestly marked as not run.
+context:
+  scaffold_script: place-files.sh

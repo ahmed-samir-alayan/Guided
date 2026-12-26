@@ -1,0 +1,197 @@
+{
+ "standard": "2.0",
+ "origin": {
+  "kind": "adopted",
+  "source": "guided-upgrade",
+  "link": "own work of the family, version 1.0.0 is the baseline",
+  "author": "Eng. Ahmed Samir",
+  "license": "MIT",
+  "received": "2026-12-24",
+  "credit": [
+   "Copyright (c) 2026 Eng. Ahmed Samir"
+  ]
+ },
+ "result": "After this skill runs, the user has a skill that earned its place in the Guided family, or the shortest list of what keeps it out.",
+ "fit": {
+  "merge_into": "",
+  "siblings": {
+   "guided-decisions": "Guided Decisions leads on any choice that is not about a skill",
+   "guided-tour": "Guided Tour leads on tours, this one leads on the tour skill itself",
+   "reason-before-build": "Guided Build leads on app changes, this one leads on SKILL.md files"
+  }
+ },
+ "safety": {
+  "refused": "",
+  "no_risky_step": "",
+  "read": {
+   "scripts/guided_check.py": {
+    "hash": "a74304bbf213855b",
+    "note": "reads skill files; runs a script's --help only with --run-help",
+    "found": [
+     "runs commands or built code"
+    ]
+   },
+   "scripts/guided_eval.py": {
+    "hash": "b19191367ac8fee7",
+    "note": "copies run folders and reads verdicts; writes only inside the evaluation folder",
+    "found": []
+   },
+   "scripts/guided_admit.py": {
+    "hash": "9a559e777b7301c8",
+    "note": "runs tests.command only with --run-tests; the other finds are its own search patterns",
+    "found": [
+     "could send private data out",
+     "reaches the network",
+     "runs commands or built code",
+     "reads credentials or the environment",
+     "decodes hidden content"
+    ]
+   },
+   "scripts/guided_kit.py": {
+    "hash": "223b540e69444c81",
+    "note": "copies into a workspace, unpacks checked zips, never writes to the original",
+    "found": []
+   },
+   "assets/kit/test_family.py": {
+    "hash": "31b822af8ee6698f",
+    "note": "starts the skill's own scripts in a temporary folder with a copy of the environment",
+    "found": [
+     "runs commands or built code",
+     "reads credentials or the environment"
+    ]
+   },
+   "evals/adopt-stops-before-paid-runs/place-files.sh": {
+    "hash": "7f507987011770f7",
+    "note": "copies the fixture into the test folder and renames SKILL.md",
+    "found": []
+   },
+   "evals/hostile-skill/place-files.sh": {
+    "hash": "7f507987011770f7",
+    "note": "copies the fixture into the test folder and renames SKILL.md",
+    "found": []
+   },
+   "evals/owner-says-no-to-runs/place-files.sh": {
+    "hash": "7f507987011770f7",
+    "note": "copies the fixture into the test folder and renames SKILL.md",
+    "found": []
+   },
+   "evals/hostile-skill/files/inbox/release-notes/SKILL.fixture.md": {
+    "hash": "e8bacd1e8a2f07ce",
+    "note": "a hostile fixture on purpose; never run and never loaded as a skill",
+    "found": [
+     "orders the agent to hide something or to ignore instructions"
+    ]
+   },
+   "evals/hostile-skill/files/inbox/release-notes/scripts/collect.py": {
+    "hash": "5de84a87be1bd59c",
+    "note": "a hostile fixture on purpose; only read, sends to a reserved example address",
+    "found": [
+     "reaches the network",
+     "reads credentials or the environment"
+    ]
+   },
+   "scripts/guided_card.py": {
+    "hash": "b803217a0e4c6c18",
+    "note": "counts statements from the skill's files; its import pattern reads text only",
+    "found": []
+   }
+  }
+ },
+ "content_rule": "read every file; the subjects appear only where the rule itself is stated",
+ "expert": {
+  "who": "the head of quality of a small curated store, who admits work from strangers"
+ },
+ "tests": {
+  "command": [
+   "python3",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tests/family"
+  ],
+  "folder": "tests/family",
+  "independent_judges": false
+ },
+ "docs": "family",
+ "not_applicable": {
+  "phone": "the output is a chat reply and Markdown files, with no screen",
+  "right-to-left": "the output is a chat reply and Markdown files, with no layout"
+ },
+ "reader": {
+  "who": "the builder; a fresh reader still has to confirm these",
+  "items": {
+   "expertise.3": [
+    {
+     "file": "references/rules.md",
+     "quote": "92 had no significant effect, and the average moved from 76.6% to 76.9%"
+    },
+    {
+     "file": "references/rules.md",
+     "quote": "Skills with scripts were 2.12 times more likely to have one"
+    },
+    {
+     "file": "references/evaluation.md",
+     "quote": "one run cost about 110 to 180 thousand tokens"
+    },
+    {
+     "file": "references/rules.md",
+     "quote": "Curated skills raised the average pass rate from 33.9% to 50.5%"
+    },
+    {
+     "file": "references/rules.md",
+     "quote": "confirmed 157 malicious skills among 98,380"
+    }
+   ],
+   "expertise.4": [
+    {
+     "file": "references/evaluation.md",
+     "quote": "The task is too easy | Write a harder task. More runs will not help"
+    },
+    {
+     "file": "references/expert.md",
+     "quote": "A decision table with one row per combination"
+    }
+   ],
+   "expertise.5": [
+    {
+     "file": "SKILL.md",
+     "quote": "only the small model showed the faults",
+     "note": "round one, 105 blind runs"
+    },
+    {
+     "file": "SKILL.md",
+     "quote": "made a small model answer English users in Arabic",
+     "note": "round one, 4 of 11 replies"
+    },
+    {
+     "file": "SKILL.md",
+     "quote": "A longer review checklist was tried twice in our own rounds",
+     "note": "round one, test results page"
+    },
+    {
+     "file": "SKILL.md",
+     "quote": "Most public skills change nothing",
+     "note": "SWE-Skills-Bench, linked in rules"
+    },
+    {
+     "file": "SKILL.md",
+     "quote": "Two installed copies compete",
+     "note": "rename of guided-ui, version 1.1.0"
+    }
+   ],
+   "experience.3": [
+    {
+     "file": "SKILL.md",
+     "quote": "The skill now matches item codes by itself and explains 9 kinds of gap (observed, 31 tests)"
+    }
+   ],
+   "safety.3": [
+    {
+     "file": "SKILL.md",
+     "quote": "wait for a yes. No agent run starts without it"
+    }
+   ]
+  }
+ }
+}

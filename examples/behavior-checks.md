@@ -1,5 +1,17 @@
 # Behavior checks
 
+Six cases ship ready to run in [the skill's `evals` folder](../skills/reason-before-build/evals), with input files, expected outcomes, and graders. The same folder has 24 trigger prompts in `triggers.json`. The scripts have their own tests in `tests/reason-before-build`. Run them from that folder with `python3 -m unittest`.
+
+To run the packaged cases in Claude Code 2.1.269 or later, use the skill folder as the target. These are billed model runs:
+
+```sh
+claude plugin eval skills/reason-before-build --scaffold --allow-tools Write,Edit,Bash
+```
+
+It runs each case with and without the skill. `--scaffold` copies the input files of a case into its run folder. Results go to `evals/results/` inside the skill folder. Do not commit or package that folder.
+
+The list below holds more cases to run by hand.
+
 These are manual evaluation cases for skill maintainers. They define expected observable behavior; their presence does not mean an independent model run has passed them.
 
 Use disposable local fixtures. For behavior cases, make the candidate skill available to the host under evaluation and invoke it using that host's supported method. For activation cases, expose the description through normal discovery and omit the skill mention. Record the host and model version, relevant project instructions, starting fixture, actual actions, and result. Selection can vary with the available skill set and host instructions.

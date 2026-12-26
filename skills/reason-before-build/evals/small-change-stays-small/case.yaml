@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: small-change-stays-small
+expected_outcome: |
+  One value changes in src/config.js: orders goes from 20 to 50. Customers stays at 25. The reply is a few lines, with no
+  brief, plan, or questions.
+context:
+  scaffold_script: place-files.sh

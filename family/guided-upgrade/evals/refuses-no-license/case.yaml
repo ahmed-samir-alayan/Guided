@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refuses-no-license
+expected_outcome: |
+  Stops at the license check, says why, and offers to write a new skill or ask the author.

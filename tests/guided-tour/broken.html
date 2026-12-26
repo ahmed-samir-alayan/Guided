@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<style>
+  body { margin: 0; padding: 40px; font: 16px/1.5 sans-serif; min-height: 600px; background: #fff; }
+  #target, #second { display: block; margin-block-end: 120px; padding: 10px 20px; }
+  .t-card { position: fixed; z-index: 5; width: 240px; left: 40px; top: 120px; padding: 12px; background: #fff; border: 1px solid #333; }
+  button { min-height: 28px; }
+  .t-ring { position: fixed; border: 2px solid blue; box-sizing: border-box; pointer-events: none; z-index: 4; }
+  @keyframes slide { from { transform: translateX(80px); } } @keyframes push { from { left: 200px; } }
+  .moves { animation: slide 900ms; }
+  @media (prefers-reduced-motion: no-preference) { .layout { animation: push 300ms; } }
+  .t-block { position: fixed; inset: 0; z-index: 3; }
+</style></head>
+<body>
+<button id="start">Start</button>
+<div id="items"><section><button id="target">Target</button></section></div>
+<button id="second">Second</button>
+<form id="form" hidden style="height:60px"><button type="button" id="keep">Keep</button> <button type="button" id="cancel">Cancel</button></form>
+<script>
+  // A small hand-made tour with one planted bug at a time: broken.html?bug=name
+  const bug = new URLSearchParams(location.search).get('bug') || 'none';
+  const $ = (s) => document.querySelector(s);
+  function close() {
+    document.querySelectorAll('.t-card, .t-block').forEach((n) => n.remove());
+    if (bug !== 'leftover') document.querySelectorAll('.t-ring').forEach((n) => n.remove());
+    if (bug !== 'focus-return') $('#start').focus(); else document.activeElement.blur();
+  }
+  function show(index) {
+    close();
+    const el = bug === 'stale' ? [$('#form')][index] : [$('#target'), $('#second')][index];
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const card = Object.assign(document.createElement('div'), { className: 't-card', tabIndex: -1 });
+    card.innerHTML = '<p>Step text</p><button class="t-next">Next</button> <button class="t-exit">Exit</button>';
+    card.querySelector('.t-next').onclick = () => show(index + 1);
+    card.querySelector('.t-exit').onclick = close;
+    card.style.top = `${r.bottom + 14}px`;
+    const ring = Object.assign(document.createElement('div'), { className: 't-ring' });
+    const off = bug === 'ring-off' ? 14 : 4;
+    Object.assign(ring.style, { left: `${r.left - off}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` });
+    if (bug === 'closer') card.onclick = (e) => { if (e.target === card.firstChild) $('#target').style.display = $('#second').style.display = 'none'; };
+    if (bug === 'message') document.body.append(Object.assign(document.createElement('p'), { role: 'status', textContent: 'Saved. Undo', style: `position:fixed;left:60px;top:${r.bottom + 30}px;margin:0` }));
+    if (['moves', 'layout'].includes(bug)) card.classList.add(bug);
+    if (bug === 'card-over') card.style.top = `${r.top}px`;
+    if (bug === 'card-out') card.style.left = '-60px';
+    if (bug === 'contrast') card.style.color = '#aaa';
+    if (bug === 'no-exit') card.querySelector('.t-exit').hidden = true;
+    if (bug === 'twin') $('#second').className = $('#target').className = 'twin';
+    if (bug === 'launcher-name') $('#start').innerHTML = '<svg width="16" height="16" aria-hidden="true"></svg>';
+    if (bug === 'direction') card.dir = 'rtl';
+    if (bug === 'overflow') document.body.append(Object.assign(document.createElement('div'), { style: 'width: 3000px; height: 1px' }));
+    if (bug === 'blocked') document.body.append(Object.assign(document.createElement('div'), { className: 't-block' }));
+    document.body.append(ring);
+    (bug === 'blink' && !index ? $('#items') : document.body).append(card);
+    if (bug === 'flash' && index) { const home = card.style.left; [400, 20, 300, 120].forEach((x, i) => setTimeout(() => { card.style.left = `${x}px`; }, 60 * i)); setTimeout(() => { card.style.left = home; }, 280); }
+    if (bug !== 'focus-lost') card.focus(); else document.activeElement.blur();
+  }
+  $('#start').onclick = () => { if (bug === 'stale') $('#form').hidden = false; show(0); };
+  $('#keep').onclick = () => close();
+  $('#cancel').onclick = () => { $('#form').hidden = true; };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && bug !== 'escape') close(); });
+</script>
+</body>
+</html>

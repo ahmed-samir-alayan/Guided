@@ -1,0 +1,34 @@
+{
+  "kind": "compare",
+  "decision": "Support inbox for the next 12 months",
+  "goal": {"measure": "year_cost", "want": "lowest"},
+  "inputs": {
+    "months": {"unit": "month", "base": 12, "evidence": "observed", "source": "contract term"},
+    "agents": {"unit": "agent", "base": 14, "whole": true, "evidence": "observed", "source": "team list"},
+    "tickets": {"unit": "ticket/month", "base": 2600, "low": 2000, "high": 4000, "whole": true,
+                "evidence": "inferred", "source": "average of the last 3 months"},
+    "setup": {"unit": "USD"},
+    "seat": {"unit": "USD/agent/month"},
+    "per_ticket": {"unit": "USD/ticket"}
+  },
+  "measures": {
+    "year_cost": {"unit": "USD", "formula": "setup + (seat * agents + per_ticket * tickets) * months"},
+    "ready_in": {"unit": "day", "max": 45},
+    "arabic_rtl": {"must": true}
+  },
+  "options": {
+    "Keep current tool": {"setup": 0, "seat": 49, "per_ticket": 0, "ready_in": 0, "arabic_rtl": true},
+    "Vendor B": {"setup": 1500, "seat": 0,
+                 "per_ticket": {"base": 0.18, "evidence": "observed", "source": "written quote, 3 Nov"},
+                 "ready_in": {"base": 30, "evidence": "inferred", "source": "sales call"},
+                 "arabic_rtl": {"base": true, "evidence": "observed", "source": "trial account"}},
+    "Build our own": {"setup": 4800, "seat": 0, "per_ticket": 0.02,
+                      "ready_in": {"base": 75, "evidence": "inferred", "source": "team estimate"},
+                      "arabic_rtl": true}
+  },
+  "split": false,
+  "approval": {
+    "on_file": {"by": "Mariam", "option": "Keep current tool", "limit": 8500, "covers": "renewal for 12 months"},
+    "needed": [{"up_to": 5000, "who": "Mariam"}, {"who": "the finance director"}]
+  }
+}

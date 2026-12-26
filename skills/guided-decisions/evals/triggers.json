@@ -1,0 +1,138 @@
+[
+  {
+    "query": "use guided decisions to compare these two shipping quotes, we need delivery by Friday and under $500 total",
+    "should_trigger": true
+  },
+  {
+    "query": "guided-decisions: should we roll out the new search? here are the two latency reports",
+    "should_trigger": true
+  },
+  {
+    "query": "$guided-decisions evaluate my options for the office move and recommend the next step",
+    "should_trigger": true
+  },
+  {
+    "query": "Run Reason Call on this claim: our onboarding change cut churn in half",
+    "should_trigger": true
+  },
+  {
+    "query": "can you do a guided decisions pass on whether we keep the old printer contract or switch",
+    "should_trigger": true
+  },
+  {
+    "query": "استخدم guided decisions وقولي أنهي عرض أحسن من الاتنين دول",
+    "should_trigger": true
+  },
+  {
+    "query": "عايزك تستخدم جايدد ديسيجنز في الموضوع ده: نأجر القاعة ولا نشتري المعدات؟",
+    "should_trigger": true
+  },
+  {
+    "query": "شغل Reason Call على العرض ده وقولي نمشي فيه ولا لأ",
+    "should_trigger": true
+  },
+  {
+    "query": "Using the Guided Decisions skill, revisit the 100 seat pilot we approved in November. The vendor added a mandatory fee",
+    "should_trigger": true
+  },
+  {
+    "query": "quick guided decisions question, room A or room B for 8 people with a screen?",
+    "should_trigger": true
+  },
+  {
+    "query": "apply guided decisions here, chat only: hire a contractor for 3 months or train someone on the team",
+    "should_trigger": true
+  },
+  {
+    "query": "What did we decide about the export format? use guided decisions to check the saved record",
+    "should_trigger": true
+  },
+  {
+    "query": "please use the reason call skill to tell me if this benchmark really supports the release",
+    "should_trigger": true
+  },
+  {
+    "query": "which of these two shipping quotes is cheaper once you add the fees?",
+    "should_trigger": false
+  },
+  {
+    "query": "should we use postgres or mysql for this service?",
+    "should_trigger": false
+  },
+  {
+    "query": "help me decide between these two job offers",
+    "should_trigger": false
+  },
+  {
+    "query": "what are the pros and cons of moving to a four day week",
+    "should_trigger": false
+  },
+  {
+    "query": "write an ADR for choosing the message queue",
+    "should_trigger": false
+  },
+  {
+    "query": "run a premortem on our launch plan",
+    "should_trigger": false
+  },
+  {
+    "query": "make me a weighted decision matrix for picking a CRM",
+    "should_trigger": false
+  },
+  {
+    "query": "عندي عرضين ومش عارف آخد أنهي، إيه رأيك؟",
+    "should_trigger": false
+  },
+  {
+    "query": "use guided build to add saved filters to the support inbox",
+    "should_trigger": false
+  },
+  {
+    "query": "review this proposal for a second analytics dashboard and tell me if managers need it",
+    "should_trigger": false
+  },
+  {
+    "query": "use guided tour to build a walkthrough of the settings page",
+    "should_trigger": false
+  },
+  {
+    "query": "what does our decisions folder say about the export format?",
+    "should_trigger": false
+  },
+  {
+    "query": "we made some guided decisions about the layout last sprint, now update the css to match them",
+    "should_trigger": false
+  },
+  {
+    "query": "/guided-decisions rank these eight requests, we only have 30 days of work left this quarter",
+    "should_trigger": true
+  },
+  {
+    "query": "use guided decisions: we are halfway through the warehouse rebuild and over budget, do we finish it or stop",
+    "should_trigger": true
+  },
+  {
+    "query": "guided decisions brief, one page I can print for the board about the generator choice",
+    "should_trigger": true
+  },
+  {
+    "query": "استخدم جايدد ديسيجنز وقولي نعمل تجربة الأول ولا ننزل الخدمة على طول",
+    "should_trigger": true
+  },
+  {
+    "query": "rank these eight requests by size for me",
+    "should_trigger": false
+  },
+  {
+    "query": "should we finish the warehouse rebuild or stop? we are already over budget",
+    "should_trigger": false
+  },
+  {
+    "query": "write a polite email to the vendor asking for a discount",
+    "should_trigger": false
+  },
+  {
+    "query": "make a one page brief of this decision for the board",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "url": "docs/guided-tour/demo/",
+  "open": [{ "click": "#help" }, { "click": "[data-tour-start=record]" }],
+  "launcher": "#help",
+  "dark": true,
+  "rtl": [{ "click": "#lang" }],
+  "steps": [
+    { "id": "open", "do": [{ "click": "#new" }] },
+    { "id": "save", "do": [{ "fill": ["[name=ph]", "7.2"] }, { "click": "#save" }], "expect": "tr.new" }
+  ]
+}

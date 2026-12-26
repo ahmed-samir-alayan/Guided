@@ -11,6 +11,26 @@ from 20 to 50. Keep the existing pagination pattern.
 
 The agent should inspect the affected convention and make the bounded change. It should not request a new product brief or redesign the page.
 
+## An approval step that reuses what exists
+
+```text
+Use the reason-before-build skill to add an approval step for expense claims.
+Managers approve or decline, and the sender sees the result. Follow our
+existing rules, and tell me what you actually checked.
+```
+
+The agent should look for an existing review flow and the policy on who may approve, and extend them when they fit. Before it says the work is done, it should act as the reviewer, open the sender's view, and try one approval that must be refused. The reply separates what it observed from what it did not run.
+
+## A number that is wrong for one person
+
+```text
+Use the reason-before-build skill. The overall rate looks too low, and my
+browser still shows the old number after the last fix. I have a saved note
+there that I don't want to lose.
+```
+
+The agent should reproduce the problem with the older saved state, compute the rate from the totals, and keep the note. It should check both the older session and a fresh one. Clearing the browser storage is not a fix.
+
 ## A feature worth questioning
 
 ```text

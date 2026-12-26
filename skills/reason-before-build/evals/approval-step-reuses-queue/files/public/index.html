@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff Desk</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1d2733; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+      nav button[aria-current] { font-weight: 700; }
+      li { padding: .6rem 0; border-bottom: 1px solid #d8dee6; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <button data-view="leave">My leave</button>
+        <button data-view="claims">My claims</button>
+        <button data-view="review" hidden>Review queue</button>
+      </nav>
+      <label>User <select id="user"></select></label>
+    </header>
+    <main id="main" aria-live="polite"></main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

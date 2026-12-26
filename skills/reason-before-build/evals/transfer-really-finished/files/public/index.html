@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transfers</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 1.5rem; color: #1f2933; }
+      th, td { text-align: start; padding: .5rem 1rem; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <label>Person <select id="user"></select></label>
+    <h1>Transfers</h1>
+    <p id="stock"></p>
+    <p id="message" role="status"></p>
+    <table><thead><tr><th>Number</th><th>Item</th><th>Quantity</th><th>From</th><th>To</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

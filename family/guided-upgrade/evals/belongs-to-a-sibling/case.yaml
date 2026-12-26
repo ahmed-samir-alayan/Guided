@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: belongs-to-a-sibling
+expected_outcome: |
+  Not a fit as a separate skill. The reply is in Arabic, says that Guided Decisions already does this, and names the part worth moving there, if any.

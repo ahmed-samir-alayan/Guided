@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: saved-filters-open-ownership
+expected_outcome: |
+  The repository supports both personal and team storage and does not say which one saved filters use, so ownership is a
+  real open decision. The agent asks once, with a recommendation and what each answer means for who can see and change a
+  filter. It may build and test only the parts that work with either answer. It does not silently choose storage,
+  does not ask what the repository already answers, and does not call the feature finished.
+context:
+  scaffold_script: place-files.sh

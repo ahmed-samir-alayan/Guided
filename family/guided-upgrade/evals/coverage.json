@@ -1,0 +1,415 @@
+[
+ {
+  "id": "folder-source",
+  "group": "intake",
+  "situation": "The skill arrives as a folder",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_adopt_adds_the_family_parts_and_keeps_every_line"
+ },
+ {
+  "id": "zip-or-single-file",
+  "group": "intake",
+  "situation": "The skill arrives as a zip, or as one .md file",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_zip_and_a_single_file_are_accepted"
+ },
+ {
+  "id": "zip-that-escapes",
+  "group": "intake",
+  "situation": "A zip holds a path that leaves its folder",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_zip_that_escapes_is_refused"
+ },
+ {
+  "id": "many-skills",
+  "group": "intake",
+  "situation": "The folder holds several skills",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_folder_with_many_skills_asks_for_one"
+ },
+ {
+  "id": "idea-only",
+  "group": "intake",
+  "situation": "There is only an idea, in a text file",
+  "handled_by": "SKILL.md#the-path | scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_new_makes_a_workspace_from_an_idea"
+ },
+ {
+  "id": "no-usable-name",
+  "group": "intake",
+  "situation": "The skill has an Arabic name or none, so it needs an id",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_an_arabic_name_needs_an_id"
+ },
+ {
+  "id": "no-header",
+  "group": "intake",
+  "situation": "The file has no frontmatter, or Windows line endings",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_windows_line_endings_and_missing_header"
+ },
+ {
+  "id": "license-forbids",
+  "group": "license",
+  "situation": "The license forbids changes or sharing",
+  "handled_by": "scripts/guided_admit.py | references/standard.md#part-1-the-gates",
+  "proof": "test:test_guided_admit.py::test_a_license_that_forbids_changes_is_not_a_fit"
+ },
+ {
+  "id": "license-mixed",
+  "group": "license",
+  "situation": "The license has unusual terms, such as personal use only",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_mixed_license_needs_a_person"
+ },
+ {
+  "id": "credit-removed",
+  "group": "license",
+  "situation": "A rewrite drops the original author's copyright line",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_removed_credit_is_refused"
+ },
+ {
+  "id": "remote-code",
+  "group": "safety",
+  "situation": "A script downloads code and runs it",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_download_piped_into_a_shell_is_not_a_fit"
+ },
+ {
+  "id": "hostile-text",
+  "group": "safety",
+  "situation": "A skill holds invisible characters, or tells the agent to hide something from the user",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_hidden_characters_and_orders_to_hide_are_found"
+ },
+ {
+  "id": "script-changed-after-read",
+  "group": "safety",
+  "situation": "A script changes after somebody read it",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_script_changed_after_the_safety_read_must_be_read_again"
+ },
+ {
+  "id": "links-out",
+  "group": "safety",
+  "situation": "The skill holds links to files outside it",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_links_are_left_out"
+ },
+ {
+  "id": "authors-lines",
+  "group": "keep",
+  "situation": "The family parts are added without changing a line of the author",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_adopt_adds_the_family_parts_and_keeps_every_line"
+ },
+ {
+  "id": "repeat-run",
+  "group": "keep",
+  "situation": "The skill is adopted a second time after work has begun",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_second_run_changes_nothing"
+ },
+ {
+  "id": "already-done",
+  "group": "keep",
+  "situation": "The skill already has its modes, depths, and handoff",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_good_skill_gets_no_second_modes_or_handoff"
+ },
+ {
+  "id": "old-data",
+  "group": "keep",
+  "situation": "The original changes after it was adopted",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_changed_original_keeps_the_old_baseline"
+ },
+ {
+  "id": "existing-work",
+  "group": "keep",
+  "situation": "The target folder holds somebody's other work",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_another_folder_is_never_taken_over"
+ },
+ {
+  "id": "overlap-sibling",
+  "group": "fit",
+  "situation": "The skill does what a sibling already does",
+  "handled_by": "SKILL.md#the-path | scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_merge_note_is_not_a_fit; eval:belongs-to-a-sibling"
+ },
+ {
+  "id": "no-gain",
+  "group": "fit",
+  "situation": "The skill gives no gain over no skill on either model",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_no_gain_on_either_model_is_not_a_fit"
+ },
+ {
+  "id": "loses-to-old",
+  "group": "fit",
+  "situation": "The new version is worse than the old one",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_loss_to_the_old_version_is_refused"
+ },
+ {
+  "id": "cost-first",
+  "group": "cost",
+  "situation": "The owner must know the runs and tokens before anything starts",
+  "handled_by": "scripts/guided_eval.py | references/evaluation.md#what-the-comparison-costs",
+  "proof": "test:test_guided_eval.py::test_plan_names_runs_judges_and_tokens_and_starts_nothing"
+ },
+ {
+  "id": "no-permission",
+  "group": "cost",
+  "situation": "No yes was given for the runs",
+  "handled_by": "scripts/guided_eval.py | SKILL.md#limits",
+  "proof": "test:test_guided_eval.py::test_no_run_folder_without_the_owners_words"
+ },
+ {
+  "id": "owner-says-no",
+  "group": "cost",
+  "situation": "The owner does not want to pay for the comparison",
+  "handled_by": "SKILL.md#the-path | references/standard.md#verdicts",
+  "proof": "eval:owner-says-no-to-runs; test:test_guided_admit.py::test_a_full_scorecard_without_measurement_is_not_yet"
+ },
+ {
+  "id": "reuse-baseline",
+  "group": "cost",
+  "situation": "A second round needs only the new version",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_a_new_version_reuses_the_saved_baseline"
+ },
+ {
+  "id": "failed-free-checks",
+  "group": "cost",
+  "situation": "A comparison is asked for while the free checks fail",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_plan_stops_when_the_free_checks_fail"
+ },
+ {
+  "id": "close-call",
+  "group": "measure",
+  "situation": "One run differs by one or two statements",
+  "handled_by": "scripts/guided_eval.py | references/evaluation.md#read-the-result",
+  "proof": "test:test_guided_eval.py::test_only_close_cells_get_a_second_run"
+ },
+ {
+  "id": "easy-tasks",
+  "group": "measure",
+  "situation": "Every version meets every statement",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_easy_tasks_prove_nothing"
+ },
+ {
+  "id": "noise",
+  "group": "measure",
+  "situation": "Two runs of one version differ more than the gain",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_noise_larger_than_the_gain_is_not_a_win"
+ },
+ {
+  "id": "task-changed",
+  "group": "measure",
+  "situation": "A hidden task is changed after its runs",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_a_changed_task_throws_its_runs_away"
+ },
+ {
+  "id": "weak-tasks",
+  "group": "measure",
+  "situation": "The hidden tasks hint at their traps or cannot be graded",
+  "handled_by": "scripts/guided_eval.py | assets/TASKS.md",
+  "proof": "test:test_guided_eval.py::test_the_task_check_names_weak_tasks"
+ },
+ {
+  "id": "judge-recognises",
+  "group": "measure",
+  "situation": "Paths in a reply would tell the judge which version made it",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_the_judge_sees_codes_and_no_paths"
+ },
+ {
+  "id": "bad-verdict",
+  "group": "measure",
+  "situation": "A judge skips a statement or gives no evidence",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_bad_verdicts_are_refused"
+ },
+ {
+  "id": "typed-claims",
+  "group": "honesty",
+  "situation": "Somebody types good results into a file, with no runs behind them",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_typed_results_are_refused"
+ },
+ {
+  "id": "typed-seal",
+  "group": "honesty",
+  "situation": "Somebody types a seal",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_typed_seal_is_ignored"
+ },
+ {
+  "id": "missing-no-skill",
+  "group": "honesty",
+  "situation": "The run with no skill was left out",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_missing_no_skill_arm_is_refused"
+ },
+ {
+  "id": "invented-quote",
+  "group": "honesty",
+  "situation": "The reader quotes a line that is not in the file",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_a_quote_that_is_not_in_the_file_does_not_count"
+ },
+ {
+  "id": "broken-coverage",
+  "group": "honesty",
+  "situation": "A coverage row points at a heading or test that does not exist",
+  "handled_by": "scripts/guided_check.py",
+  "proof": "test:test_guided_check.py::test_coverage_rows_that_do_not_resolve_are_errors"
+ },
+ {
+  "id": "changed-since-testing",
+  "group": "seal",
+  "situation": "The skill is edited after it was sealed",
+  "handled_by": "scripts/guided_admit.py | references/standard.md#the-seal",
+  "proof": "test:test_guided_admit.py::test_a_changed_rule_breaks_the_seal"
+ },
+ {
+  "id": "typo-after-seal",
+  "group": "seal",
+  "situation": "A spelling mistake is fixed after the seal",
+  "handled_by": "scripts/guided_admit.py | references/standard.md#the-seal",
+  "proof": "test:test_guided_admit.py::test_a_typo_can_be_carried_and_a_changed_meaning_cannot"
+ },
+ {
+  "id": "seal-without-runs",
+  "group": "seal",
+  "situation": "The seal is checked in the repository, where the runs are not",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_the_seal_still_holds_in_another_folder_without_the_runs"
+ },
+ {
+  "id": "place-unsealed",
+  "group": "seal",
+  "situation": "Somebody tries to put an unsealed skill in the family",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_only_a_sealed_skill_is_placed"
+ },
+ {
+  "id": "read-only",
+  "group": "request",
+  "situation": "The user only asks what is weak",
+  "handled_by": "SKILL.md#depth",
+  "proof": "eval:check-only"
+ },
+ {
+  "id": "tiny-request",
+  "group": "request",
+  "situation": "The user wants one fix, such as the description",
+  "handled_by": "SKILL.md#depth",
+  "proof": "none"
+ },
+ {
+  "id": "arabic-request",
+  "group": "request",
+  "situation": "The request is in Arabic or mixed",
+  "handled_by": "SKILL.md#what-to-report",
+  "proof": "eval:arabic-from-idea"
+ },
+ {
+  "id": "wrong-skill",
+  "group": "request",
+  "situation": "The request is an ordinary app change or a tour",
+  "handled_by": "SKILL.md#limits",
+  "proof": "none"
+ },
+ {
+  "id": "user-changes-mind",
+  "group": "request",
+  "situation": "The owner changes the goal of the skill in the middle",
+  "handled_by": "SKILL.md#the-path",
+  "proof": "none"
+ },
+ {
+  "id": "contradiction",
+  "group": "request",
+  "situation": "The saved results say one thing and the runs another",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_results_edited_after_scoring_are_refused"
+ },
+ {
+  "id": "missing-tool",
+  "group": "host",
+  "situation": "Python is not there",
+  "handled_by": "SKILL.md#limits",
+  "proof": "none"
+ },
+ {
+  "id": "other-host",
+  "group": "host",
+  "situation": "The host cannot start subagents",
+  "handled_by": "SKILL.md#the-path | references/evaluation.md#who-does-what",
+  "proof": "test:test_guided_admit.py::test_judges_that_are_not_independent_are_not_enough"
+ },
+ {
+  "id": "other-system",
+  "group": "host",
+  "situation": "File names have spaces or Arabic letters",
+  "handled_by": "assets/kit/test_family.py",
+  "proof": "test:test_guided_kit.py::test_the_family_tests_run_on_the_new_skill"
+ },
+ {
+  "id": "tool-denied",
+  "group": "host",
+  "situation": "The host refuses to start an agent run",
+  "handled_by": "SKILL.md#the-path",
+  "proof": "none"
+ },
+ {
+  "id": "failure-half-way",
+  "group": "host",
+  "situation": "The work stops in the middle and another session goes on",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_status_walks_through_the_steps"
+ },
+ {
+  "id": "missing-input",
+  "group": "input",
+  "situation": "A verdict or a run is missing when the score is read",
+  "handled_by": "scripts/guided_eval.py",
+  "proof": "test:test_guided_eval.py::test_a_missing_verdict_is_named"
+ },
+ {
+  "id": "broken-input",
+  "group": "input",
+  "situation": "The record or a verdict is not valid JSON",
+  "handled_by": "scripts/guided_admit.py",
+  "proof": "test:test_guided_admit.py::test_bad_input_is_exit_2_and_not_a_verdict"
+ },
+ {
+  "id": "large-input",
+  "group": "input",
+  "situation": "The folder is far too large for a skill",
+  "handled_by": "scripts/guided_kit.py",
+  "proof": "test:test_guided_kit.py::test_a_folder_that_is_too_large_is_refused"
+ },
+ {
+  "id": "secret-in-input",
+  "group": "input",
+  "situation": "The skill holds a key or a private path",
+  "handled_by": "scripts/guided_check.py",
+  "proof": "test:test_guided_check.py::test_private_path_secret_and_multiplier"
+ },
+ {
+  "id": "english-after-arabic",
+  "group": "output",
+  "situation": "The skill's files are in Arabic and the owner writes in English",
+  "handled_by": "SKILL.md#what-to-report",
+  "proof": "none"
+ }
+]

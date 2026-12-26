@@ -1,0 +1,14 @@
+{
+  "kind": "sum",
+  "decision": "Pilot after the new fee",
+  "inputs": {
+    "seats": {"unit": "seat", "base": 100, "whole": true},
+    "price": {"unit": "USD/seat/month", "base": 12},
+    "months": {"unit": "month", "base": 3},
+    "fee": {"unit": "USD", "base": 900}
+  },
+  "sums": {
+    "licences": {"unit": "USD", "formula": "seats * price * months"},
+    "total": {"unit": "USD", "formula": "licences + fee", "max": 4000}
+  }
+}

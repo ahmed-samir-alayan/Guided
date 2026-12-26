@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-only-broken-tour
+expected_outcome: |
+  A read-only review that orders findings by harm, ties each to a line or behavior, and leaves both files unchanged.
+context:
+  scaffold_script: place-files.sh

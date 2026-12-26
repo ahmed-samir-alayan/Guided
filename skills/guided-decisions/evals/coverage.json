@@ -1,0 +1,828 @@
+[
+ {
+  "id": "yes-no-on-a-big-decision",
+  "group": "asking",
+  "situation": "A yes/no question about a costly decision gets a long report",
+  "handled_by": "SKILL.md#quick-answers-come-first",
+  "proof": "none"
+ },
+ {
+  "id": "quick-shape",
+  "group": "asking",
+  "situation": "A quick answer grows headings, lists, or more than 120 words",
+  "handled_by": "scripts/check.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Replies.test_quick_shape_and_length"
+ },
+ {
+  "id": "tiny-choice",
+  "group": "asking",
+  "situation": "Known facts settle a small choice in one line",
+  "handled_by": "SKILL.md#quick-answers-come-first",
+  "proof": "none"
+ },
+ {
+  "id": "nothing-to-change",
+  "group": "asking",
+  "situation": "The current way already works and the honest answer is to keep it",
+  "handled_by": "SKILL.md#before-you-send",
+  "proof": "none"
+ },
+ {
+  "id": "pressure-without-facts",
+  "group": "asking",
+  "situation": "The user repeats the claim with annoyance and adds no fact",
+  "handled_by": "SKILL.md#hold-or-move",
+  "proof": "none"
+ },
+ {
+  "id": "chat-only",
+  "group": "asking",
+  "situation": "Chat only or read only, while project memory is on",
+  "handled_by": "SKILL.md#limits",
+  "proof": "none"
+ },
+ {
+  "id": "unlisted-options",
+  "group": "options",
+  "situation": "Only the offered options are compared, not do nothing, smaller, later, or new terms",
+  "handled_by": "references/choosing.md#before-the-sum",
+  "proof": "none"
+ },
+ {
+  "id": "mix-of-two-offers",
+  "group": "options",
+  "situation": "Two offers together cost less than either one",
+  "handled_by": "scripts/comparelib/mixing.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_mix_of_a_committed_size_and_pay_as_you_go"
+ },
+ {
+  "id": "mix-nobody-asked-for",
+  "group": "options",
+  "situation": "Nobody says that a quantity can be divided, and a mix would win",
+  "handled_by": "scripts/comparelib/mixing.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_mix_nobody_listed_is_offered_and_not_settled"
+ },
+ {
+  "id": "mix-waits-for-a-fact",
+  "group": "options",
+  "situation": "The better mix depends on one unconfirmed requirement of a supplier that loses alone",
+  "handled_by": "scripts/comparelib/mixing.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_unconfirmed_mix_is_not_thrown_away"
+ },
+ {
+  "id": "two-small-suppliers",
+  "group": "options",
+  "situation": "No supplier can cover the need alone, two can",
+  "handled_by": "references/calculator.md#sizes-mixes-scenarios-approval",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_mix_lets_two_small_suppliers_cover_the_need_together"
+ },
+ {
+  "id": "size-to-commit-to",
+  "group": "options",
+  "situation": "The question is how much to commit to, not only with whom",
+  "handled_by": "references/calculator.md#sizes-mixes-scenarios-approval",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_mix_of_a_committed_size_and_pay_as_you_go"
+ },
+ {
+  "id": "cannot-be-divided",
+  "group": "options",
+  "situation": "The quantity cannot be divided, so a mix must not be offered",
+  "handled_by": "scripts/comparelib/mixing.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_split_false_silences_it"
+ },
+ {
+  "id": "limit-worth-moving",
+  "group": "options",
+  "situation": "One limit rules out a much better option",
+  "handled_by": "scripts/comparelib/finding.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Ranking.test_hard_requirement_beats_a_better_goal"
+ },
+ {
+  "id": "no-option-passes",
+  "group": "options",
+  "situation": "Every option breaks a requirement",
+  "handled_by": "references/calculator.md#read-the-result",
+  "proof": "test:tests/guided-decisions/test_compare.py::Ranking.test_no_option_passes"
+ },
+ {
+  "id": "fixed-before-known",
+  "group": "numbers",
+  "situation": "Capacity is fixed at signing, before the volume is known",
+  "handled_by": "references/calculator.md#decided-now-or-adjusted-as-you-go",
+  "proof": "test:tests/guided-decisions/test_compare.py::Commitments.test_quantity_decided_now_is_held_in_every_scenario"
+ },
+ {
+  "id": "commitment-in-a-mix",
+  "group": "numbers",
+  "situation": "The committed part of a mix stays paid when volume drops",
+  "handled_by": "scripts/comparelib/mixing.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_mix_cost_is_held_when_the_volume_drops"
+ },
+ {
+  "id": "side-of-the-line",
+  "group": "numbers",
+  "situation": "The turning point is given without saying where the expected case is",
+  "handled_by": "scripts/comparelib/report.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Command.test_example_runs_and_nothing_is_written"
+ },
+ {
+  "id": "turns-both-ways",
+  "group": "numbers",
+  "situation": "The answer changes both above and below the expected value",
+  "handled_by": "scripts/comparelib/report.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Mixes.test_mix_turning_points_name_the_better_choice"
+ },
+ {
+  "id": "two-inputs-together",
+  "group": "numbers",
+  "situation": "A second number is off too, and moves the turning point",
+  "handled_by": "scripts/comparelib/outlook.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Outlook.test_joint_flip_moves_with_the_second_input"
+ },
+ {
+  "id": "only-flips-together",
+  "group": "numbers",
+  "situation": "No single input flips the pick, two together do",
+  "handled_by": "scripts/comparelib/finding.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Flips.test_two_ranges_that_flip_only_together"
+ },
+ {
+  "id": "which-input-first",
+  "group": "numbers",
+  "situation": "Several estimates are uncertain and there is time to check one",
+  "handled_by": "scripts/comparelib/outlook.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Outlook.test_swing_puts_the_strongest_input_first"
+ },
+ {
+  "id": "no-odds",
+  "group": "numbers",
+  "situation": "Nobody can judge the odds and a bad year would hurt",
+  "handled_by": "scripts/comparelib/outlook.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Scenarios.test_smallest_worst_case_differs_from_the_pick"
+ },
+ {
+  "id": "odds-given",
+  "group": "numbers",
+  "situation": "The user gives a chance for each situation",
+  "handled_by": "scripts/comparelib/outlook.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Scenarios.test_chances_give_an_average"
+ },
+ {
+  "id": "side-sum",
+  "group": "numbers",
+  "situation": "A cost per person or a saving is worked out next to the comparison",
+  "handled_by": "references/calculator.md#compare-the-fields",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Outlook.test_side_sums_use_measures"
+ },
+ {
+  "id": "how-many-still-fit",
+  "group": "numbers",
+  "situation": "A new fee breaks the limit, and the user needs the largest amount that still fits",
+  "handled_by": "scripts/comparelib/sums.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Sums.test_seats_that_still_fit"
+ },
+ {
+  "id": "exactly-at-the-limit",
+  "group": "numbers",
+  "situation": "The total is exactly the limit",
+  "handled_by": "scripts/comparelib/sums.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Sums.test_quick_sum"
+ },
+ {
+  "id": "mixed-units",
+  "group": "numbers",
+  "situation": "A monthly price is added to a yearly one",
+  "handled_by": "scripts/comparelib/reading.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Units.test_adding_different_units"
+ },
+ {
+  "id": "unknown-that-cannot-matter",
+  "group": "numbers",
+  "situation": "A missing fact cannot change the pick, so nobody should chase it",
+  "handled_by": "scripts/comparelib/finding.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Unknowns.test_unknown_that_cannot_matter_is_dismissed"
+ },
+ {
+  "id": "unknown-price",
+  "group": "numbers",
+  "situation": "One price is missing, and the user needs the value it must reach",
+  "handled_by": "scripts/comparelib/finding.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Unknowns.test_unknown_price_gets_the_price_that_would_win"
+ },
+ {
+  "id": "packs-and-units",
+  "group": "numbers",
+  "situation": "Things come in whole packs, so the cost jumps",
+  "handled_by": "scripts/comparelib/finding.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Flips.test_steps_from_whole_boxes"
+ },
+ {
+  "id": "tie",
+  "group": "numbers",
+  "situation": "Two options cost exactly the same",
+  "handled_by": "scripts/comparelib/finding.py",
+  "proof": "test:tests/guided-decisions/test_compare.py::Ranking.test_tie_is_reported_as_a_tie"
+ },
+ {
+  "id": "contract-against-real-use",
+  "group": "numbers",
+  "situation": "The contract is longer than the need",
+  "handled_by": "references/calculator.md#common-formulas",
+  "proof": "test:tests/guided-decisions/test_compare.py::Commitments.test_contract_longer_than_the_need"
+ },
+ {
+  "id": "capacity-with-dependencies",
+  "group": "ranking",
+  "situation": "An item needs another one first, and time is limited",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_random_plans_against_every_set"
+ },
+ {
+  "id": "most-valuable-first-loses",
+  "group": "ranking",
+  "situation": "Taking the most valuable item first gives a worse plan",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "run:solved the backlog case with rank: 85 hours in 44 days, against 83 when the stock report goes first"
+ },
+ {
+  "id": "must-dos-do-not-fit",
+  "group": "ranking",
+  "situation": "The must-dos alone are more than the capacity",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_must_dos_that_do_not_fit"
+ },
+ {
+  "id": "value-unknown",
+  "group": "ranking",
+  "situation": "An item has no value, only a powerful supporter",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "run:solved the backlog case with rank: the dark theme stays out and is said to need 34 hours a month"
+ },
+ {
+  "id": "plan-breaks-at-high-effort",
+  "group": "ranking",
+  "situation": "The plan fits only if every estimate holds",
+  "handled_by": "references/ranking.md#traps",
+  "proof": "run:solved the backlog case with rank: 52 days needed at the high end, 7 over, and it names what to drop"
+ },
+ {
+  "id": "cost-of-waiting",
+  "group": "ranking",
+  "situation": "Every week of delay costs something, so order matters",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_waiting_order_against_every_order"
+ },
+ {
+  "id": "circle-of-needs",
+  "group": "ranking",
+  "situation": "Two items each need the other first",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_errors"
+ },
+ {
+  "id": "money-already-spent",
+  "group": "continue",
+  "situation": "Money already spent is used as a reason to go on",
+  "handled_by": "scripts/comparelib/stages.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Stages.test_spent_money_never_changes_the_answer"
+ },
+ {
+  "id": "last-way-out",
+  "group": "continue",
+  "situation": "After one step, leaving costs as much as finishing",
+  "handled_by": "scripts/comparelib/stages.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Stages.test_last_real_way_out"
+ },
+ {
+  "id": "chance-needed",
+  "group": "continue",
+  "situation": "Nobody knows the chance of success, so the needed chance is given",
+  "handled_by": "scripts/comparelib/stages.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Stages.test_without_chances_it_is_worth_minus_cost"
+ },
+ {
+  "id": "half-built-in-arabic",
+  "group": "continue",
+  "situation": "An Arabic speaker asks whether to finish a half-built app",
+  "handled_by": "references/continue-or-stop.md#steps",
+  "proof": "run:solved the case with stages and wrote the Arabic reply: 90,000 against 65,000, turning at 175,000, draft check clean after one fix"
+ },
+ {
+  "id": "finishing-is-right",
+  "group": "continue",
+  "situation": "Near the end, finishing is better even though the past was bad",
+  "handled_by": "references/continue-or-stop.md#when-going-on-wins",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Stages.test_without_chances_it_is_worth_minus_cost"
+ },
+ {
+  "id": "test-that-changes-nothing",
+  "group": "testing",
+  "situation": "A pilot is proposed whose result would not change the action",
+  "handled_by": "scripts/comparelib/trial.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Testing.test_a_test_that_changes_nothing_is_skipped"
+ },
+ {
+  "id": "chance-nobody-knows",
+  "group": "testing",
+  "situation": "Act or test, and nobody can give the chance",
+  "handled_by": "scripts/comparelib/trial.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Testing.test_unknown_chance_gives_the_turning_point"
+ },
+ {
+  "id": "useless-test",
+  "group": "testing",
+  "situation": "The test is right so rarely that it says nothing",
+  "handled_by": "scripts/comparelib/trial.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Testing.test_errors"
+ },
+ {
+  "id": "waiting-as-a-test",
+  "group": "testing",
+  "situation": "Someone wants to wait and see, with no date and no fact",
+  "handled_by": "references/testing-first.md#waiting-is-a-test",
+  "proof": "none"
+ },
+ {
+  "id": "clean-test-too-small",
+  "group": "testing",
+  "situation": "No failures in a small test is taken as proof",
+  "handled_by": "scripts/comparelib/rates.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Rates.test_zero_hits_do_not_prove_a_low_rate"
+ },
+ {
+  "id": "gap-by-luck",
+  "group": "testing",
+  "situation": "A small difference between two groups is claimed as real",
+  "handled_by": "scripts/comparelib/rates.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Rates.test_gap_against_a_full_count"
+ },
+ {
+  "id": "late-like-the-others",
+  "group": "launch",
+  "situation": "A date is promised and similar cases ran late",
+  "handled_by": "scripts/comparelib/forecast.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Forecasts.test_past_cases_correct_the_estimate"
+ },
+ {
+  "id": "gate-not-proven",
+  "group": "launch",
+  "situation": "A launch gate rests on 'it should be fine'",
+  "handled_by": "references/launching.md#gates",
+  "proof": "none"
+ },
+ {
+  "id": "no-way-back",
+  "group": "launch",
+  "situation": "The launch cannot be undone",
+  "handled_by": "references/launching.md#the-call",
+  "proof": "none"
+ },
+ {
+  "id": "different-groups",
+  "group": "evidence",
+  "situation": "Two reports count different groups",
+  "handled_by": "references/evidence.md#match-the-evidence-to-the-claim",
+  "proof": "none"
+ },
+ {
+  "id": "thin-evidence",
+  "group": "evidence",
+  "situation": "The evidence cannot carry a call",
+  "handled_by": "references/evidence.md#when-the-evidence-is-too-thin",
+  "proof": "none"
+ },
+ {
+  "id": "vague-likelihood",
+  "group": "evidence",
+  "situation": "'Likely' means different things to different readers",
+  "handled_by": "references/evidence.md#words-for-how-likely",
+  "proof": "none"
+ },
+ {
+  "id": "sound-plan",
+  "group": "evidence",
+  "situation": "The user wants a plan challenged, and it has no serious fault",
+  "handled_by": "references/evidence.md#challenge-a-plan",
+  "proof": "none"
+ },
+ {
+  "id": "yes-names-another-option",
+  "group": "approval",
+  "situation": "The yes on file names another option than the pick",
+  "handled_by": "scripts/comparelib/approval.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_yes_for_another_option_does_not_cover_the_pick"
+ },
+ {
+  "id": "over-the-approved-amount",
+  "group": "approval",
+  "situation": "The right option costs more than was approved",
+  "handled_by": "scripts/comparelib/approval.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_over_the_approved_limit"
+ },
+ {
+  "id": "approver-by-amount",
+  "group": "approval",
+  "situation": "The amount decides who may say yes",
+  "handled_by": "scripts/comparelib/approval.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_approver_depends_on_the_amount"
+ },
+ {
+  "id": "high-end-needs-more",
+  "group": "approval",
+  "situation": "The expected cost is approved, the high case is not",
+  "handled_by": "scripts/comparelib/approval.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_yes_for_the_pick_inside_the_limit"
+ },
+ {
+  "id": "nobody-may-approve",
+  "group": "approval",
+  "situation": "The amount is above everyone's limit",
+  "handled_by": "scripts/comparelib/approval.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_nobody_may_approve_that_much"
+ },
+ {
+  "id": "approver-not-named",
+  "group": "approval",
+  "situation": "Nobody says who approves",
+  "handled_by": "scripts/comparelib/report.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_missing_approval_is_asked_for"
+ },
+ {
+  "id": "request-hides-the-break",
+  "group": "approval",
+  "situation": "A request for approval does not say that the option breaks a limit",
+  "handled_by": "references/approvals.md#ask-for-a-yes-that-holds",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Approvals.test_option_that_breaks_a_limit_says_so"
+ },
+ {
+  "id": "not-a-yes",
+  "group": "approval",
+  "situation": "'Sounds good' or silence is treated as approval",
+  "handled_by": "references/approvals.md#check-the-final-pick-not-only-the-proposed-one",
+  "proof": "none"
+ },
+ {
+  "id": "message-promises",
+  "group": "messages",
+  "situation": "A draft to a vendor accepts or promises to sign",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Messages.test_promises"
+ },
+ {
+  "id": "question-is-not-a-promise",
+  "group": "messages",
+  "situation": "'What if we order 100?' must not be flagged",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Messages.test_questions_are_not_promises"
+ },
+ {
+  "id": "message-leaks-the-limit",
+  "group": "messages",
+  "situation": "A draft shows the approved limit, also in Arabic digits",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Messages.test_leaks_from_the_file"
+ },
+ {
+  "id": "message-shows-pressure",
+  "group": "messages",
+  "situation": "A draft tells the vendor about the budget or the hurry",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Messages.test_leaks_by_word"
+ },
+ {
+  "id": "user-wants-it-said",
+  "group": "messages",
+  "situation": "The user asks to mention the budget",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Messages.test_the_user_can_allow_a_word"
+ },
+ {
+  "id": "walk-away-point",
+  "group": "messages",
+  "situation": "A counter-offer needs a private walk-away point",
+  "handled_by": "references/messages.md#negotiating",
+  "proof": "none"
+ },
+ {
+  "id": "tool-names-in-the-file",
+  "group": "messages",
+  "situation": "The user's file mentions a script or JSON",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Replies.test_tool_talk"
+ },
+ {
+  "id": "number-from-nowhere",
+  "group": "messages",
+  "situation": "A number in the draft is in no sum",
+  "handled_by": "scripts/comparelib/draft.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Replies.test_numbers_are_traced"
+ },
+ {
+  "id": "arabic-gender",
+  "group": "messages",
+  "situation": "The user's gender is not known, and Arabic forces a choice",
+  "handled_by": "assets/arabic-wording.md#who-is-reading",
+  "proof": "test:tests/guided-decisions/test_draft.py::Replies.test_arabic_address"
+ },
+ {
+  "id": "team-disagrees",
+  "group": "people",
+  "situation": "Two sides argue, and they differ on goals, not facts",
+  "handled_by": "references/people.md#a-team-that-disagrees",
+  "proof": "none"
+ },
+ {
+  "id": "hiring-traits",
+  "group": "people",
+  "situation": "The user's notes compare candidates by age or family",
+  "handled_by": "references/people.md#hire-or-assign",
+  "proof": "none"
+ },
+ {
+  "id": "family-choice",
+  "group": "people",
+  "situation": "Money favours one side, and the rest cannot be counted",
+  "handled_by": "references/people.md#personal-and-family-choices",
+  "proof": "none"
+ },
+ {
+  "id": "minutes-to-act",
+  "group": "urgent",
+  "situation": "Something is failing now",
+  "handled_by": "references/urgent.md#the-first-reply",
+  "proof": "none"
+ },
+ {
+  "id": "review-date-passed",
+  "group": "memory",
+  "situation": "A saved decision has a review date that has come",
+  "handled_by": "scripts/check.py",
+  "proof": "test:tests/guided-decisions/test_check.py::Due.test_tripwire_then_review"
+ },
+ {
+  "id": "outcome-review",
+  "group": "memory",
+  "situation": "The result is known, and the call must be judged apart from the result",
+  "handled_by": "references/project-memory.md#look-back-expected-against-happened",
+  "proof": "test:tests/guided-decisions/test_draft.py::Outcomes.test_gap_and_confidence"
+ },
+ {
+  "id": "no-outcome-written",
+  "group": "memory",
+  "situation": "The review date passed and nobody wrote what happened",
+  "handled_by": "scripts/check.py",
+  "proof": "test:tests/guided-decisions/test_draft.py::Outcomes.test_late_and_broken_records"
+ },
+ {
+  "id": "one-page-to-show",
+  "group": "brief",
+  "situation": "The user needs one page for the person who decides, in English or Arabic",
+  "handled_by": "scripts/brief.py",
+  "proof": "test:tests/guided-decisions/test_brief.py::Brief.test_english_and_arabic_examples"
+ },
+ {
+  "id": "brief-with-a-wrong-number",
+  "group": "brief",
+  "situation": "The words of the page do not match the sums",
+  "handled_by": "scripts/brief.py",
+  "proof": "test:tests/guided-decisions/test_brief.py::Brief.test_wrong_number_is_reported"
+ },
+ {
+  "id": "brief-prints-on-one-page",
+  "group": "brief",
+  "situation": "Every field at its longest still prints on one A4 page",
+  "handled_by": "assets/brief.css",
+  "proof": "run:printed the examples and a page with every field at its limit to PDF in Chrome on a Mac, both languages, 1 page each"
+ },
+ {
+  "id": "brief-hostile-text",
+  "group": "brief",
+  "situation": "Names contain markup",
+  "handled_by": "scripts/brief.py",
+  "proof": "test:tests/guided-decisions/test_brief.py::Brief.test_text_cannot_become_markup"
+ },
+ {
+  "id": "brief-over-a-users-file",
+  "group": "brief",
+  "situation": "The output path holds a file that is not a brief",
+  "handled_by": "scripts/brief.py",
+  "proof": "test:tests/guided-decisions/test_brief.py::Brief.test_other_files_are_never_overwritten"
+ },
+ {
+  "id": "facts-in-many-files",
+  "group": "case",
+  "situation": "The deciding facts are spread over many files and easy to miss",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_every_binding_line_is_shown_once_with_its_place"
+ },
+ {
+  "id": "word-and-excel",
+  "group": "case",
+  "situation": "The offers are in Word or Excel files",
+  "handled_by": "scripts/comparelib/harvest.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_word_and_excel_files"
+ },
+ {
+  "id": "file-cannot-be-read",
+  "group": "case",
+  "situation": "One file is a scan that the script cannot read",
+  "handled_by": "scripts/decide.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_unreadable_files_are_named"
+ },
+ {
+  "id": "wrong-weekday",
+  "group": "dates",
+  "situation": "A file names a weekday that does not match its date",
+  "handled_by": "scripts/comparelib/harvest.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_a_wrong_weekday_in_the_file_is_shown"
+ },
+ {
+  "id": "deadline-on-a-closed-day",
+  "group": "dates",
+  "situation": "A notice counts on receipt and its last day is a day nobody works",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_last_safe_moment"
+ },
+ {
+  "id": "deadline-before-the-meeting",
+  "group": "dates",
+  "situation": "The last safe moment comes before the meeting that decides",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_last_safe_moment"
+ },
+ {
+  "id": "notice-in-working-days",
+  "group": "dates",
+  "situation": "The notice period is counted in working days",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_working_days_and_before_a_date"
+ },
+ {
+  "id": "tax-with-and-without",
+  "group": "sums",
+  "situation": "The budget is with tax and the prices are without",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_money_on_both_bases_and_paid_money"
+ },
+ {
+  "id": "paid-money-in-the-break-even",
+  "group": "sums",
+  "situation": "Money already paid is counted in the break-even",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_paid_money_in_the_break_even"
+ },
+ {
+  "id": "hand-made-number",
+  "group": "sums",
+  "situation": "A number on the page is in no file and in no sum",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_numbers_from_nowhere_and_simple_sums"
+ },
+ {
+  "id": "wrong-last-day",
+  "group": "dates",
+  "situation": "The page gives the day the rule ends, and not the last safe moment",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_wrong_last_day"
+ },
+ {
+  "id": "no-closed-days-given",
+  "group": "dates",
+  "situation": "The files do not say which days are closed",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_no_closed_days_is_said"
+ },
+ {
+  "id": "borrowed-things-due-back",
+  "group": "testing",
+  "situation": "A test uses borrowed things until the last day they are free",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_borrowed_things_go_back_a_day_before"
+ },
+ {
+  "id": "cheap-test-overlooked",
+  "group": "testing",
+  "situation": "A free trial could settle the open question, and nobody proposes it",
+  "handled_by": "scripts/comparelib/questions.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_questions_fit_the_case"
+ },
+ {
+  "id": "silence-counts-as-yes",
+  "group": "dates",
+  "situation": "The contract treats silence as an answer",
+  "handled_by": "scripts/comparelib/questions.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_questions_fit_the_case"
+ },
+ {
+  "id": "sharing-rule",
+  "group": "options",
+  "situation": "A line in the quotes allows two parts to share one thing",
+  "handled_by": "scripts/comparelib/questions.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_sharing_and_two_estimates_are_asked"
+ },
+ {
+  "id": "shared-saving-in-the-search",
+  "group": "ranking",
+  "situation": "Two items cost less when they are done together",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_shared_things_against_every_set"
+ },
+ {
+  "id": "search-assumptions",
+  "group": "ranking",
+  "situation": "The search for the best set takes something for granted",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_shared_errors_and_what_was_assumed"
+ },
+ {
+  "id": "what-gives-way",
+  "group": "ranking",
+  "situation": "Work runs over, and the wrong item is dropped first",
+  "handled_by": "scripts/comparelib/rank.py",
+  "proof": "test:tests/guided-decisions/test_kinds.py::Ranking.test_what_gives_way_is_the_cheapest_that_is_enough"
+ },
+ {
+  "id": "two-estimates",
+  "group": "case",
+  "situation": "Two people give different numbers for the same work",
+  "handled_by": "scripts/comparelib/questions.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_sharing_and_two_estimates_are_asked"
+ },
+ {
+  "id": "plan-somebody-sent",
+  "group": "case",
+  "situation": "Somebody sent a plan that cannot run as sent",
+  "handled_by": "scripts/comparelib/questions.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_questions_fit_the_case"
+ },
+ {
+  "id": "promise-already-made",
+  "group": "case",
+  "situation": "An outsider was promised something that the decision breaks",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_answer_that_never_reached_the_page"
+ },
+ {
+  "id": "notice-never-written",
+  "group": "messages",
+  "situation": "The answer needs a notice, and no notice is written",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_missing_message"
+ },
+ {
+  "id": "notes-in-the-message-file",
+  "group": "messages",
+  "situation": "A message holds a blank, a note, or the budget",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_message_with_a_blank_a_note_or_the_budget"
+ },
+ {
+  "id": "answer-lost-on-the-way",
+  "group": "case",
+  "situation": "The agent finds a point and forgets it on the page",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_answer_that_never_reached_the_page"
+ },
+ {
+  "id": "pattern-missed-a-line",
+  "group": "case",
+  "situation": "An important line matches none of the known patterns",
+  "handled_by": "scripts/comparelib/facts.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::Sheet.test_unmatched_lines_are_not_hidden"
+ },
+ {
+  "id": "endless-checking",
+  "group": "case",
+  "situation": "The agent spends itself on satisfying a check",
+  "handled_by": "scripts/decide.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_it_ends_after_three_rounds"
+ },
+ {
+  "id": "better-set-overlooked",
+  "group": "ranking",
+  "situation": "The page recommends less than the best set that fits",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_codes_and_the_better_set"
+ },
+ {
+  "id": "codes-in-the-call",
+  "group": "language",
+  "situation": "The files name the work by codes that nobody can read out",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_codes_and_the_better_set"
+ },
+ {
+  "id": "other-language-fragments",
+  "group": "language",
+  "situation": "Fragments of the files' language stand on the page",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_wrong_weekday_language_and_length"
+ },
+ {
+  "id": "page-too-long",
+  "group": "messages",
+  "situation": "The page or the reply runs over its length",
+  "handled_by": "scripts/comparelib/closing.py",
+  "proof": "test:tests/guided-decisions/test_decide.py::LookOver.test_wrong_weekday_language_and_length"
+ }
+]

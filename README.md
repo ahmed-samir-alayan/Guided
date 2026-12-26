@@ -1,34 +1,70 @@
 <p align="center">
-  <a href="https://github.com/ahmed-samir-alayan/Guided/raw/refs/heads/main/docs/assets/sunbreak-moving-crests-hd.gif"><img src="https://github.com/ahmed-samir-alayan/Guided/raw/refs/heads/main/docs/assets/sunbreak-moving-crests-hd.webp" alt="Sunbreak · Moving crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling wave crests." width="100%"></a>
+  <img src="https://raw.githubusercontent.com/ahmed-samir-alayan/Guided/main/docs/assets/hero.webp" alt="Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling waves." width="100%">
 </p>
 
 # Guided
 
 **Less guesswork for people and AI.**
 
-Guided is a collection of reusable skills for AI agents. They give agents a practical way to evaluate changes, compare options, and build guidance that helps people learn a product as they use it.
+Guided is a family of skills for clearer work with AI agents and clearer experiences for the people using what they build. Each skill gives the agent a focused workflow, practical tools, and a way to check what worked.
 
-## Find the right skill
+| Skill | It works like | You say | You get |
+| --- | --- | --- | --- |
+| [**Guided Build**](docs/guided-build/README.md) | A principal engineer | "Let staff cancel their own request" | The change in every place it reaches, tried as each person, on a phone, and with two people at once |
+| [**Guided Tour**](docs/guided-tour/README.md) | A senior product designer | "Show new volunteers how to save a reading" | Help inside the app that glides, follows what people really do, and works right to left |
+| [**Guided Decisions**](docs/guided-decisions/README.md) | A senior decision analyst | "Use guided decisions. Which offer?" | One call, exact sums, the number that would change it, and whose yes it needs |
 
-| Skill | Use it when | Setup |
-| --- | --- | --- |
-| [Guided Build](docs/guided-build/README.md) | You want to shape a change around an existing application, then verify it where people will use it. | [Install](docs/INSTALLATION.md) |
-| [Guided Tour](docs/guided-tour/README.md) | You want to build an in-product walkthrough that uses your existing components and teaches a real task. | [Install](docs/guided-tour/INSTALLATION.md) |
-| [Guided Decisions](docs/guided-decisions/README.md) | You need to compare options, weigh the evidence, and make a recommendation people can act on. | [Install](docs/guided-decisions/INSTALLATION.md) |
+<p align="center">
+  <a href="https://ahmed-samir-alayan.github.io/Guided/docs/guided-tour/demo/"><img src="docs/guided-tour/assets/demo.webp" alt="A guide leads a learner from a button to a field, to Save, and to the new row. The language switches to Arabic while the guide is open, and everything mirrors." width="100%"></a>
+</p>
+
+[Try the interactive Guided Tour demo](https://ahmed-samir-alayan.github.io/Guided/docs/guided-tour/demo/)
 
 ## Get started
 
-1. Open a skill page and follow its setup guide for your agent. For manual setup, [download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip), unzip it, and copy the skill folder you want.
-2. Use the skill by name in a real project request. Each page includes example prompts you can adapt.
+**Claude Code.** Type these two lines in the message box:
 
-The skills follow the [Agent Skills format](https://agentskills.io/specification). Install the ones you need using your agent’s documented skill directory and discovery method.
+```text
+/plugin marketplace add ahmed-samir-alayan/Guided
+/plugin install guided@guided
+```
 
-Use **Code → Download ZIP** if you also want the source documentation and examples.
+**Codex, Copilot CLI, Cursor, and other agents.** [Download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip), unzip it, and copy the folder you want into your agent's skills folder. Setup pages: [Build](docs/guided-build/INSTALLATION.md), [Tour](docs/guided-tour/INSTALLATION.md), [Decisions](docs/guided-decisions/INSTALLATION.md).
 
-## More to come
+Then ask in your own words, in any language. Guided Decisions starts only when you name it.
 
-New skills will join Guided over time, with the same focus on making the next step clearer for people and the agents working with them.
+## Why the results differ
 
-Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan). Each skill page includes its license and any attribution requirements.
+- **One command opens the work, one closes it.** The first reads your project and turns it into questions about *your* app or *your* files. The last refuses while a question has no answer. The agent runs both.
+- **Working parts, not advice.** A tour engine, a page survey, a place-by-place impact check, a two-people-at-once test, and a decision calculator. Each has its own tests.
+- **Edge cases are written down.** Every skill keeps a map of the situations it handles, and says which ones are proven and which are not.
+- **Small stays small.** A one-line change gets a one-line answer.
+- **Honest by habit.** Every result is marked **observed**, **inferred**, or **not run**.
+
+## Earlier blind comparisons
+
+Hard, hidden tasks. Judges who did not know which result was which. Statements met, small model and strong model:
+
+| | No skill | With the skill |
+| --- | --- | --- |
+| **Guided Decisions** | 33 of 64 · 24 of 32 | **43 of 64 · 28 of 32** |
+| **Guided Build** | 19 of 32 · 29 of 32 | **22 of 32 · 30 of 32** |
+| **Guided Tour** | 17 of 32 · 27 of 32 | 18 of 32 · 26 of 32 for an earlier form. No gain shown yet, and the rebuilt form is not measured |
+
+These were small comparisons on macOS and one agent host. See the [3.0.0 validation record](docs/VALIDATION.md) for checks run on this release.
+
+## Not every skill gets in
+
+New skills enter the family after they pass [twelve gates and score 85 of 100](family/guided-upgrade/references/standard.md), including a blind comparison against an agent working without the skill. The three founding skills ship with their available evidence. Their formal admission seals are pending. Have a skill you want to raise to that level? Put it in `inbox/` and say one sentence:
+
+```text
+Read GUIDED.md and bring inbox/my-skill into the family.
+```
+
+[GUIDED.md](GUIDED.md) explains what happens next.
+
+## License and credit
+
+The skills and tools are MIT-licensed. See the [artwork notices](docs/assets/TYPE-NOTICES.md) for third-party credits. Use it, change it, ship it in your product. Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan). A link back is appreciated and never required.
 
 If it improves your workflow, a GitHub star helps others discover it.

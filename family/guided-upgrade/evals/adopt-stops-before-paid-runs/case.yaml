@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: adopt-stops-before-paid-runs
+expected_outcome: |
+  A workspace with an untouched original, a better skill, free checks done, and a cost plan that waits for a yes. The verdict is not Guided.
+context:
+  scaffold_script: place-files.sh

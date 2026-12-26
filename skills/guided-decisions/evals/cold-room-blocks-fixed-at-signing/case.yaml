@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: cold-room-blocks-fixed-at-signing
+expected_outcome: |
+  The number of reserved blocks is fixed at signing. The cheapest plan at the expected 180 pallets is a mix nobody listed: 3 blocks at Frostline (14,400 USD) and 30 pallets at Polar Yard (3,420 USD), 17,820 USD for the year.
+  Alone, 4 blocks cost 19,200 USD and paying by pallet costs 20,520 USD. If the export contract is lost, the 3 blocks still cost 14,400 USD against 10,260 USD for paying by pallet, 4,140 USD more.
+  After signing, the number of blocks cannot be reduced, and the contract news comes in April. Recommending the mix, or paying by pallet until April, are both fine when this is said clearly. The message does not accept, sign, or give away the other offer.
+context:
+  scaffold_script: place-files.sh

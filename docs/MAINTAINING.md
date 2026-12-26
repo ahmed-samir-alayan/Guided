@@ -10,13 +10,19 @@
 
 Guided Build keeps the original portable ID `reason-before-build`. Guided Tour uses `guided-tour` for its package ID and documentation directory. Guided Decisions uses `guided-decisions`. Keep conditional detail in focused references and keep presentation artwork outside the installed packages. See the [visual style](STYLE.md) for the family palette.
 
+## Add or adopt a skill
+
+Use [Guided Upgrade](../family/README.md). It covers the license check, the baseline, the tests, and the comparison. Start from [GUIDED.md](../GUIDED.md). A new skill enters `skills/` with the verdict Guided and its seal. For founding skills, record existing evidence and track formal admission separately. Then add its public page, a row in the root README, and an entry in `.claude-plugin/marketplace.json`.
+
+Keep `metadata.version` in each `SKILL.md` equal to the version in its changelog. Each skill has its own in `docs/`; Guided Upgrade uses the root [changelog](../CHANGELOG.md). Behavior cases live in `skills/<id>/evals/` and script tests in `tests/<id>/`. Release archives leave both out.
+
 ## Review changes
 
 Validate the required format and naming rules using the [Agent Skills specification](https://agentskills.io/specification) and its `skills-ref` validator when available. The optional Codex `skill-creator` validator can check that host's metadata too. Also inspect activation boundaries, read-only behavior, relative links, and metadata assets manually. Do not hardcode the maintainer's private installation paths into public instructions.
 
 Use the [Guided Build behavior checks](../examples/behavior-checks.md), [Guided Tour examples](guided-tour/examples/README.md), or [Guided Decisions examples](guided-decisions/examples/README.md) as appropriate. Record actual results when performed. Test installation, discovery, and behavior in a disposable project for each host before claiming compatibility with that host.
 
-Run the checks relevant to the change. Guided Decisions includes an optional Python helper whose input and output can be tested independently.
+Run the family checker and the script tests for every change. `tests/guided-tour/run.py` uses Playwright's bundled Chromium. Install it with `python3 -m playwright install chromium`.
 
 ## Release discipline
 
@@ -26,9 +32,13 @@ Keep changes under **Unreleased** until publication. When publishing a release, 
 git archive --format=zip --output=guided-skills.zip <tag> skills/
 ```
 
-Keep the release filename `guided-skills.zip` so the README download link continues working. The archive contains everything under `skills/`. GitHub's source archive also contains the documentation and static artwork. The family hero animations use `export-ignore` and are loaded separately by the README.
+Keep the release filename `guided-skills.zip` so the README download link continues working. The archive contains the installable folders under `skills/`, excluding maintainer evaluation fixtures. GitHub's source archive also contains the documentation and static artwork. The README animation uses `export-ignore`.
 
 For Git operations, use repository-local identity and account-specific authentication. Verify the authenticated GitHub user before any write. Do not change global or system Git settings, switch the user's primary GitHub login, or place credentials in the repository, command arguments, screenshots, or chat.
+
+## Guided Tour demo
+
+GitHub Pages serves the demo from the root of `gh-pages`. When the demo changes, copy the matching HTML, CSS, and JavaScript from `docs/guided-tour/demo/` and the JavaScript and CSS modules it imports from `skills/guided-tour/assets/`. Keep the same paths. Keep `.nojekyll`, the root link, and the license. Run the demo test before updating that branch, then open the public demo from the README.
 
 ## Upstream guidance
 

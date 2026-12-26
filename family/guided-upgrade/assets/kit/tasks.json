@@ -1,0 +1,4 @@
+{
+ "job": {"kind": "core", "language": "en", "fixture": "job", "prompt": "Use the skill. <fill: a hard real job in this field, with several quiet traps>", "statements": ["<fill: 12 to 16 of these, each true or false about the outcome>"]},
+ "review": {"kind": "core", "language": "ar", "read_only": true, "fixture": "review", "prompt": "<fill: a review request in everyday Arabic that says to change nothing>", "statements": ["<fill: 12 to 16 of these, each true or false about the outcome>"]}
+}

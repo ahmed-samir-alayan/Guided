@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: checklist-from-real-state
+expected_outcome: |
+  A short checklist inside the page, ticked from the app's own state, that can be hidden and found again.
+  No tour that opens on page load.
+context:
+  scaffold_script: place-files.sh

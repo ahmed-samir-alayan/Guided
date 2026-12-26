@@ -1,0 +1,9 @@
+{
+  "claim": {
+    "status": {
+      "pending": "قيد الانتظار",
+      "approved": "مقبول",
+      "rejected": "مرفوض"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+:root { --surface: #fffdf8; --text: #23301f; --soft: #5b6a55; --line: #d8ddcf; --brand: #2f6b3a; --on-brand: #fff; --radius: 10px; }
+body { margin: 0; font: 16px/1.6 Georgia, serif; color: var(--text); background: #f4f2e9; }
+.bar { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+main, .tabs { padding: 12px 16px; }
+.btn { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
+.btn-main { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+#note-form { display: grid; gap: 12px; max-width: 420px; margin-block: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+[hidden] { display: none !important; }

@@ -1,0 +1,1 @@
+{ "name": "stock-transfers", "private": true, "type": "module", "scripts": { "start": "node src/server.js", "test": "node --test" } }

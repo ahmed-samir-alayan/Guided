@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<style>body { margin: 0; padding: 20px; font: 16px/1.5 sans-serif; } button { min-height: 32px; margin: 10px; }</style></head>
+<body>
+<button id="help">Help</button> <button id="a">A</button> <button id="b">B</button>
+<script type="module">
+  // ?early: the tour closes itself after the first card. Otherwise its last step is optional and never shows.
+  import { createTour } from '../../skills/guided-tour/assets/guided-tour.js';
+  const $ = (id) => document.getElementById(id);
+  let hasLeft = false;
+  const step = (id, target) => ({ id, target, title: `Title ${id}`, body: `Body ${id}` });
+  const tour = createTour({
+    id: 'closes', launcher: () => $('help'), activeWhile: () => !(location.search === '?early' && hasLeft),
+    onEvent: (e) => { if (e.step === 'b') hasLeft = true; },
+    steps: [step('a', '#a'), { ...step('b', '#b'), prepare: () => { hasLeft = true; } }, { ...step('gone', '#gone'), optional: true, timeout: 100 }],
+  });
+  $('help').onclick = () => { hasLeft = false; tour.start(); };
+</script>
+</body>
+</html>

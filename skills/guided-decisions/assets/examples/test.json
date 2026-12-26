@@ -1,0 +1,13 @@
+{
+  "kind": "test",
+  "decision": "Roll out the new checkout now, or run a trial first",
+  "unit": "USD",
+  "good": "It sells more",
+  "bad": "It sells less",
+  "chance": {"base": 0.6, "low": 0.4, "high": 0.8, "evidence": "inferred", "source": "3 of 5 earlier changes helped"},
+  "acts": {
+    "Roll out now": {"good": 50000, "bad": -40000},
+    "Keep the old one": {"good": 0, "bad": 0}
+  },
+  "test": {"name": "A two week trial", "cost": 1500, "delay_cost": 2000, "right_when_good": 0.85, "right_when_bad": 0.8}
+}

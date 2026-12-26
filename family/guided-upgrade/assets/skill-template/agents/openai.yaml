@@ -1,0 +1,7 @@
+interface:
+  display_name: "<fill: Guided Name>"
+  short_description: "<fill: the result in a few words>"
+  default_prompt: "Use $your-skill-id to <fill: a typical request>."
+
+policy:
+  allow_implicit_invocation: true

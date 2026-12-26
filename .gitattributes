@@ -7,5 +7,9 @@
 *.png binary
 
 # README artwork is served from GitHub. Keep source downloads lightweight.
+/docs/assets/hero.webp export-ignore
 /docs/assets/sunbreak-moving-crests*.gif export-ignore
 /docs/assets/sunbreak-moving-crests*.webp export-ignore
+
+# Test cases stay in the repository and out of the skills people download.
+/skills/*/evals export-ignore

@@ -1,0 +1,6 @@
+body { margin: 0; font: 16px/1.5 "Trebuchet MS", sans-serif; color: #2b2118; background: #f7f1e6; }
+header { display: flex; justify-content: space-between; padding: 12px 20px; background: #7a3b1d; color: #fff; }
+main { max-width: 720px; margin: 0 auto; padding: 20px; }
+.card { margin-block-end: 16px; padding: 16px; background: #fffaf1; border: 1px solid #e2d3b8; border-radius: 10px; }
+.btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #7a3b1d; color: #fff; font: inherit; }
+input { min-height: 40px; font: inherit; }

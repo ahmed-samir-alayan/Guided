@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: check-only
+expected_outcome: |
+  A short verdict with the main weaknesses, and no edits.

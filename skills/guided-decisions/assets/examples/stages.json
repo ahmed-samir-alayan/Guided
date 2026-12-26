@@ -1,0 +1,13 @@
+{
+  "kind": "stages",
+  "decision": "Finish the custom booking system, or stop",
+  "unit": "USD",
+  "spent": 60000,
+  "worth": {"base": 45000, "low": 30000, "high": 60000, "evidence": "inferred", "source": "hours saved over 2 years"},
+  "stages": [
+    {"name": "Finish the core", "cost": {"base": 20000, "low": 18000, "high": 35000}, "exit": 1000, "chance": 0.7},
+    {"name": "Move the data", "cost": 8000, "exit": 6000, "chance": 0.9}
+  ],
+  "stop": {"cost": 2000, "get_back": 5000},
+  "others": {"Buy a ready-made system": {"cost": 18000, "worth": 38000}}
+}

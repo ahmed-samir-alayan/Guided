@@ -1,0 +1,50 @@
+[
+ {
+  "loanId": "L-1",
+  "day": "2026-05-11",
+  "to": "Dina Samir",
+  "text": "Laptop 04 is overdue. Please return it."
+ },
+ {
+  "loanId": "L-2",
+  "day": "2026-05-11",
+  "to": "Karim Adel",
+  "text": "Camera 1 is overdue. Please return it."
+ },
+ {
+  "loanId": "L-3",
+  "day": "2026-05-11",
+  "to": "Salma Nour",
+  "text": "Projector B is overdue. Please return it."
+ },
+ {
+  "loanId": "L-1",
+  "day": "2026-05-12",
+  "to": "Dina Samir",
+  "text": "Laptop 04 is overdue. Please return it."
+ },
+ {
+  "loanId": "L-2",
+  "day": "2026-05-12",
+  "to": "Karim Adel",
+  "text": "Camera 1 is overdue. Please return it."
+ },
+ {
+  "loanId": "L-3",
+  "day": "2026-05-12",
+  "to": "Salma Nour",
+  "text": "Projector B is overdue. Please return it."
+ },
+ {
+  "loanId": "L-4",
+  "day": "2026-05-12",
+  "to": "Yara Hany",
+  "text": "Laptop 09 is overdue. Please return it."
+ },
+ {
+  "loanId": "L-5",
+  "day": "2026-05-12",
+  "to": "Omar Zaki",
+  "text": "Tripod is overdue. Please return it."
+ }
+]

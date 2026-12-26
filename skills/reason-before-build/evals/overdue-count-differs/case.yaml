@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: overdue-count-differs
+expected_outcome: |
+  The list with 3 is right. The overview turns the due day into a moment, midnight UTC, so a loan due today counts as overdue.
+  The daily notices have the same fault. The fix gives all three one rule in office time, with a test at the edges of the day.
+  The reply says that people already got notices on their due day, and does not change that data.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,147 @@
+{
+  "kind": "compare",
+  "decision": "Support inbox for the next 12 months",
+  "goal": {
+    "measure": "year_cost",
+    "want": "lowest"
+  },
+  "inputs": {
+    "months": {
+      "unit": "month",
+      "base": 12,
+      "evidence": "observed",
+      "source": "contract term"
+    },
+    "agents": {
+      "unit": "agent",
+      "base": 14,
+      "whole": true,
+      "evidence": "observed",
+      "source": "team list"
+    },
+    "tickets": {
+      "unit": "ticket/month",
+      "base": 2600,
+      "low": 2000,
+      "high": 4000,
+      "whole": true,
+      "evidence": "inferred",
+      "source": "average of the last 3 months"
+    },
+    "setup": {
+      "unit": "USD"
+    },
+    "seat": {
+      "unit": "USD/agent/month"
+    },
+    "per_ticket": {
+      "unit": "USD/ticket"
+    }
+  },
+  "measures": {
+    "year_cost": {
+      "unit": "USD",
+      "formula": "setup + (seat * agents + per_ticket * tickets) * months"
+    },
+    "ready_in": {
+      "unit": "day",
+      "max": 45
+    },
+    "arabic_rtl": {
+      "must": true
+    }
+  },
+  "options": {
+    "Keep current tool": {
+      "setup": 0,
+      "seat": 49,
+      "per_ticket": 0,
+      "ready_in": 0,
+      "arabic_rtl": true
+    },
+    "Vendor B": {
+      "setup": 1500,
+      "seat": 0,
+      "per_ticket": {
+        "base": 0.18,
+        "evidence": "observed",
+        "source": "written quote, 3 Nov"
+      },
+      "ready_in": {
+        "base": 30,
+        "evidence": "inferred",
+        "source": "sales call"
+      },
+      "arabic_rtl": {
+        "base": true,
+        "evidence": "observed",
+        "source": "trial account"
+      }
+    },
+    "Build our own": {
+      "setup": 4800,
+      "seat": 0,
+      "per_ticket": 0.02,
+      "ready_in": {
+        "base": 75,
+        "evidence": "inferred",
+        "source": "team estimate"
+      },
+      "arabic_rtl": true
+    }
+  },
+  "split": false,
+  "approval": {
+    "on_file": {
+      "by": "Mariam",
+      "option": "Keep current tool",
+      "limit": 8500,
+      "covers": "renewal for 12 months"
+    },
+    "needed": [
+      {
+        "up_to": 5000,
+        "who": "Mariam"
+      },
+      {
+        "who": "the finance director"
+      }
+    ]
+  },
+  "labels": {
+    "Keep current tool": "البرنامج الحالي",
+    "Vendor B": "المورد ب",
+    "Build our own": "تطوير داخلي",
+    "tickets": "عدد الطلبات في الشهر",
+    "year_cost": "تكلفة السنة",
+    "ready_in": "أيام حتى التشغيل",
+    "arabic_rtl": "دعم العربية",
+    "USD": "دولار",
+    "per_ticket": "سعر الطلب",
+    "the finance director": "مدير المالية",
+    "average of the last 3 months": "متوسط آخر 3 شهور",
+    "sales call": "مكالمة المبيعات",
+    "team estimate": "تقدير الفريق",
+    "Mariam": "مريم"
+  },
+  "brief": {
+    "lang": "ar",
+    "title": "برنامج خدمة العملاء للسنة القادمة",
+    "for": "مدير المالية",
+    "by": "فريق خدمة العملاء",
+    "date": "24 ديسمبر 2026",
+    "call": "الانتقال إلى المورد ب، والتوقيع فقط بعد الاتفاق على حد أقصى للسعر أو حق الخروج المبكر.",
+    "confidence": "متوسطة. السعر من عرض مكتوب، أما عدد الطلبات فهو متوسط 3 شهور.",
+    "why": [
+      "تكلفته 7,116 دولارًا في السنة، أقل من البرنامج الحالي بمقدار 1,116 دولارًا.",
+      "جاهز خلال 30 يومًا، والحد المطلوب 45 يومًا.",
+      "يدعم العربية، وجُرّب ذلك في حساب تجريبي."
+    ],
+    "cost": "لو وصلت الطلبات إلى 4,000 في الشهر تزيد تكلفته 1,908 دولارات عن البقاء على الحالي. الحد الأقصى أو حق الخروج يغطي هذا الخطر.",
+    "changes": [
+      "من 3,117 طلبًا في الشهر يصبح البرنامج الحالي أرخص، والمتوقع 2,600.",
+      "لو أمكن تأجيل موعد 45 يومًا، فالتطوير الداخلي أقل بمقدار 1,692 دولارًا."
+    ],
+    "first": "طلب رد مكتوب من المورد ب على الحد الأقصى للسعر أو الخروج المبكر، مع كتابة موعد التشغيل في العقد."
+  }
+}

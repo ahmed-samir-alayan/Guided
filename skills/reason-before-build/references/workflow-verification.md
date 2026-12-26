@@ -1,22 +1,43 @@
 # Workflow design and verification
 
-Use for material handoffs, multi-page changes, user-facing controls with multiple states, or assisted workflows. Pick the checks that affect the requested path.
+Use the sections that match the change.
 
-## Follow the task across roles
+## Trace one record through the roles
 
-- Walk from the normal entry point to the result. At each handoff, identify the actor, scope, record, status, receiving role, and next action. Follow the instruction downstream and the evidence back to whoever can act on it. An oversight status should have enough accessible evidence and a practical route to resolve it. Name an owner, deadline, or resolution trail where the workflow requires one.
-- Distinguish the identity of a person or record from assignments that grant access. Record the source, owner, scope, effective dates, and authority to edit, approve, release, or view. Keep stable identities and prior history when an affiliation ends. Model peer roles from actual responsibilities.
-- When approved or published work changes, determine which downstream records reference the old version and which can update automatically. Preserve the origin of older evidence and route changed items for human review where policy requires it. Carry the agreed policies for independent review, delegation, or scheduling.
+Fill one line per step, first as a design and later as the proof:
 
-## Make controls earn their place
+```text
+Actor -> action -> record and new status -> who sees it, and where -> their next action
+```
 
-- Give a page a primary action or decision. Put the full workflow there and use summary links elsewhere when useful. Trace links, active navigation, and returns from nested views or dialogs. Restore useful context such as the selected item or list filters where the task needs it.
-- Use shared patterns and established ordering across roles while matching each role's authority and tasks. Review duplicate titles, instructions, filters, and buttons in the workflow before moving or removing them. Retain text that explains status, source, or a decision.
-- Inspect representative widths and dense or long data. Try relevant hover, focus, selection, disabled, and dialog states. Check chart units, scales, values, and color meaning, and match table headings to cells. For localized UI, inspect accessible names, direction, mixed-direction values, and logical alignment. Follow project screenshot and display conventions.
+As a proof, walk it with `walk.py`: one session per person, all left open, so the second person acts on an older screen. Then look for the usual gaps:
 
-## Design the human and automated workflow together
+- **Dead end:** a status that nobody can act on. Name the owner, and the deadline if there is one.
+- **Blind approval:** the reviewer cannot open the evidence behind the item.
+- **One-way trip:** the sender never learns the result or the reason.
+- **Mixed identity:** the person and their assignment are one record. Keep them apart. Store who holds it, its scope, its dates, and what it allows. Ending it must keep past history.
+- **Changed after approval:** decide which later records still point to the old version, which update by themselves, and which need a person to look again.
+- **Unwritten policy:** delegation, absence, or self-review has no rule. Ask. Do not choose silently.
 
-- Trace what people provide, what the system creates, what sources it uses, and who accepts responsibility. Show where to begin from an empty state, including a manual path where supported. Place assistance where it saves a step.
-- Make generated work recognizable while pending. Offer appropriate review, edits, accept or reject actions, and source cues when the outcome depends on evidence. Apply the agreed human confirmation before consequential delivery. Check what downstream users see after acceptance.
-- Define expected behavior when evidence is missing, incomplete, or conflicting. Distinguish sample suggestions in a preview from live integration. Treat provider, storage, and delivery choices as open until resolved.
-- For requested comparisons, start with the current workflow and its user problem. Verify patterns from available evidence, separate public observations from inference, and tie each useful finding to an observable benefit or a question to validate.
+For a proposal across roles, list each affected page with its user, their task, and what the change depends on. Mark proposed behavior so nobody reads it as current.
+
+## Give every control a job
+
+- Give a page one main action. Put the full workflow in its natural home, and use a summary with a link elsewhere.
+- Follow links, active navigation, and the way back from nested views. Return people to the item and filters they left.
+- Before removing a duplicate title, hint, or button, check that it does not explain a status, a source, or a decision.
+- Look at the page at a narrow and a wide size, with long names and many rows. Try focus, disabled, empty, and error states.
+- Check chart units, scales, and color meaning. Match table headings to their cells.
+- In right-to-left languages, check direction, alignment, mixed numbers and Latin text, and accessible names.
+
+## When the app generates content
+
+- Show what the person gives, what the system makes, which sources it used, and who accepts it.
+- Mark generated work as pending until a person accepts it. Offer edit, accept, and reject. Keep the source visible when the outcome depends on it.
+- Give a manual way to start, and a clear result when the sources are missing or disagree.
+- After acceptance, open the next person's view and confirm what they see.
+- Treat the provider, storage, and delivery method as open until someone settles them.
+
+## Comparisons with other products
+
+Start from the current workflow and its problem. Separate what you saw in public from what you infer. Tie each idea to a visible benefit, or to a question to test.

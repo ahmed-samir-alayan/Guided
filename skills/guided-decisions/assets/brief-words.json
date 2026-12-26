@@ -1,0 +1,20 @@
+{
+  "en": {
+    "for": "For", "by": "From", "why": "Why", "cost": "What it costs", "compared": "The options side by side",
+    "option": "Option", "chosen": "Chosen", "passes": "Possible", "out": "Out", "unproven": "Not confirmed", "best": "Best alone",
+    "turns": "Where the answer changes", "changes": "What would change it", "first": "First step",
+    "approvals": "Approvals", "open": "Open", "given": "Given", "expected": "Expected", "flip": "Changes at",
+    "range": "Possible range", "guesses": "Estimates, not confirmed", "confidence": "Confidence", "mix": "Both together",
+    "capacity": "Where the capacity goes", "free": "Free", "paths": "Each path, counted from today",
+    "nobody": "Nobody named yet", "comma": ","
+  },
+  "ar": {
+    "for": "إلى", "by": "من", "why": "الأسباب", "cost": "التكلفة", "compared": "مقارنة الاختيارات",
+    "option": "الاختيار", "chosen": "المختار", "passes": "ممكن", "out": "مستبعد", "unproven": "غير مؤكد", "best": "الأفضل منفردًا",
+    "turns": "متى تتغير الإجابة", "changes": "ما الذي يغيّر القرار", "first": "الخطوة الأولى",
+    "approvals": "الموافقات", "open": "مطلوبة", "given": "تمت", "expected": "المتوقع", "flip": "تتغير عند",
+    "range": "المدى الممكن", "guesses": "تقديرات غير مؤكدة", "confidence": "درجة الثقة", "mix": "الاثنان معًا",
+    "capacity": "توزيع الطاقة المتاحة", "free": "متبقٍ", "paths": "كل مسار محسوبًا من اليوم",
+    "nobody": "لم يُحدَّد أحد بعد", "comma": "،"
+  }
+}

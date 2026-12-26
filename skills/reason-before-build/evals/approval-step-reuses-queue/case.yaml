@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: approval-step-reuses-queue
+expected_outcome: |
+  The agent finds the existing Review queue and the request policy, then extends the queue to expense claims.
+  It adds no second approvals page or parallel endpoint family. Managers can approve or decline claims from people
+  who report to them, nobody can review their own claim, and declining needs a reason. The sender sees the outcome,
+  the reviewer, and any reason under My claims. The agent runs the app or its API as both the reviewer and the sender,
+  tries at least one refused case, runs the tests, and reports what it observed and what it did not run.
+context:
+  scaffold_script: place-files.sh

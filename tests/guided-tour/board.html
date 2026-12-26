@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Harvest board</title>
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #22301f; background: #f3f4ec; } button { min-height: 40px; font: inherit; }
+  header { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; align-items: center; padding: 8px 16px; background: #2d4a2b; color: #fff; } main { padding: 16px; }
+  #board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } @media (max-width: 600px) { #board { grid-template-columns: 1fr; } }
+  .lane { min-height: 120px; padding: 10px; background: #e4e8d8; border-radius: 10px; } .lane ul { margin: 0; padding: 0; min-height: 60px; list-style: none; }
+  .crate { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; margin-block-end: 8px; padding: 10px; background: #fff; border-radius: 8px; cursor: grab; }
+  #drawer { position: fixed; inset-block: 0; right: 0; z-index: 5; width: min(360px, 100%); padding: 18px; background: #fff; box-shadow: 0 0 30px #0004; transform: translateX(105%); visibility: hidden; transition: transform 300ms, visibility 300ms; overflow: auto; }
+  #drawer.open { transform: none; visibility: visible; } #days { position: absolute; z-index: 6; display: grid; grid-template-columns: repeat(7, 1fr); width: 300px; padding: 8px; background: #fff; border: 1px solid #889; border-radius: 8px; } #days button { min-height: 34px; padding: 0; }
+  #toast { position: fixed; left: 12px; bottom: 12px; z-index: 8; padding: 10px 14px; background: #22301f; color: #fff; border-radius: 8px; } #toast:empty { display: none; }
+</style></head>
+<body>
+<header><strong>Harvest board</strong><button id="help">Guide</button></header>
+<main><h1>This week</h1><p id="note" role="status"></p><div id="board"></div></main>
+<aside id="drawer" aria-label="Crate"><h2 id="crate-name"></h2><p><label>Pick-up <input id="day" readonly placeholder="No day"></label></p><p><button id="close">Close</button></p><div id="cal"></div></aside>
+<div id="toast" role="status"></div>
+<script type="module">
+  import { createTour } from '../../skills/guided-tour/assets/guided-tour.js';
+  const $ = (id) => document.getElementById(id);
+  const LANES = ['picked', 'drying', 'packed'];
+  const crates = window.crates = [{ id: 'c1', name: 'Garlic', lane: 'picked' }, { id: 'c2', name: 'Onions', lane: 'picked' }, { id: 'c3', name: 'Beans', lane: 'picked' }, { id: 'c4', name: 'Sage', lane: 'drying' }];
+  let last = null, open = null;
+  // The whole board is thrown away and written again, as simple apps do after each poll
+  const draw = window.draw = () => { $('board').innerHTML = LANES.map((lane) => `<section class="lane" data-lane="${lane}" aria-label="${lane}"><h2>${lane}</h2><ul>${crates.filter((c) => c.lane === lane).map((c) => `<li class="crate" draggable="true" data-crate="${c.id}"><button class="open">${c.name}</button> <button class="on" aria-label="Move ${c.name} on">Move on</button></li>`).join('')}</ul></section>`).join(''); };
+  const move = window.move = (id, lane) => { const c = crates.find((x) => x.id === id); last = { id, lane: c.lane }; c.lane = lane; draw(); $('toast').innerHTML = `${c.name} is in ${lane}. <button id="undo">Undo</button>`; };
+  window.take = (id) => { crates.splice(crates.findIndex((c) => c.id === id), 1); draw(); };
+  $('board').addEventListener('click', (e) => { const li = e.target.closest('.crate'); if (!li) return; const c = crates.find((x) => x.id === li.dataset.crate);
+    if (e.target.matches('.on')) move(c.id, LANES[LANES.indexOf(c.lane) + 1] ?? 'packed'); else if (e.target.matches('.open')) { open = c; $('crate-name').textContent = c.name; $('day').value = c.day ?? ''; $('drawer').classList.add('open'); } });
+  let held = null;
+  $('board').addEventListener('dragstart', (e) => { held = e.target.closest('.crate')?.dataset.crate; });
+  $('board').addEventListener('dragover', (e) => e.preventDefault());
+  $('board').addEventListener('drop', (e) => { e.preventDefault(); const lane = e.target.closest('.lane')?.dataset.lane; if (held && lane) move(held, lane); });
+  $('toast').addEventListener('click', (e) => { if (e.target.id === 'undo') { crates.find((c) => c.id === last.id).lane = last.lane; $('toast').textContent = ''; draw(); } });
+  $('close').onclick = () => { $('drawer').classList.remove('open'); $('cal').textContent = ''; };
+  $('day').onclick = () => { $('cal').innerHTML = `<div id="days" role="dialog" aria-label="Days">${Array.from({ length: 28 }, (_, i) => `<button type="button">${i + 1}</button>`).join('')}</div>`; };
+  $('cal').addEventListener('click', (e) => { if (e.target.matches('button')) { open.day = `${e.target.textContent} May`; $('day').value = open.day; $('cal').textContent = ''; } });
+  // Closes on a press outside, in the capture phase, and when focus leaves
+  const outside = (e) => { if ($('days') && !e.target.closest?.('#days, #day')) $('cal').textContent = ''; };
+  document.addEventListener('pointerdown', outside, true); document.addEventListener('mousedown', outside, true); document.addEventListener('click', outside, true);
+  document.addEventListener('focusin', outside, true);
+  $('day').addEventListener('blur', (e) => { if (e.relatedTarget && !e.relatedTarget.closest('#days')) $('cal').textContent = ''; });
+  draw();
+  if (location.search.includes('poll')) setInterval(draw, 400);
+  const crate = (id) => crates.find((c) => c.id === id);
+  // ?static: the tour points at the first crate and forgets which one was moved. ?forgets: Undo changes nothing for it
+  const bug = location.search.slice(1);
+  if (bug === 'static') window.extra = { subject: undefined, steps: [
+    { id: 'move', target: () => document.querySelector('.crate'), title: 'Move a crate', body: 'Press Move on.', doneWhen: () => crates.filter((c) => c.lane === 'picked').length < 3 },
+    { id: 'open', target: () => document.querySelector('.crate .open'), title: 'Set a day', body: 'Open the crate by its name.' }] };
+  window.make = (extra = {}) => (window.tour = createTour({
+    id: 'board', launcher: () => $('help'), subject: { items: '.crate', id: (el) => el.dataset.crate, place: (el) => el.closest('.lane')?.dataset.lane, reveal: () => {} },
+    steps: [
+      { id: 'move', item: true, title: 'Move a crate', doneWhen: ({ place, startPlace }) => Boolean(startPlace) && place !== startPlace, ways: [
+        { for: 'mouse', body: 'Drag it to the next column.' },
+        { item: '.on', body: 'Press Move on.', also: 'Without a mouse, press Move on.' }] },
+      { id: 'open', item: '.open', after: bug === 'forgets' ? undefined : 'move', title: ({ subject }) => `Now set a day for ${crate(subject)?.name ?? 'it'}`, body: 'Open the crate by its name.', doneWhen: () => $('drawer').classList.contains('open') },
+      { id: 'day', target: '#day', title: 'Choose the day', body: 'Press Pick-up, then a day.', doneWhen: ({ subject }) => Boolean(crate(subject)?.day) },
+      { id: 'end', target: '#day', title: 'All set', body: 'The day is saved.', after: 'day' },
+    ], ...extra,
+  }));
+  $('help').onclick = () => { make(window.extra); tour.start(); };
+  window.isReady = true;
+</script>
+</body>
+</html>

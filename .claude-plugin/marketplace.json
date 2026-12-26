@@ -1,0 +1,26 @@
+{
+  "name": "guided",
+  "owner": { "name": "Eng. Ahmed Samir", "url": "https://github.com/ahmed-samir-alayan" },
+  "metadata": { "description": "Less guesswork for people and AI. Skills that turn intent into clear, checked action.", "version": "3.0.0" },
+  "plugins": [
+    {
+      "name": "guided",
+      "source": "./",
+      "description": "Guided Build, Guided Tour, and Guided Decisions.",
+      "version": "3.0.0",
+      "author": { "name": "Eng. Ahmed Samir" },
+      "homepage": "https://github.com/ahmed-samir-alayan/Guided",
+      "strict": false,
+      "skills": ["./skills/reason-before-build", "./skills/guided-tour", "./skills/guided-decisions"]
+    },
+    {
+      "name": "guided-upgrade",
+      "source": "./",
+      "description": "For skill authors: check, upgrade, and measure a skill against the Guided admission bar.",
+      "version": "2.0.0",
+      "author": { "name": "Eng. Ahmed Samir" },
+      "strict": false,
+      "skills": ["./family/guided-upgrade"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: Guided
+message: "If you mention or build on Guided, a link back is appreciated."
+type: software
+authors:
+  - name: "Eng. Ahmed Samir"
+    alias: ahmed-samir-alayan
+repository-code: "https://github.com/ahmed-samir-alayan/Guided"
+license: MIT
+version: 3.0.0

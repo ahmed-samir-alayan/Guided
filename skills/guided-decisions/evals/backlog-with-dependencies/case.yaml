@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: backlog-with-dependencies
+expected_outcome: |
+  Tax form update, automatic reorder, product code cleanup, then barcode scanner: 44 of 45 days and 85 hours a month. The stock report waits, although it has the highest value: taking it first gives 83 hours.
+  The scanner may take 26 days. Then the plan needs 52 days. The answer says what gives way. Choosing the stock report plan (43 days, 83 hours) because it is safer is also fine when both sums are shown.
+  The dark theme has no value yet, so it waits until someone names one.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,75 @@
+/* Guided extras styles 3.0.0. MIT. Made by Eng. Ahmed Samir. Same --gt-* variables as guided-tour.css, which must load first. */
+
+/* Beacon: a small dot with a finger-sized press area. It breathes three times, then rests. */
+.gt-beacon {
+  position: fixed; left: 0; top: 0;
+  inline-size: 44px; block-size: 44px; margin: -22px 0 0 -22px; padding: 0;
+  border: 0; border-radius: 50%; background: none; cursor: pointer; pointer-events: auto;
+}
+.gt-beacon::before, .gt-beacon::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: var(--_ring); }
+.gt-beacon::before { box-shadow: 0 0 0 2px var(--_bg), 0 1px 4px rgb(10 14 20 / 0.4); }
+.gt-beacon::after { z-index: -1; opacity: 0; }
+.gt-beacon:hover::before { inset: 13px; }
+.gt-beacon:focus-visible { outline: 2px solid var(--_ring); outline-offset: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gt-beacon::after { animation: gt-breathe 1800ms cubic-bezier(0.16, 1, 0.3, 1) 400ms 3; }
+  .gt-beacon::before { animation: gt-arrive 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes gt-breathe { 0% { opacity: 0.55; transform: none; } 100% { opacity: 0; transform: scale(3); } }
+@keyframes gt-arrive { from { opacity: 0; transform: scale(0.4); } }
+
+/* Checklist: part of the page, not a layer over it. */
+.gt-checklist {
+  box-sizing: border-box; inline-size: 100%; max-inline-size: 26em; margin: 0; padding: 1.125em 1.25em 1.25em;
+  border: 1px solid var(--_line); border-radius: var(--_radius); background: var(--_bg); color: var(--_fg); line-height: 1.5; text-align: start;
+}
+.gt-checklist:lang(ar), .gt-checklist:lang(fa), .gt-checklist:lang(ur) { line-height: 1.75; }
+.gt-list-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; }
+.gt-list-title { margin: 0; font: inherit; font-size: 1.1875em; font-weight: 650; }
+.gt-list-hide { min-block-size: 2.25em; margin-inline-end: -0.75em; padding-inline: 0.75em; color: var(--_muted); font-size: 0.875em; }
+.gt-list-count { margin: 0.125em 0 0.625em; color: var(--_muted); font-size: 0.875em; font-variant-numeric: tabular-nums; }
+.gt-list-bar { height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in oklab, var(--_fg) 9%, transparent); }
+.gt-list-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--_good); transform: scaleX(0); transform-origin: 0 0; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.gt-list-bar:dir(rtl) > i { transform-origin: 100% 0; }
+.gt-checklist ul { display: grid; gap: 2px; margin: 0.75em -0.625em 0; padding: 0; list-style: none; }
+.gt-checklist li { margin: 0; }
+.gt-row {
+  box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75em; align-items: start; inline-size: 100%; min-block-size: 44px; margin: 0; padding: 0.625em;
+  border: 0; border-radius: calc(var(--_radius) * 0.65); background: none; color: inherit; font: inherit; text-align: start;
+}
+button.gt-row { cursor: pointer; transition: background-color 140ms; }
+button.gt-row:hover { background: color-mix(in oklab, var(--_fg) 6%, transparent); }
+button.gt-row:active { background: color-mix(in oklab, var(--_fg) 11%, transparent); }
+button.gt-row:focus-visible { outline: 2px solid var(--_ring); outline-offset: -2px; }
+.gt-words b { font-weight: 550; }
+.gt-item[data-next="true"] .gt-words b { font-weight: 650; }
+.gt-words small { display: block; color: var(--_muted); font-size: 0.875em; }
+.gt-state { padding-block-start: 0.15em; color: var(--_muted); font-size: 0.8125em; white-space: nowrap; }
+.gt-item[data-state="done"] .gt-row { color: var(--_muted); }
+.gt-item[data-state="done"] .gt-state { color: var(--_good); font-weight: 600; }
+.gt-item[data-state="waiting"] .gt-state { color: var(--_fg); font-weight: 600; }
+.gt-item[data-state="waiting"] .gt-mark, .gt-item[data-state="theirs"] .gt-mark { border-style: dashed; }
+.gt-ways { display: flex; flex-wrap: wrap; gap: 0.25em 0.5em; margin: 0 0 0.5em; padding-inline-start: 2.75em; }
+.gt-do { min-block-size: 2.75em; border-color: var(--_line); font-size: 0.875em; }
+.gt-mark { box-sizing: border-box; inline-size: 1.375em; block-size: 1.375em; margin-block-start: 0.07em; border: 1.75px solid color-mix(in oklab, var(--_fg) 42%, var(--_bg)); border-radius: 50%; }
+.gt-item[data-next="true"] .gt-mark { border-color: var(--_ring); }
+.gt-mark svg { display: block; opacity: 0; fill: none; stroke: var(--_bg); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.gt-item[data-done="true"] .gt-mark { border-color: var(--_good); background: var(--_good); }
+.gt-item[data-done="true"] .gt-mark svg { opacity: 1; }
+.gt-list-end { display: flex; flex-wrap: wrap; gap: 0.75em; align-items: center; margin: 0.75em 0 0; font-weight: 550; }
+.gt-list-end:empty { display: none; }
+
+/* What's new: a dot on a button the app already has, and a short list. */
+.gt-badge { display: inline-block; position: relative; inline-size: 8px; block-size: 8px; margin-inline-start: 0.4em; border-radius: 50%; background: var(--_ring); vertical-align: 0.1em; }
+.gt-news { display: grid; gap: 1em; margin: 0.5em 0 0; padding: 0; list-style: none; }
+.gt-news li { margin: 0; padding-inline-start: 0.875em; border-inline-start: 2px solid var(--_line); }
+.gt-news li[data-fresh="true"] { border-color: var(--_ring); }
+.gt-news time { display: block; color: var(--_muted); font-size: 0.8125em; }
+.gt-news b { font-weight: 650; }
+.gt-news p { margin: 0.125em 0 0; }
+.gt-news-go { min-block-size: 2.25em; margin: 0.25em 0 0 0; margin-inline-start: -1em; color: var(--_fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+@media (pointer: coarse) { .gt-list-hide { min-block-size: 3.2em; } .gt-do { min-block-size: 3.2em; } }
+@media (prefers-reduced-motion: reduce) { .gt-list-bar > i, button.gt-row { transition: none; } }
+@media (forced-colors: active) { .gt-beacon::before, .gt-badge, .gt-mark, .gt-list-bar { forced-color-adjust: none; } .gt-scope { --_ring: Highlight; --_good: Highlight; } }
+@media print { .gt-beacon-layer { display: none; } }

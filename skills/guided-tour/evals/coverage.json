@@ -1,0 +1,583 @@
+[
+  {
+    "id": "tour-is-the-wrong-answer",
+    "group": "pattern",
+    "situation": "The user asks for a tour, and a clearer label, an empty state, or a checklist fits better.",
+    "handled_by": "SKILL.md#pattern-first",
+    "proof": "none"
+  },
+  {
+    "id": "setup-over-days",
+    "group": "pattern",
+    "situation": "Setup takes several days and has no fixed order.",
+    "handled_by": "references/patterns.md#checklist",
+    "proof": "run:built the checklist case from evals on a copy and saw it tick after a save, survive a reload, hide, and return from Help"
+  },
+  {
+    "id": "one-hidden-control",
+    "group": "pattern",
+    "situation": "Nobody finds one control.",
+    "handled_by": "scripts/guide.py",
+    "proof": "test:test_guide.py::test_one_hint_stays_light"
+  },
+  {
+    "id": "users-already-know-the-app",
+    "group": "pattern",
+    "situation": "People who know the app need to hear about a change, and new people do not.",
+    "handled_by": "references/patterns.md#whats-new",
+    "proof": "test:test_guide.py::test_news_draft_is_wired_and_the_audit_tracks_the_right_file; test:test_extras.py::test_someone_who_just_joined_sees_no_old_news"
+  },
+  {
+    "id": "repeated-mistake",
+    "group": "pattern",
+    "situation": "People get the same field wrong again and again.",
+    "handled_by": "references/patterns.md#hint-after-a-mistake",
+    "proof": "test:test_extras.py::test_two_rejected_tries_offer_the_dot_and_take_no_focus"
+  },
+  {
+    "id": "stuck-and-silent",
+    "group": "pattern",
+    "situation": "Someone stops in the middle of a form.",
+    "handled_by": "assets/guided-extras.js",
+    "proof": "test:test_extras.py::test_a_long_pause_offers_the_dot_but_work_resets_the_clock"
+  },
+  {
+    "id": "empty-screen",
+    "group": "pattern",
+    "situation": "The list that the text talks about is still empty.",
+    "handled_by": "references/patterns.md#empty-state",
+    "proof": "test:test_elements.py::test_a_missing_part_can_say_why"
+  },
+  {
+    "id": "too-many-prompts",
+    "group": "no nagging",
+    "situation": "Two hints want attention on one page or on one day.",
+    "handled_by": "references/patterns.md#do-not-nag",
+    "proof": "test:test_extras.py::test_quiet_rules"
+  },
+  {
+    "id": "prompt-while-busy",
+    "group": "no nagging",
+    "situation": "A hint would appear during a tour or while someone types.",
+    "handled_by": "assets/guided-extras.js",
+    "proof": "test:test_extras.py::test_silent_during_a_tour_a_dialog_and_typing"
+  },
+  {
+    "id": "storage-refused",
+    "group": "no nagging",
+    "situation": "The browser refuses storage.",
+    "handled_by": "assets/guided-extras.js",
+    "proof": "test:test_extras.py::test_storage_that_is_refused_does_not_break_the_page"
+  },
+  {
+    "id": "checklist-false-tick",
+    "group": "no nagging",
+    "situation": "A press on a list item looks like it was done.",
+    "handled_by": "assets/guided-extras.js",
+    "proof": "test:test_extras.py::test_a_press_ticks_nothing_until_the_app_state_says_so"
+  },
+  {
+    "id": "opens-by-itself",
+    "group": "starting",
+    "situation": "A tour opens on page load without a request.",
+    "handled_by": "scripts/tour-audit.js",
+    "proof": "test:test_audit.py::test_each_misuse_of_the_engine_is_named"
+  },
+  {
+    "id": "existing-tour-library",
+    "group": "starting",
+    "situation": "The app already has a tour library.",
+    "handled_by": "references/libraries.md",
+    "proof": "test:test_guide.py::test_an_app_with_a_tour_library_gets_no_second_one"
+  },
+  {
+    "id": "tiny-app-from-file",
+    "group": "starting",
+    "situation": "A small app has no build step and is opened by double-click.",
+    "handled_by": "assets/guided-tour.one.js",
+    "proof": "test:test_one_file.py::test_runs_from_a_file_address_shipped_and_freshly_built"
+  },
+  {
+    "id": "unanswered-app-questions",
+    "group": "starting",
+    "situation": "The app raises a question that nobody answered, such as who may do a step.",
+    "handled_by": "scripts/guide.py",
+    "proof": "test:test_guide.py::test_from_the_request_to_the_proof"
+  },
+  {
+    "id": "phone-and-desktop-differ",
+    "group": "starting",
+    "situation": "A control exists on desktop only or on the phone only.",
+    "handled_by": "scripts/guide.py",
+    "proof": "test:test_guide.py::test_questions_carry_evidence_and_only_what_the_app_raises"
+  },
+  {
+    "id": "twin-in-hidden-panel",
+    "group": "starting",
+    "situation": "The same button exists in a closed tab.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_picks_the_visible_twin"
+  },
+  {
+    "id": "labels-in-capitals",
+    "group": "starting",
+    "situation": "The page shows a label in other letters than the source.",
+    "handled_by": "scripts/survey.js",
+    "proof": "test:test_survey.py::test_labels_are_what_people_read"
+  },
+  {
+    "id": "acts-before-the-card",
+    "group": "acting",
+    "situation": "People save while the card still explains.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_saving_on_the_field_step_moves_past_the_save_step"
+  },
+  {
+    "id": "cancels-the-form",
+    "group": "acting",
+    "situation": "People press Cancel in the middle of a step.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_cancel_returns_to_the_step_that_opens_the_form"
+  },
+  {
+    "id": "form-closes-while-saving",
+    "group": "acting",
+    "situation": "The form disappears at once and the save is still running.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_elements.py::test_a_form_that_closes_while_saving_is_not_taken_for_a_cancel"
+  },
+  {
+    "id": "skip-then-false-saved",
+    "group": "acting",
+    "situation": "People skip, and a later card says it was saved.",
+    "handled_by": "SKILL.md#gotchas",
+    "proof": "test:test_elements.py::test_or_it_says_something_true_instead"
+  },
+  {
+    "id": "skip-dead-end",
+    "group": "acting",
+    "situation": "A skipped step would have opened the next target.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_elements.py::test_skip_never_ends_in_a_dead_end"
+  },
+  {
+    "id": "second-run",
+    "group": "acting",
+    "situation": "Someone starts the guide again after finishing it.",
+    "handled_by": "scripts/audit_tour.py",
+    "proof": "test:test_audit.py::test_each_misuse_of_the_engine_is_named"
+  },
+  {
+    "id": "double-click-next",
+    "group": "acting",
+    "situation": "A double click on Next.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_double_click_on_next_moves_one_step"
+  },
+  {
+    "id": "save-fails",
+    "group": "saving",
+    "situation": "The save fails and the next try works.",
+    "handled_by": "references/engine.md#connect-practice-to-the-app",
+    "proof": "test:test_guide.py::test_a_sound_guide_survives_a_failed_and_a_late_save"
+  },
+  {
+    "id": "old-save-lands-late",
+    "group": "saving",
+    "situation": "An old save lands after the guide was started again.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_result_from_before_reopening_is_ignored"
+  },
+  {
+    "id": "click-taken-for-success",
+    "group": "saving",
+    "situation": "The guide moves on from the click and not from the result.",
+    "handled_by": "scripts/audit_tour.py",
+    "proof": "test:test_guide.py::test_faults_with_saves_are_named"
+  },
+  {
+    "id": "reaches-real-people",
+    "group": "saving",
+    "situation": "The practised button sends or publishes something real.",
+    "handled_by": "scripts/guide.py",
+    "proof": "test:test_survey.py::test_risky_and_help_controls_are_marked_in_arabic_too"
+  },
+  {
+    "id": "whole-form-on-a-phone",
+    "group": "forms",
+    "situation": "A form of several fields does not fit a phone with the card.",
+    "handled_by": "SKILL.md#gotchas",
+    "proof": "test:test_elements.py::test_a_form_step_follows_the_field_in_use"
+  },
+  {
+    "id": "filled-form-next-action",
+    "group": "forms",
+    "situation": "All fields are filled and people look for the button.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_elements.py::test_a_full_form_points_at_its_button_after_a_pause"
+  },
+  {
+    "id": "keyboard-shrinks-screen",
+    "group": "forms",
+    "situation": "The phone keyboard leaves half of the screen.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_elements.py::test_a_short_screen_gets_a_short_card"
+  },
+  {
+    "id": "required-field-empty",
+    "group": "forms",
+    "situation": "Next is pressed while something is missing.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_next_waits_until_the_step_is_ready"
+  },
+  {
+    "id": "blocked-looks-enabled",
+    "group": "forms",
+    "situation": "A blocked Next looks as if it works, because of the app's button class.",
+    "handled_by": "assets/guided-tour.css",
+    "proof": "test:test_elements.py::test_a_blocked_next_looks_blocked_with_a_host_class"
+  },
+  {
+    "id": "calendar-in-a-portal",
+    "group": "elements",
+    "situation": "A date picker opens at the end of the page, linked to nothing.",
+    "handled_by": "references/elements.md#pickers-and-files",
+    "proof": "test:test_elements.py::test_an_unlinked_calendar_is_lit_with_its_field_and_never_covered"
+  },
+  {
+    "id": "combobox-list",
+    "group": "elements",
+    "situation": "A suggestion list opens under the card.",
+    "handled_by": "references/elements.md#text-and-search",
+    "proof": "test:test_elements.py::test_a_combobox_list_in_a_portal_stays_free"
+  },
+  {
+    "id": "virtual-list-row",
+    "group": "elements",
+    "situation": "The row is not in the page until the list scrolls, and its node is reused.",
+    "handled_by": "references/elements.md#lists-tables-boards",
+    "proof": "test:test_elements.py::test_a_virtual_row_is_scrolled_to_and_followed_by_its_id"
+  },
+  {
+    "id": "drag-or-button",
+    "group": "elements",
+    "situation": "Sorting works by drag and by button.",
+    "handled_by": "references/elements.md#lists-tables-boards",
+    "proof": "test:test_elements.py::test_sorting_counts_when_the_order_changes_by_drag_or_by_button"
+  },
+  {
+    "id": "part-of-a-canvas",
+    "group": "elements",
+    "situation": "The target is drawn on a canvas.",
+    "handled_by": "references/elements.md#drawing-surfaces",
+    "proof": "test:test_elements.py::test_a_region_marks_part_of_a_canvas_and_lets_clicks_through"
+  },
+  {
+    "id": "inside-an-iframe",
+    "group": "elements",
+    "situation": "The target is inside a frame of the same site.",
+    "handled_by": "references/elements.md#drawing-surfaces",
+    "proof": "test:test_elements.py::test_a_region_reaches_into_a_same_origin_iframe"
+  },
+  {
+    "id": "sliding-drawer",
+    "group": "elements",
+    "situation": "The target slides in and is measured too early.",
+    "handled_by": "references/elements.md#layers",
+    "proof": "test:test_elements.py::test_the_ring_waits_for_a_drawer_to_slide_in"
+  },
+  {
+    "id": "modal-dialog",
+    "group": "elements",
+    "situation": "The step is inside a modal dialog.",
+    "handled_by": "references/surfaces.md",
+    "proof": "test:test_elements.py::test_a_dialog_opened_by_a_step_takes_the_card_in"
+  },
+  {
+    "id": "escape-with-open-menu",
+    "group": "elements",
+    "situation": "Escape is pressed while a menu is open.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_escape_closes_the_host_menu_first"
+  },
+  {
+    "id": "card-press-closes-drawer",
+    "group": "elements",
+    "situation": "A press on the card counts as outside and closes the app's own panel.",
+    "handled_by": "scripts/audit_tour.py",
+    "proof": "test:test_guide.py::test_faults_with_saves_are_named"
+  },
+  {
+    "id": "label-not-on-screen",
+    "group": "words",
+    "situation": "The text names a label that is not on the screen, differs by a letter, or is hidden.",
+    "handled_by": "scripts/tour-audit.js",
+    "proof": "test:test_audit.py::test_each_misuse_of_the_engine_is_named"
+  },
+  {
+    "id": "any-row",
+    "group": "words",
+    "situation": "The text says any row and one row is marked.",
+    "handled_by": "scripts/tour-audit.js",
+    "proof": "test:test_audit.py::test_each_misuse_of_the_engine_is_named"
+  },
+  {
+    "id": "card-over-named-control",
+    "group": "words",
+    "situation": "The card covers a control that its own text names.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_elements.py::test_the_card_does_not_cover_a_control_that_its_text_names"
+  },
+  {
+    "id": "same-number-twice",
+    "group": "words",
+    "situation": "Two cards show the same number.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_progress_never_shows_one_number_on_two_cards"
+  },
+  {
+    "id": "switch-language-mid-step",
+    "group": "words",
+    "situation": "The language changes while a step is open.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_engine.py::test_language_switch_updates_an_open_tour_in_place"
+  },
+  {
+    "id": "reduced-motion",
+    "group": "motion and touch",
+    "situation": "The person asked the system for less motion.",
+    "handled_by": "references/motion.md#rules",
+    "proof": "test:test_engine.py::test_reduced_motion_only_fades"
+  },
+  {
+    "id": "fast-second-press",
+    "group": "motion and touch",
+    "situation": "Next is pressed again while the ring is still moving.",
+    "handled_by": "assets/guided-tour-motion.js",
+    "proof": "test:test_elements.py::test_the_ring_glides_and_a_quick_second_press_is_never_blocked"
+  },
+  {
+    "id": "slow-computer",
+    "group": "motion and touch",
+    "situation": "The guide runs on a slow device with a heavy page.",
+    "handled_by": "assets/guided-tour-motion.js",
+    "proof": "run:measure_motion.py on a page with 1,500 rows showed 60 frames a second with the CPU slowed 6 times"
+  },
+  {
+    "id": "haptics-unwanted",
+    "group": "motion and touch",
+    "situation": "Vibration is not wanted or not supported.",
+    "handled_by": "references/motion.md#haptics",
+    "proof": "test:test_elements.py::test_haptics_are_off_by_default_and_follow_the_switch"
+  },
+  {
+    "id": "dark-page-undeclared",
+    "group": "motion and touch",
+    "situation": "The page is dark and never told the browser.",
+    "handled_by": "assets/guided-tour-geometry.js",
+    "proof": "test:test_elements.py::test_the_card_goes_dark_on_a_dark_page_that_never_said_so"
+  },
+  {
+    "id": "review-leaves-traces",
+    "group": "review and measure",
+    "situation": "A read-only review starts a server that writes files into the project.",
+    "handled_by": "references/verify.md#review-without-edits",
+    "proof": "test:test_survey.py::test_starts_a_copy_stops_it_and_leaves_the_project_alone"
+  },
+  {
+    "id": "port-in-use",
+    "group": "review and measure",
+    "situation": "Something else already answers at the app's address.",
+    "handled_by": "scripts/guided_browser.py",
+    "proof": "test:test_survey.py::test_an_address_in_use_is_not_taken_over"
+  },
+  {
+    "id": "anchor-removed-by-redesign",
+    "group": "review and measure",
+    "situation": "A redesign removed an anchor or a translation key.",
+    "handled_by": "scripts/check_anchors.py",
+    "proof": "test:test_anchors.py::test_reports_a_removed_anchor_with_its_line"
+  },
+  {
+    "id": "tracking-without-consent",
+    "group": "review and measure",
+    "situation": "The user wants numbers and nobody agreed to tracking.",
+    "handled_by": "references/measure.md",
+    "proof": "test:test_elements.py::test_events_carry_time_and_no_text"
+  },
+  {
+    "id": "which-step-to-cut",
+    "group": "review and measure",
+    "situation": "Event counts exist and the user asks what to remove.",
+    "handled_by": "references/measure.md#read-the-funnel",
+    "proof": "none"
+  },
+  {
+    "id": "small-sample",
+    "group": "review and measure",
+    "situation": "The event counts are too few for percentages.",
+    "handled_by": "references/measure.md#read-the-funnel",
+    "proof": "none"
+  },
+  {
+    "id": "swiftui-tour",
+    "group": "native",
+    "situation": "The app is SwiftUI.",
+    "handled_by": "assets/native/GuidedTour.swift",
+    "proof": "test:test_native.py::test_swiftui_template"
+  },
+  {
+    "id": "flutter-tour",
+    "group": "native",
+    "situation": "The app is Flutter.",
+    "handled_by": "assets/native/guided_tour.dart",
+    "proof": "test:test_native.py::test_flutter_template"
+  },
+  {
+    "id": "lazy-list-not-built",
+    "group": "native",
+    "situation": "A row of a lazy native list has no place on the screen yet.",
+    "handled_by": "references/native.md#flutter",
+    "proof": "test:native/guided_tour_test.dart::starts only from Help, and the whole task works"
+  },
+  {
+    "id": "system-back",
+    "group": "native",
+    "situation": "The person presses the system Back button during a guide.",
+    "handled_by": "assets/native/guided_tour.dart",
+    "proof": "test:native/guided_tour_test.dart::Escape and the system back button close the guide, not the screen"
+  },
+  {
+    "id": "compose-app",
+    "group": "native",
+    "situation": "The app is Jetpack Compose.",
+    "handled_by": "references/native.md#compose-from-the-official-documentation-not-run",
+    "proof": "none"
+  },
+  {
+    "id": "extension-popup-closes",
+    "group": "surfaces",
+    "situation": "The browser destroys an extension popup in the middle of a guide.",
+    "handled_by": "references/surfaces.md#browser-extension",
+    "proof": "none"
+  },
+  {
+    "id": "task-crosses-pages",
+    "group": "surfaces",
+    "situation": "The task goes on after a full page load.",
+    "handled_by": "references/surfaces.md",
+    "proof": "none"
+  },
+  {
+    "id": "role-without-access",
+    "group": "surfaces",
+    "situation": "The person may not do one of the steps.",
+    "handled_by": "references/plan.md#roles-and-features",
+    "proof": "none"
+  },
+  {
+    "id": "card-covers-the-page",
+    "group": "in the page",
+    "situation": "A floating card hides controls, or an Undo message.",
+    "handled_by": "references/engine.md#where-the-help-sits",
+    "proof": "test:test_board.py::test_the_strip_covers_nothing_and_dims_nothing"
+  },
+  {
+    "id": "task-moves-into-a-drawer",
+    "group": "in the page",
+    "situation": "The next step is inside a drawer, and the drawer may close again.",
+    "handled_by": "references/engine.md#where-the-help-sits",
+    "proof": "test:test_board.py::test_the_strip_moves_into_the_drawer_and_back"
+  },
+  {
+    "id": "app-redraws-every-moment",
+    "group": "in the page",
+    "situation": "The app throws its rows away and writes them again after each poll.",
+    "handled_by": "assets/guided-tour-strip.js",
+    "proof": "test:test_board.py::test_a_redraw_every_moment_never_blinks; test:test_audit.py::test_a_redraw_that_replaces_the_card_is_reported"
+  },
+  {
+    "id": "flash-while-sliding",
+    "group": "in the page",
+    "situation": "A panel slides in and the help shows at several places on the way.",
+    "handled_by": "assets/guided-tour.js",
+    "proof": "test:test_board.py::test_nothing_flashes_while_the_drawer_slides_in"
+  },
+  {
+    "id": "press-on-help-closes-calendar",
+    "group": "in the page",
+    "situation": "The app takes a press on the help for a press outside.",
+    "handled_by": "assets/guided-tour-strip.js",
+    "proof": "test:test_board.py::test_the_calendar_stays_open_when_the_guide_is_pressed"
+  },
+  {
+    "id": "another-item-is-taken",
+    "group": "items",
+    "situation": "The person acts on another item than the suggested one.",
+    "handled_by": "references/engine.md#items-that-move",
+    "proof": "test:test_board.py::test_it_follows_the_crate_that_was_moved"
+  },
+  {
+    "id": "undo-in-the-app",
+    "group": "items",
+    "situation": "The person undoes the result.",
+    "handled_by": "references/engine.md#items-that-move",
+    "proof": "test:test_board.py::test_undo_leads_back"
+  },
+  {
+    "id": "somebody-else-takes-it",
+    "group": "items",
+    "situation": "Another person takes or removes the item during the guide.",
+    "handled_by": "references/engine.md#items-that-move",
+    "proof": "test:test_board.py::test_somebody_else_takes_it"
+  },
+  {
+    "id": "several-ways",
+    "group": "items",
+    "situation": "The task works by drag, by button, and by keyboard.",
+    "handled_by": "references/engine.md#items-that-move",
+    "proof": "test:test_board.py::test_any_way_counts_and_the_other_way_is_named"
+  },
+  {
+    "id": "list-and-server-disagree",
+    "group": "checklist",
+    "situation": "The list says ready while the server refuses.",
+    "handled_by": "references/patterns.md#checklist",
+    "proof": "test:test_list.py::test_a_sound_list_passes_every_part"
+  },
+  {
+    "id": "waits-for-a-person",
+    "group": "checklist",
+    "situation": "An item waits for somebody else.",
+    "handled_by": "references/patterns.md#checklist",
+    "proof": "test:test_list.py::test_each_fault_is_named"
+  },
+  {
+    "id": "role-cannot-do-it",
+    "group": "checklist",
+    "situation": "The person's role cannot do an item.",
+    "handled_by": "references/patterns.md#checklist",
+    "proof": "test:test_list.py::test_each_fault_is_named"
+  },
+  {
+    "id": "hidden-on-another-device",
+    "group": "checklist",
+    "situation": "Somebody hid the list on one device and opens another.",
+    "handled_by": "references/patterns.md#checklist",
+    "proof": "test:test_list.py::test_each_fault_is_named"
+  },
+  {
+    "id": "lands-on-a-closed-section",
+    "group": "checklist",
+    "situation": "The item's section is folded or far down the page.",
+    "handled_by": "references/patterns.md#checklist",
+    "proof": "test:test_list.py::test_each_fault_is_named"
+  },
+  {
+    "id": "guide-built-by-hand",
+    "group": "review and measure",
+    "situation": "The guide uses the app's own parts and not the engine.",
+    "handled_by": "SKILL.md#where-help-sits",
+    "proof": "test:test_guide.py::test_a_guide_built_by_hand_is_checked_too"
+  }
+]

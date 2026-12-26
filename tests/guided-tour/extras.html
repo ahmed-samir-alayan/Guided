@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>Extras</title>
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-extras.css">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; padding: 20px; font: 16px/1.5 system-ui, sans-serif; color: #1d2430; background: #f6f5f1; }
+  body > button, form button { min-height: 44px; padding: 0 16px; border: 1px solid #a9a698; border-radius: 8px; background: #fff; font: inherit; }
+  form { margin-block: 24px; } input { min-height: 44px; font: inherit; } #side { max-width: 420px; }
+</style>
+</head>
+<body>
+<button id="news">Updates</button> <button id="help">Help</button> <button id="export">Export</button>
+<form id="form"><label>Code <input id="code" required pattern="[A-Z]{3}"></label> <button id="send">Check</button></form>
+<div id="side"></div>
+<script type="module">
+  import * as Guided from '../../skills/guided-tour/assets/guided-extras.js';
+  import { createTour } from '../../skills/guided-tour/assets/guided-tour.js';
+  const $ = (id) => document.getElementById(id);
+  window.Guided = Guided;
+  window.createTour = createTour;
+  window.log = [];
+  const onEvent = (e) => log.push(Object.values(e).join(':'));
+  window.clock = Date.now();
+  window.quiet = Guided.createQuiet({ now: () => window.clock });
+  window.hint = (extra) => Guided.createHint({ id: 'export', target: '#export', title: 'Take it with you', body: 'Export makes a file for your spreadsheet.', quiet, onEvent, launcher: () => $('help'), ...extra });
+  window.done = JSON.parse(localStorage.getItem('done') || '{}');
+  window.finish = (id) => { done[id] = true; };
+  window.list = (extra) => Guided.createChecklist({ id: 'setup', root: () => $('side'), title: 'Set up your workshop', onEvent, items: [
+    { id: 'name', label: 'Name the workshop', detail: 'Members see it on every loan.', isDone: () => done.name, run: () => { finish('name'); } },
+    { id: 'tool', label: 'Add a first tool', detail: 'One is enough to start.', isDone: () => done.tool, run: () => { window.opened = 'tool'; } },
+    { id: 'invite', label: 'Invite a member', isDone: () => done.invite, run: () => {} },
+  ], ...extra });
+  window.news = (extra) => Guided.createNews({ launcher: () => $('news'), title: "What's new", onEvent, items: [
+    { id: 'n2', date: '2026-12-01', title: 'Export to a file', body: 'Choose the columns you need.', action: { label: 'Show me', run: () => { window.shown = true; } } },
+    { id: 'n1', date: '2026-10-05', title: 'Arabic', body: 'Switch the language in Settings.' },
+  ], ...extra });
+  window.isReady = true;
+</script>
+</body>
+</html>

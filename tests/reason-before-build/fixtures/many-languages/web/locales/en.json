@@ -1,0 +1,9 @@
+{
+  "claim": {
+    "status": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  }
+}

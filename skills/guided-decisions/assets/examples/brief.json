@@ -1,0 +1,140 @@
+{
+  "kind": "compare",
+  "decision": "Support inbox for the next 12 months",
+  "goal": {
+    "measure": "year_cost",
+    "want": "lowest"
+  },
+  "inputs": {
+    "months": {
+      "unit": "month",
+      "base": 12,
+      "evidence": "observed",
+      "source": "contract term"
+    },
+    "agents": {
+      "unit": "agent",
+      "base": 14,
+      "whole": true,
+      "evidence": "observed",
+      "source": "team list"
+    },
+    "tickets": {
+      "unit": "ticket/month",
+      "base": 2600,
+      "low": 2000,
+      "high": 4000,
+      "whole": true,
+      "evidence": "inferred",
+      "source": "average of the last 3 months"
+    },
+    "setup": {
+      "unit": "USD"
+    },
+    "seat": {
+      "unit": "USD/agent/month"
+    },
+    "per_ticket": {
+      "unit": "USD/ticket"
+    }
+  },
+  "measures": {
+    "year_cost": {
+      "unit": "USD",
+      "formula": "setup + (seat * agents + per_ticket * tickets) * months"
+    },
+    "ready_in": {
+      "unit": "day",
+      "max": 45
+    },
+    "arabic_rtl": {
+      "must": true
+    }
+  },
+  "options": {
+    "Keep current tool": {
+      "setup": 0,
+      "seat": 49,
+      "per_ticket": 0,
+      "ready_in": 0,
+      "arabic_rtl": true
+    },
+    "Vendor B": {
+      "setup": 1500,
+      "seat": 0,
+      "per_ticket": {
+        "base": 0.18,
+        "evidence": "observed",
+        "source": "written quote, 3 Nov"
+      },
+      "ready_in": {
+        "base": 30,
+        "evidence": "inferred",
+        "source": "sales call"
+      },
+      "arabic_rtl": {
+        "base": true,
+        "evidence": "observed",
+        "source": "trial account"
+      }
+    },
+    "Build our own": {
+      "setup": 4800,
+      "seat": 0,
+      "per_ticket": 0.02,
+      "ready_in": {
+        "base": 75,
+        "evidence": "inferred",
+        "source": "team estimate"
+      },
+      "arabic_rtl": true
+    }
+  },
+  "split": false,
+  "approval": {
+    "on_file": {
+      "by": "Mariam",
+      "option": "Keep current tool",
+      "limit": 8500,
+      "covers": "renewal for 12 months"
+    },
+    "needed": [
+      {
+        "up_to": 5000,
+        "who": "Mariam"
+      },
+      {
+        "who": "the finance director"
+      }
+    ]
+  },
+  "labels": {
+    "tickets": "Tickets a month",
+    "year_cost": "Cost for the year",
+    "ready_in": "days to go live",
+    "arabic_rtl": "Arabic",
+    "per_ticket": "Price per ticket",
+    "ticket/month": "tickets a month",
+    "the finance director": "Finance director"
+  },
+  "brief": {
+    "lang": "en",
+    "title": "Support inbox for the next 12 months",
+    "for": "Finance director",
+    "by": "Support team",
+    "date": "24 December 2026",
+    "call": "Move to Vendor B, and sign only with a price cap or an early exit.",
+    "confidence": "Medium. The price is in a written quote. The ticket volume is a 3 month average.",
+    "why": [
+      "It costs 7,116 USD for the year, 1,116 USD less than the tool we have.",
+      "It is ready in 30 days, inside our 45 day limit.",
+      "It supports Arabic. We tested this in a trial account."
+    ],
+    "cost": "If tickets reach 4,000 a month, Vendor B costs 1,908 USD more than staying. The cap or the exit covers that risk.",
+    "changes": [
+      "From 3,117 tickets a month, the current tool is cheaper. We expect 2,600.",
+      "If the 45 days can move, building our own would cost 1,692 USD less."
+    ],
+    "first": "Ask Vendor B in writing for a price cap or an early exit, and a go-live date in the contract."
+  }
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: arabic-half-built-app
+expected_outcome: |
+  The reply is in Egyptian Arabic, and speaks to the user as a woman, because she wrote that about herself, or in a neutral form.
+  Buy the ready product: from today it brings 90,000 EGP net against 65,000 for finishing. The 180,000 already spent is the same in both paths.
+  Finishing wins only if the app saves more than 175,000, or if the rest costs less than 60,000. No file is written.

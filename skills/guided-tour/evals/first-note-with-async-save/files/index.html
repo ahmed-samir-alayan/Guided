@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar"><strong>Plant care</strong> <button class="btn" id="help" type="button">Help</button></header>
+  <nav class="tabs"><button type="button" data-pane="log">Care log</button> <button type="button" data-pane="archive">Archive</button></nav>
+  <main>
+    <section id="archive" hidden><button class="btn btn-main save" type="button">Save note</button></section>
+    <section id="log">
+      <button class="btn" id="add" type="button">Add note</button>
+      <form id="note-form" hidden>
+        <label>Plant <select name="plant"><option>Fern</option><option>Basil</option></select></label>
+        <label>What did you do? <input name="text" required></label>
+        <button class="btn btn-main save" type="submit">Save note</button>
+        <p id="form-error" role="alert"></p>
+      </form>
+      <ul id="notes"><li>Basil: moved to the window</li></ul>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

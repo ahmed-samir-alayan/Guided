@@ -1,0 +1,16 @@
+{
+  "tour": {
+    "map": {
+      "title": "Your map",
+      "body": "Each pin is one note."
+    },
+    "publish": {
+      "title": "Send your notes",
+      "body": "Press Send notes."
+    },
+    "receipt": {
+      "title": "Sent",
+      "body": "Your notes were sent."
+    }
+  }
+}

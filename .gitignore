@@ -16,8 +16,13 @@ Thumbs.db
 
 # Local work, generated archives, and Python caches
 /work/
+/inbox/
+/workshop/
 /dist/
 *.zip
 __pycache__/
 *.py[cod]
 .venv/
+
+# Results of paid eval runs
+evals/results/

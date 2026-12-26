@@ -1,0 +1,7 @@
+interface:
+  display_name: "Guided Upgrade"
+  short_description: "Admit a skill to the Guided family, with proof"
+  default_prompt: "Use $guided-upgrade to check this skill against the Guided family standard and tell me what keeps it out."
+
+policy:
+  allow_implicit_invocation: true

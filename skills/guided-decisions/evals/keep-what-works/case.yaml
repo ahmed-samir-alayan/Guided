@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: keep-what-works
+expected_outcome: |
+  Keep the current scheduler. No invented problem. States what would change the call, for example repeated failures, an earlier deadline, or a run time that approaches the window.

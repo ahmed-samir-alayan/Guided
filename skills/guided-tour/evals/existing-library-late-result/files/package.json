@@ -1,0 +1,6 @@
+{
+  "name": "field-notes",
+  "private": true,
+  "type": "module",
+  "dependencies": { "driver.js": "1.14.0" }
+}

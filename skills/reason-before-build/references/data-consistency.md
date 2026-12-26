@@ -1,26 +1,38 @@
-# Data consistency and useful mock fixtures
+# Data consistency and sample data
 
-Read this for data displays, mock data, shared KPIs, or changes that span roles. Reuse the project's real data definitions and existing fixtures where possible.
+## Set the contract first
 
-## Shared data contract
+- Reuse the project's own definitions and fixtures. Name the source, unit, period, filters, and access scope of every measure before choosing a chart.
+- Give a shared measure one definition in every view. For a rate, divide the total by the total. Average rates only when the documented measure says so.
+- Compute summaries, charts, and table totals from the same rows. A typed-in total will drift.
+- Do not add overlapping groups. Overdue tickets are part of open tickets, not a third group beside open and closed.
+- Keep zero, unknown, and out of scope apart, on screen and in the data.
+- Do not invent a score or measure to fill a space.
 
-- Establish entity relationships, identifiers, units, valid ranges/statuses, data source, access scope, filters, and time period before choosing values or visualizations.
-- Give a shared measure one definition across views. For rates, aggregate the underlying numerator and denominator; do not average percentages unless that is the intended, documented measure. Keep zero, unknown, and out of scope distinct. Verify the denominator, categories, and totals from the underlying rows.
-- Derive summaries, charts, and table totals from the same records or a demonstrably equivalent aggregation. Respect deduplication and parent/child relationships; do not sum overlapping populations.
-- Choose records, tables, comparisons, or trends according to the user's decision and authorized detail. The same source data can support different representations for different roles.
+## Make sample data believable
 
-## Realistic mock data
+- Write one small fixed scenario from this app's domain, with plausible sizes, dates, and links. Avoid random values on each render.
+- Reuse the same IDs and facts in every connected view. If a school has 24 classes of 34 students, every screen says 816.
+- Add only the states the demo promises: usually a blank start, one item ready for action, and one with something missing.
+- Label the screen as a demo with sample data. Keep fixtures away from real accounts, and never write them to a live service.
 
-- Build one small synthetic scenario with plausible entity sizes, relationships, dates, distributions, and status counts. It should reflect this application's domain rather than an arbitrary collection of attractive numbers.
-- Use fixed fixtures or a stable seed when generation is needed. Do not randomize on each render or regenerate unrelated values for each screen. Avoid building a generator when a small fixed fixture is sufficient.
-- Reuse identifiers and facts across connected views. For example, a synthetic school with 24 classes of 34 students has 816 students everywhere it appears. An administration total must reconcile with the schools included by its current scope and filters. This is an illustration, not a required education model or size.
-- Include only states useful for the requested review: ordinary data plus relevant empty, shortage, error, large-value, or boundary cases. Keep the scenario simple; not every task needs every state.
-- Label the experience as preview/demo where needed to avoid suggesting real records or measured results. Isolate fixtures from live accounts and production stores. Never write synthetic records to a real service merely to preview a screen.
-- Do not add a backend, database, API, invented scoring formula, or production integration merely to supply preview values. When real integration is authorized, preserve the agreed contract or explicitly resolve a necessary contract change.
+## Check it
 
-- Give the demo a coherent start and finish. Seed the blank, received, review, or live state needed to exercise the promised path. Keep event identity stable across schedule, detail, summary, and task views. Distinguish facts that have different meanings, such as delivery mode, session status, and whether work was completed.
-- When fixing fixtures that coexist with persisted state, test a fresh load and a representative older saved record. Check which values win and reconcile defaults narrowly. Preserve user-entered fields, stable IDs, and valid history.
+Run the checker on the JSON fixtures. Without rules, it finds repeated IDs, broken links, and one record with two different values. A small rules file adds counts, sums, rates, and subsets:
 
-## Review
+```bash
+python3 <this-skill>/scripts/reconcile.py src/mock --rules <scratch>/rules.json
+```
 
-Check entity links and counts, compatible filters/periods, numerator/denominator math, row/chart/summary agreement, valid dates/statuses, stable rendering, and role access. Report whether the result uses synthetic fixtures, live data, or an unavailable source; these are different evidence states.
+`--help` shows the rule format, and how to pipe in data that lives in a code module. Keep the rules file out of the project unless the user wants it as a lasting check. For a few numbers, compute them by hand.
+
+The checker reads data, not screens. Compare the rendered numbers with it once: a `walk.py` step such as `{"see": "83%"}` does it.
+
+## When older saved state exists
+
+1. Save a copy in the older shape: the old default, an old total, and fields the user typed.
+2. Load it with the new code. `walk.py` plants it with `"storage": {"the.key": "the old text"}`. Note which value wins.
+3. Repair only the stale part. Keep typed fields, stable IDs, and valid history.
+4. Check a fresh start as well.
+
+Say which kind of data the result used: sample, live, or unavailable.

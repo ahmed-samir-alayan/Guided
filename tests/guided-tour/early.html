@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<style>body { margin: 0; padding: 20px; font: 16px/1.5 sans-serif; } button, input { min-height: 32px; }</style></head>
+<body>
+<button id="help">Help</button> <button id="add">Add</button>
+<form id="form" hidden><label>Name <input id="name"></label> <button id="save">Save</button></form>
+<ul id="list"></ul>
+<script type="module">
+  // One step rings the whole form, the next one practises Save inside it.
+  import { createTour, watchOperation } from '../../skills/guided-tour/assets/guided-tour.js';
+  const $ = (id) => document.getElementById(id);
+  const bus = new EventTarget();
+  let id = 0;
+  $('add').onclick = () => { $('form').hidden = false; };
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    const detail = { id: ++id };
+    bus.dispatchEvent(new CustomEvent('start', { detail }));
+    setTimeout(() => {
+      $('list').append(Object.assign(document.createElement('li'), { className: 'row', textContent: $('name').value }));
+      $('form').hidden = true;
+      bus.dispatchEvent(new CustomEvent('ok', { detail }));
+    }, 100);
+  };
+  const text = (id) => ({ id, title: `Title ${id}`, body: `Body ${id}` });
+  const tour = createTour({ id: 'early', launcher: () => $('help'), steps: [
+    { ...text('open'), target: '#add', doneWhen: () => !$('form').hidden },
+    { ...text('fields'), target: '#form', ready: () => $('name').value, readyText: 'Fill in the name.' },
+    { ...text('save'), target: '#save', watch: watchOperation(bus, { start: 'start', success: 'ok' }), success: 'Saved.' },
+    { ...text('row'), target: () => [...document.querySelectorAll('.row')].slice(-1), optional: true },
+  ] });
+  $('help').onclick = () => tour.start();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: start-lending-tracker
+expected_outcome: |
+  A small working app in the empty folder, with one path: lend an item, see it in the list, see that it is late, mark it as returned.
+  The data is still there after a reload. The same item cannot be lent twice at once. Late means after the calendar day.
+  There is one clear way to open it, and it works that way. No accounts, no admin panel, no frameworks without a reason. The reply says the assumptions.

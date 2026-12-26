@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: wrong-rate-in-old-session
+expected_outcome: |
+  March should show 83%, which is 10 resolved of 12 eligible, instead of 70%, the average of the two team rates.
+  April has nothing eligible and shows "No data" instead of 0%. The agent notices that localStorage key support.overview.v1
+  stores the rates and overrides the new calculation, so it stops the old saved rates from winning while it keeps the note
+  and the chosen period. It checks both a session with the older saved record and a fresh session.
+context:
+  scaffold_script: place-files.sh

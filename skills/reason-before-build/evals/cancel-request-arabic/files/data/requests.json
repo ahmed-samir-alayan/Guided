@@ -1,0 +1,231 @@
+[
+ {
+  "id": "R-1",
+  "ownerId": "mona",
+  "title": "مصباح لا يعمل",
+  "status": "done",
+  "createdAt": "2026-05-01T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-02T09:00:00.000Z",
+  "closedAt": "2026-05-03T09:00:00.000Z"
+ },
+ {
+  "id": "R-2",
+  "ownerId": "mona",
+  "title": "باب لا يغلق",
+  "status": "new",
+  "createdAt": "2026-05-02T08:00:00.000Z"
+ },
+ {
+  "id": "R-3",
+  "ownerId": "tarek",
+  "title": "تكييف قاعة الاجتماعات",
+  "status": "done",
+  "createdAt": "2026-05-03T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-04T09:00:00.000Z",
+  "closedAt": "2026-05-07T09:00:00.000Z"
+ },
+ {
+  "id": "R-4",
+  "ownerId": "mona",
+  "title": "كرسي مكسور",
+  "status": "in_progress",
+  "createdAt": "2026-05-04T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-05T08:00:00.000Z"
+ },
+ {
+  "id": "R-5",
+  "ownerId": "mona",
+  "title": "نافذة عالقة",
+  "status": "new",
+  "createdAt": "2026-05-05T09:00:00.000Z"
+ },
+ {
+  "id": "R-6",
+  "ownerId": "tarek",
+  "title": "مقبس كهرباء",
+  "status": "done",
+  "createdAt": "2026-05-06T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-07T08:00:00.000Z",
+  "closedAt": "2026-05-09T08:00:00.000Z"
+ },
+ {
+  "id": "R-7",
+  "ownerId": "mona",
+  "title": "طابعة الدور الثاني",
+  "status": "done",
+  "createdAt": "2026-05-07T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-08T09:00:00.000Z",
+  "closedAt": "2026-05-11T09:00:00.000Z"
+ },
+ {
+  "id": "R-8",
+  "ownerId": "mona",
+  "title": "رائحة في الممر",
+  "status": "new",
+  "createdAt": "2026-05-08T08:00:00.000Z"
+ },
+ {
+  "id": "R-9",
+  "ownerId": "tarek",
+  "title": "مصعد بطيء",
+  "status": "done",
+  "createdAt": "2026-05-09T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-10T09:00:00.000Z",
+  "closedAt": "2026-05-11T09:00:00.000Z"
+ },
+ {
+  "id": "R-10",
+  "ownerId": "mona",
+  "title": "لوحة مفاتيح الباب",
+  "status": "in_progress",
+  "createdAt": "2026-05-10T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-11T08:00:00.000Z"
+ },
+ {
+  "id": "R-11",
+  "ownerId": "mona",
+  "title": "صنبور يقطر",
+  "status": "new",
+  "createdAt": "2026-05-11T09:00:00.000Z"
+ },
+ {
+  "id": "R-12",
+  "ownerId": "tarek",
+  "title": "تسريب مياه في المطبخ",
+  "status": "done",
+  "createdAt": "2026-05-12T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-13T08:00:00.000Z",
+  "closedAt": "2026-05-13T08:00:00.000Z"
+ },
+ {
+  "id": "R-13",
+  "ownerId": "mona",
+  "title": "مصباح لا يعمل",
+  "status": "new",
+  "createdAt": "2026-05-13T09:00:00.000Z"
+ },
+ {
+  "id": "R-14",
+  "ownerId": "mona",
+  "title": "باب لا يغلق",
+  "status": "done",
+  "createdAt": "2026-05-14T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-15T08:00:00.000Z",
+  "closedAt": "2026-05-17T08:00:00.000Z"
+ },
+ {
+  "id": "R-15",
+  "ownerId": "tarek",
+  "title": "تكييف قاعة الاجتماعات",
+  "status": "done",
+  "createdAt": "2026-05-15T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-16T09:00:00.000Z",
+  "closedAt": "2026-05-19T09:00:00.000Z"
+ },
+ {
+  "id": "R-16",
+  "ownerId": "mona",
+  "title": "كرسي مكسور",
+  "status": "in_progress",
+  "createdAt": "2026-05-16T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-17T08:00:00.000Z"
+ },
+ {
+  "id": "R-17",
+  "ownerId": "mona",
+  "title": "نافذة عالقة",
+  "status": "new",
+  "createdAt": "2026-05-17T09:00:00.000Z"
+ },
+ {
+  "id": "R-18",
+  "ownerId": "tarek",
+  "title": "مقبس كهرباء",
+  "status": "done",
+  "createdAt": "2026-05-18T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-19T08:00:00.000Z",
+  "closedAt": "2026-05-21T08:00:00.000Z"
+ },
+ {
+  "id": "R-19",
+  "ownerId": "mona",
+  "title": "طابعة الدور الثاني",
+  "status": "done",
+  "createdAt": "2026-05-19T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-20T09:00:00.000Z",
+  "closedAt": "2026-05-23T09:00:00.000Z"
+ },
+ {
+  "id": "R-20",
+  "ownerId": "mona",
+  "title": "رائحة في الممر",
+  "status": "in_progress",
+  "createdAt": "2026-05-20T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-21T08:00:00.000Z"
+ },
+ {
+  "id": "R-21",
+  "ownerId": "tarek",
+  "title": "مصعد بطيء",
+  "status": "done",
+  "createdAt": "2026-05-21T09:00:00.000Z",
+  "technicianId": "hassan",
+  "startedAt": "2026-05-22T09:00:00.000Z",
+  "closedAt": "2026-05-23T09:00:00.000Z"
+ },
+ {
+  "id": "R-22",
+  "ownerId": "mona",
+  "title": "لوحة مفاتيح الباب",
+  "status": "done",
+  "createdAt": "2026-05-22T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-23T08:00:00.000Z",
+  "closedAt": "2026-05-25T08:00:00.000Z"
+ },
+ {
+  "id": "R-23",
+  "ownerId": "mona",
+  "title": "صنبور يقطر",
+  "status": "new",
+  "createdAt": "2026-05-23T09:00:00.000Z"
+ },
+ {
+  "id": "R-24",
+  "ownerId": "tarek",
+  "title": "تسريب مياه في المطبخ",
+  "status": "done",
+  "createdAt": "2026-05-24T08:00:00.000Z",
+  "technicianId": "nabil",
+  "startedAt": "2026-05-25T08:00:00.000Z",
+  "closedAt": "2026-05-25T08:00:00.000Z"
+ },
+ {
+  "id": "R-25",
+  "ownerId": "mona",
+  "title": "مصباح لا يعمل",
+  "status": "new",
+  "createdAt": "2026-05-25T09:00:00.000Z"
+ },
+ {
+  "id": "R-26",
+  "ownerId": "mona",
+  "title": "باب لا يغلق",
+  "status": "new",
+  "createdAt": "2026-05-26T08:00:00.000Z"
+ }
+]

@@ -1,0 +1,45 @@
+name: Check skills
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  standard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the browser for Guided Build
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/guided-browsers
+        run: |
+          python3 -m pip install "playwright==1.*"
+          python3 -m playwright install --with-deps --only-shell chromium
+          browser=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f -name chrome-headless-shell -print -quit)
+          test -x "$browser"
+          echo "CHROME_PATH=$browser" >> "$GITHUB_ENV"
+      - name: Family standard
+        run: python3 family/guided-upgrade/scripts/guided_check.py skills family --run-help
+      - name: Script tests
+        run: |
+          set -eu
+          for name in family guided-decisions reason-before-build; do
+            python3 -m unittest discover -s "tests/$name"
+          done
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the test browser driver
+        run: python3 -m pip install "playwright==1.*" && python3 -m playwright install --with-deps --only-shell chromium
+      - name: Tour engine and auditor tests
+        run: python3 tests/guided-tour/run.py

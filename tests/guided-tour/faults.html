@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>Planted faults</title>
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<style>
+  body { margin: 0; padding: 16px; font: 16px/1.5 system-ui, sans-serif; color: #1d2430; background: #fff; }
+  button, input { min-height: 44px; font: inherit; } li { display: flex; gap: 12px; padding: 6px 0; } label { display: block; margin-block: 8px; } .space { height: 900px; }
+  .menu { position: relative; display: inline-block; } .menu [role=menu] { position: absolute; background: #fff; border: 1px solid; }
+  .brand { background: #0b5a55 !important; color: #fff !important; }
+</style></head>
+<body>
+<button id="help">Help</button> <button id="add">Add a tool</button>
+<span class="menu"><button id="more" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">More</button><span id="menu" role="menu" hidden><button role="menuitem">Export</button></span></span>
+<form id="form" hidden novalidate><label>Name <input id="name"></label><label>Shelf <input id="shelf"></label><label>Owner <input id="owner"></label><button id="save">Save the tool</button> <button type="button" id="cancel">Cancel</button></form>
+<ul id="list"><li>Hammer <button class="lend">Lend</button></li><li>Ladder <button class="lend">Lend</button></li><li>Drill <button class="lend">Lend</button></li></ul>
+<div class="space"></div><ul id="far"></ul>
+<script type="module">
+  // The bundled engine, used wrongly in one way at a time: faults.html?bug=name. "none" is the sound tour.
+  import { createTour, watchOperation } from '../../skills/guided-tour/assets/guided-tour.js';
+  const bug = new URLSearchParams(location.search).get('bug') || 'none';
+  const $ = (id) => document.getElementById(id);
+  const bus = new EventTarget();
+  let calls = 0;
+  $('add').onclick = () => { $('form').hidden = false; };
+  $('cancel').onclick = () => { $('form').hidden = true; };
+  $('more').onclick = () => { const isOpen = $('menu').hidden; $('menu').hidden = !isOpen; $('more').setAttribute('aria-expanded', isOpen); };
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (bug === 'escape') tour.exit(); $('menu').hidden = true; $('more').setAttribute('aria-expanded', 'false'); });
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    if (!$('name').value) return;
+    const detail = { id: ++calls };
+    bus.dispatchEvent(new CustomEvent('start', { detail }));
+    setTimeout(() => {
+      const row = Object.assign(document.createElement('li'), { className: 'made', textContent: $('name').value });
+      if (bug === 'result-far') $('far').append(row); else $('list').prepend(row);
+      $('form').hidden = true;
+      if (bug === 'replay') $('add').hidden = true;
+      bus.dispatchEvent(new CustomEvent('ok', { detail }));
+    }, 60);
+  };
+  const text = {
+    save: { label: 'Fill in the boxes. Then press Save tool.', case: 'Fill in the boxes. Then press Save The Tool.', hidden: 'Fill in the boxes. “Export” comes later.' }[bug] ?? 'Fill in the boxes. Then press Save the tool.',
+    lend: bug === 'any' ? 'Press Lend on any tool.' : 'Lend gives this tool to a member.',
+  };
+  const steps = [
+    { id: 'open', target: '#add', title: 'Start here', body: bug === 'empty' ? 'Press Return on a tool that came back.' : 'Press Add a tool.', doneWhen: () => !$('form').hidden },
+    { id: 'save', target: '#form', title: 'Name the tool', body: text.save, watch: watchOperation(bus, { start: 'start', success: 'ok' }),
+      ...(bug === 'one-form' ? {} : { submit: '#save', fields: [{ target: '#name', body: 'The name on the tag.' }, { target: '#shelf', body: 'Where it hangs.', optional: true }, { target: '#owner', body: 'Whose is it?', optional: true }] }) },
+    { id: 'row', target: bug === 'result-far' ? '#more' : bug === 'claims' ? '#list' : '.made', title: 'It is there', body: 'Your tool is saved.', ...(bug === 'claims' ? {} : { after: 'save' }) },
+    { id: 'lend', target: '#list li:last-child', title: 'Lend it', body: text.lend },
+    { id: 'more', target: '#more', title: 'More', body: 'Export is in here.', ...(bug === 'blocked' ? { ready: () => $('name').dataset.go, readyText: 'First press More.' } : {}) },
+  ];
+  const tour = createTour({
+    id: 'faults', launcher: () => $('help'), steps, ...(bug === 'blocked' ? { classes: { primary: 'brand' } } : {}),
+    ...(bug === 'progress' ? { labels: { progress: () => '2 of 4' } } : {}),
+  });
+  $('help').onclick = () => tour.start();
+  if (bug === 'autostart') tour.start();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+components:
+  schemas:
+    Claim:
+      properties:
+        status:
+          type: string
+          enum: [pending, approved, rejected]

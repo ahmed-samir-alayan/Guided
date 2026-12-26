@@ -1,0 +1,13 @@
+{
+  "kind": "forecast",
+  "decision": "Will the warehouse move finish in time",
+  "unit": "day",
+  "estimate": 30,
+  "limit": 45,
+  "past": [
+    {"name": "Office move, 2024", "estimate": 20, "actual": 31},
+    {"name": "Second shop, 2025", "estimate": 40, "actual": 44},
+    {"name": "Stock system, 2025", "estimate": 25, "actual": 45},
+    {"name": "Cold room, 2026", "estimate": 15, "actual": 15}
+  ]
+}

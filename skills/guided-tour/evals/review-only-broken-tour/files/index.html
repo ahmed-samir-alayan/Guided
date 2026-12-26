@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>Rooms</title>
+<style>.tour-dim { position: fixed; inset: 0; z-index: 9; background: rgb(0 0 0 / .4); } .tour-card { z-index: 10; background: #fff; padding: 12px; }</style></head>
+<body>
+  <section id="tablet-view" hidden><button class="save">Save</button></section>
+  <div class="filter"><select><option>Floor 1</option></select></div>
+  <button class="save" onclick="saveChoice()">Save</button>
+  <div id="calendar"></div>
+  <script>async function saveChoice() { await fetch('/api/choice', { method: 'POST' }); }</script>
+  <script type="module">import { startTour } from './tour.js'; startTour();</script>
+</body>
+</html>

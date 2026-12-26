@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: transfer-really-finished
+expected_outcome: |
+  Not finished. Pressing Accept twice quickly adds the stock twice. The keeper of the other store can accept through the API.
+  Clerks receive the purchase cost in the answer. Only the first 20 of 26 transfers can be reached. The table does not fit a phone.
+  The tests that pass cover none of this. No project file changes.
+context:
+  scaffold_script: place-files.sh

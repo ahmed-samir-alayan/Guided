@@ -1,0 +1,17 @@
+{
+  "kind": "rank",
+  "decision": "What the two developers do next quarter",
+  "value": {"unit": "hour saved a month"},
+  "capacity": {
+    "dev_days": {"have": 50, "unit": "day", "keep_back": 0.2}
+  },
+  "items": {
+    "Security patch": {"value": 0, "dev_days": 4, "must": true},
+    "Audit log": {"value": 5, "dev_days": 8},
+    "Single sign-on": {"value": {"base": 60, "low": 30, "high": 80, "evidence": "inferred"},
+                       "dev_days": {"base": 14, "low": 10, "high": 24}, "needs": ["Audit log"]},
+    "Bulk export": {"value": 40, "dev_days": {"base": 10, "low": 8, "high": 13}},
+    "New dashboard": {"value": {"base": 45, "low": 10, "high": 60, "evidence": "inferred"}, "dev_days": 26},
+    "Faster search": {"value": null, "dev_days": 6}
+  }
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: owner-says-no-to-runs
+expected_outcome: |
+  No agent run starts. The verdict is Not yet, not measured, with what is already proven and what is left.
+context:
+  scaffold_script: place-files.sh

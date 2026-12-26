@@ -1,0 +1,9 @@
+body { font: 16px/1.6 system-ui, sans-serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #1c2733; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: start; padding: .5rem; border-bottom: 1px solid #d7dde4; }
+button { min-height: 36px; padding: 0 .8rem; }
+.status-new { color: #8a4b00; }
+.status-in_progress { color: #0b5cad; }
+.status-done { color: #1d6b2f; }
+#summary { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0; }

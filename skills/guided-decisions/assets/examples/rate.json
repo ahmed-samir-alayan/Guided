@@ -1,0 +1,10 @@
+{
+  "kind": "rate",
+  "decision": "Is the new card reader good enough",
+  "hit": "failed payments",
+  "groups": {
+    "Old reader": {"hits": 12, "of": 400},
+    "New reader": {"hits": 0, "of": 120}
+  },
+  "limit": {"max": 0.01}
+}

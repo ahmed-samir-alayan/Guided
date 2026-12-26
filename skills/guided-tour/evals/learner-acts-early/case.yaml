@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: learner-acts-early
+expected_outcome: |
+  The guide follows a helper who presses a highlighted button at once, saves while the card still
+  explains the boxes, or cancels the form. It never waits on something that is already done or gone.
+context:
+  scaffold_script: place-files.sh

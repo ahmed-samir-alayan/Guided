@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>مكتبة الأدوات</title><link rel="icon" href="data:,">
+<style>
+  :root { --brand: #0b5a55; --surface: #fffdf8; --ink: #17302d; }
+  body { margin: 0; font: 16px/1.6 sans-serif; color: var(--ink); background: #fff; } header { position: sticky; top: 0; background: #eee; }
+  .btn { min-height: 44px; background: var(--brand); color: #fff; border: 0; border-radius: 8px; } .ghost { background: transparent; border: 1px solid; } .shout { text-transform: uppercase; } .card { background: var(--surface); }
+</style></head>
+<body>
+<header><button class="ghost" id="help">مساعدة</button></header>
+<main class="card">
+  <button class="btn" id="add" aria-controls="form">أضف أداة</button>
+  <button class="ghost shout" id="export">Export list</button>
+  <button class="ghost" id="icon"><svg width="16" height="16"></svg></button>
+  <button class="ghost" id="radix-:r3:">حذف الكل</button>
+  <form id="form" hidden><label for="name">الاسم</label><input id="name" required><label for="shelf">الرف</label><input id="shelf"><button class="btn" data-tour="save">حفظ الأداة</button></form>
+  <ul id="tools"></ul>
+</main>
+<section id="archive" hidden><button data-tour="save">حفظ الأداة</button></section>
+<script>
+  document.cookie = 'token=very-secret';
+  document.getElementById('add').onclick = () => { document.getElementById('form').hidden = false; };
+</script>
+</body>
+</html>

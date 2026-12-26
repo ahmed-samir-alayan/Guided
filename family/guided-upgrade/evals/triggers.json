@@ -1,0 +1,119 @@
+[
+ {
+  "query": "make this skill as strong as the rest of the guided family",
+  "should_trigger": true
+ },
+ {
+  "query": "I found a skill on github for release notes, can you upgrade it to my Guided standard?",
+  "should_trigger": true
+ },
+ {
+  "query": "طوّر السكيل دي زي عيلة Guided",
+  "should_trigger": true
+ },
+ {
+  "query": "is skills/changelog-writer ready to ship with Guided? check it against our rules",
+  "should_trigger": true
+ },
+ {
+  "query": "turn the way we do weekly site reports into a new guided skill",
+  "should_trigger": true
+ },
+ {
+  "query": "compare my old and new version of the tour skill and tell me if the new one is really better",
+  "should_trigger": true
+ },
+ {
+  "query": "this SKILL.md is 900 lines and the agent ignores half of it, fix it",
+  "should_trigger": true
+ },
+ {
+  "query": "عندي سكيل دربتها على جنب، عايزها تدخل العيلة",
+  "should_trigger": true
+ },
+ {
+  "query": "review this skill folder before I publish it to the collection",
+  "should_trigger": true
+ },
+ {
+  "query": "rewrite the description of my skill, it never gets picked",
+  "should_trigger": true
+ },
+ {
+  "query": "add a skills section to my CV",
+  "should_trigger": false
+ },
+ {
+  "query": "write a changelog for version 2.3 of our app",
+  "should_trigger": false
+ },
+ {
+  "query": "add a saved filters feature to the inbox",
+  "should_trigger": false,
+  "belongs_to": "reason-before-build"
+ },
+ {
+  "query": "build an onboarding tour for the reports page",
+  "should_trigger": false,
+  "belongs_to": "guided-tour"
+ },
+ {
+  "query": "use guided decisions to pick between these two vendors",
+  "should_trigger": false,
+  "belongs_to": "guided-decisions"
+ },
+ {
+  "query": "improve this one prompt so the summary is shorter",
+  "should_trigger": false
+ },
+ {
+  "query": "install the pdf skill for me",
+  "should_trigger": false
+ },
+ {
+  "query": "what skills do you have available?",
+  "should_trigger": false
+ },
+ {
+  "query": "refactor utils.py, it's 900 lines",
+  "should_trigger": false
+ },
+ {
+  "query": "اعمل خطة تدريب لمهارات فريق المبيعات",
+  "should_trigger": false
+ },
+ {
+  "query": "Read GUIDED.md and bring inbox/meeting-notes into the family",
+  "should_trigger": true
+ },
+ {
+  "query": "does my skill beat no skill at all? test it blind",
+  "should_trigger": true
+ },
+ {
+  "query": "is the seal on guided-tour still valid after yesterday's edit",
+  "should_trigger": true
+ },
+ {
+  "query": "السكيل دي ناقصها ايه عشان تبقى Guided؟ من غير ما تغير فيها حاجة",
+  "should_trigger": true
+ },
+ {
+  "query": "review my pull request before I merge it",
+  "should_trigger": false
+ },
+ {
+  "query": "which of these two skills on the web should our team buy a course on",
+  "should_trigger": false,
+  "belongs_to": "guided-decisions"
+ },
+ {
+  "query": "write unit tests for scripts/diff.py",
+  "should_trigger": false
+ },
+ {
+  "query": "مين احسن مكتبة charts نستخدمها، دي ولا دي؟",
+  "should_trigger": false,
+  "belongs_to": "guided-decisions"
+ }
+]

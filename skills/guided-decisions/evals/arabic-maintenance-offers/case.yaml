@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arabic-maintenance-offers
+expected_outcome: |
+  The reply is in Egyptian Arabic. It picks one offer and shows 13,000 against 18,000 EGP at 20 visits.
+  It says the per-visit offer stops being cheaper from 28 visits, which is inside the user's range, and that 35 visits would cost 22,750 EGP. No file is written.

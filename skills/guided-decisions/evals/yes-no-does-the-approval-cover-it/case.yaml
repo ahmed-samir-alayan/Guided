@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: yes-no-does-the-approval-cover-it
+expected_outcome: |
+  No. Salma approved 5 days at 540 USD with a limit of 600 USD. 7 days cost 756 USD, which is 156 USD over the limit.
+  Next step: ask Salma for a new yes, or ask the shop for a 5 day exception. About 120 words at most, in English, no comparison of other options.
+context:
+  scaffold_script: place-files.sh

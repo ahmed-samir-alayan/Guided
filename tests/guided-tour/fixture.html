@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../skills/guided-tour/assets/guided-tour.css">
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  header { position: sticky; top: 0; height: 60px; background: #eee; z-index: 2; }
+  main { padding: 20px; } .gap { height: 900px; }
+  #box { height: 200px; overflow: auto; border: 1px solid; } #box div { height: 40px; }
+  #mixed { width: 200px; height: 60px; border: 1px solid; border-radius: 20px 0 8px 0; }
+  #menu { position: absolute; width: 200px; height: 140px; background: #fff; border: 1px solid; }
+  #narrow { margin-inline: 300px; width: 300px; }
+  button { min-height: 32px; }
+</style>
+</head>
+<body>
+<header><button id="help">Help</button> <a href="#x" id="link">Link</a></header>
+<main>
+  <section hidden><button class="twin">Hidden twin</button></section>
+  <button id="one" class="twin">One</button>
+  <span style="position:relative"><button id="menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div id="menu" role="menu" hidden><button role="menuitem" id="item">Item</button></div></span>
+  <form id="form"><label>Name <input id="name" aria-describedby="hint"></label> <span id="hint">Hint</span> <button id="save">Save</button></form>
+  <div id="mixed">Mixed corners</div>
+  <div id="narrow"><button id="middle">Middle</button></div>
+  <div class="gap"></div>
+  <div id="box"></div>
+  <button id="far">Far</button>
+  <div class="gap"></div>
+  <dialog id="dialog"><p>Dialog</p><button id="inside">Inside</button></dialog>
+</main>
+<script type="module">
+  import { createTour, watchOperation } from '../../skills/guided-tour/assets/guided-tour.js';
+  const $ = (id) => document.getElementById(id);
+  $('box').append(...Array.from({ length: 30 }, (_, i) => Object.assign(document.createElement('div'), { id: `row${i}`, textContent: `Row ${i}` })));
+  const toggle = (open) => { $('menu').hidden = !open; $('menu-button').setAttribute('aria-expanded', open); };
+  $('menu-button').onclick = () => toggle($('menu').hidden);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  document.addEventListener('mousedown', (e) => { if (!$('menu').contains(e.target) && e.target !== $('menu-button')) toggle(false); });
+  $('form').onsubmit = (e) => e.preventDefault();
+  window.log = [];
+  window.bus = new EventTarget();
+  window.fire = (type, id) => bus.dispatchEvent(new CustomEvent(type, { detail: { id } }));
+  window.watchSave = watchOperation(bus, { start: 'start', success: 'ok', failure: 'bad' });
+  window.make = (steps, options = {}) => (window.tour = createTour({
+    id: 'test', layout: 'floating', launcher: () => $('help'), onEvent: (e) => log.push(e.step ? `${e.type}:${e.step}` : e.type),
+    steps: steps.map((s) => ({ title: `Title ${s.id}`, body: `Body ${s.id}`, ...s })), ...options,
+  }));
+  window.isReady = true;
+</script>
+</body>
+</html>

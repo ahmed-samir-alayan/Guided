@@ -1,4 +1,23 @@
-# Preparation checks
+# Guided validation
+
+## Version 3.0.0
+
+Run on 26 December 2026, with Python, Playwright Chromium on macOS, and native-template test harnesses.
+
+| Check | Observed result |
+| --- | --- |
+| Family standard and tools | All four packages passed the structure, reference, script-help, and skill metadata checks. 119 family tests passed, including admission and evaluator fixtures. |
+| Guided Build | 201 tests passed, including a real browser walk through application fixtures. |
+| Guided Tour | 262 web tests passed, covering the engine, single-file build, auditors, generator, and bilingual demo. Two additional native harness tests passed for Flutter and SwiftUI (iPhone simulator). |
+| Guided Decisions | 223 tests passed, including calculations, approval checks, and supported decision types. |
+| Marketplace | Claude Code's local manifest validator passed. |
+| Release package | Extracted the ZIP and tested manual installs for all three skills in temporary folders. |
+
+[Guided Tour validation](guided-tour/VALIDATION.md) includes the browser and native details.
+
+The earlier blind comparisons in the README used one agent host and a small set of tasks. The final 3.0.0 packages have no fresh blind comparison, cross-host activation run, or founding-skill admission seal. The family tests exercise the admission process with fixtures.
+
+## Guided Build 1.x
 
 Checked on **2026-11-03**. These checks cover the prepared local package and the two small fixtures described below. They do not establish behavior across every project or model.
 

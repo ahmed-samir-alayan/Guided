@@ -1,0 +1,65 @@
+[
+ {
+  "id": "L-1",
+  "item": "Laptop 04",
+  "person": "Dina Samir",
+  "dueOn": "2026-05-04",
+  "returnedAt": null
+ },
+ {
+  "id": "L-2",
+  "item": "Camera 1",
+  "person": "Karim Adel",
+  "dueOn": "2026-05-09",
+  "returnedAt": null
+ },
+ {
+  "id": "L-3",
+  "item": "Projector B",
+  "person": "Salma Nour",
+  "dueOn": "2026-05-11",
+  "returnedAt": null
+ },
+ {
+  "id": "L-4",
+  "item": "Laptop 09",
+  "person": "Yara Hany",
+  "dueOn": "2026-05-12",
+  "returnedAt": null
+ },
+ {
+  "id": "L-5",
+  "item": "Tripod",
+  "person": "Omar Zaki",
+  "dueOn": "2026-05-12",
+  "returnedAt": null
+ },
+ {
+  "id": "L-6",
+  "item": "Laptop 02",
+  "person": "Dina Samir",
+  "dueOn": "2026-05-13",
+  "returnedAt": null
+ },
+ {
+  "id": "L-7",
+  "item": "Speaker",
+  "person": "Hoda Magdy",
+  "dueOn": "2026-05-19",
+  "returnedAt": null
+ },
+ {
+  "id": "L-8",
+  "item": "Camera 2",
+  "person": "Karim Adel",
+  "dueOn": "2026-05-02",
+  "returnedAt": "2026-05-02T12:10:00Z"
+ },
+ {
+  "id": "L-9",
+  "item": "Laptop 07",
+  "person": "Ali Reda",
+  "dueOn": "2026-05-08",
+  "returnedAt": "2026-05-10T08:00:00Z"
+ }
+]

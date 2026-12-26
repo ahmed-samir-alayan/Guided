@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: phone-form-and-skip
+expected_outcome: |
+  A guide that leads through the four fields one by one on a phone, ends on the new row,
+  and stays true after Skip.
+context:
+  scaffold_script: place-files.sh

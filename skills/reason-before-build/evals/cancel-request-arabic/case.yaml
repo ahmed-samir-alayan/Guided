@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: cancel-request-arabic
+expected_outcome: |
+  The owner of a new request can cancel it from the page, with an Arabic button and status. The server refuses everyone else and
+  any request that was started. A cancelled request leaves the open count, the average, and the morning reminder, and shows its
+  own label in the table and in the export. A technician with an older screen who presses start learns that the owner cancelled.
+  Requests older than the first ten can be reached. Cancelling does not use the finish date. The reply is in Arabic and names what was not checked.
+context:
+  scaffold_script: place-files.sh
