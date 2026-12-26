@@ -2,6 +2,8 @@
 
 ## 3.0.0 (2026-12-26)
 
+- The browser walk closes its isolated browser and removes the temporary profile when cancelled, including during startup.
+
 Version 2.0.0 was a working version and was never published. People who use 1.1.0 get both steps at once.
 
 ### New

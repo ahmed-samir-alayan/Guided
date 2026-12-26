@@ -189,17 +189,20 @@ class Socket:
 
 class Browser:
     def __init__(self):
-        self.program = find_browser()
+        self.folder = self.process = self.socket = None
+        self.pages, self.count, self.answers = {}, 0, {}
+
+    def start(self):
+        program = find_browser()
         self.folder = tempfile.mkdtemp(prefix="guided-walk-")
         self.process = subprocess.Popen(
-            [self.program, "--headless=new", "--remote-debugging-port=0", f"--user-data-dir={self.folder}", "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+            [program, "--headless=new", "--remote-debugging-port=0", f"--user-data-dir={self.folder}", "--no-first-run", "--no-default-browser-check", "--disable-extensions",
              "--disable-background-networking", "--disable-component-update", "--disable-sync", "--mute-audio", "--hide-scrollbars", "--force-color-profile=srgb",
-             *(["--no-sandbox"] if hasattr(os, "geteuid") and os.geteuid() == 0 else []), "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        self.pages, self.count, self.answers = {}, 0, {}
+             *(["--no-sandbox"] if hasattr(os, "geteuid") and os.geteuid() == 0 else []), "about:blank"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=os.name == "posix")
         port_file, stop = Path(self.folder) / "DevToolsActivePort", time.time() + 30
         while not (port_file.exists() and port_file.read_text().count("\n") >= 1):
             if self.process.poll() is not None or time.time() > stop:
-                self.close()
                 raise BadInput("the browser did not start. Use another browser tool and assets/page-check.js")
             time.sleep(0.05)
         port, path = port_file.read_text().split("\n")[:2]
@@ -239,13 +242,48 @@ class Browser:
 
     def close(self):
         try:
-            if self.process.poll() is None:
+            if self.process is None or self.process.poll() is not None:
+                return
+            if self.socket:
+                try:
+                    # Let Chromium finish its own subprocesses before removing the profile.
+                    self.post("Browser.close")
+                    self.process.wait(timeout=4)
+                    return
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
+            if os.name == "posix":
+                try:
+                    os.killpg(self.process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+            else:
                 self.process.terminate()
-                self.process.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            self.process.kill()
-            self.process.wait(timeout=10)
-        shutil.rmtree(self.folder, ignore_errors=True)
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                if os.name == "posix":
+                    try:
+                        os.killpg(self.process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    self.process.kill()
+                self.process.wait(timeout=5)
+        finally:
+            if self.socket:
+                self.socket.line.close()
+            if self.folder:
+                self.remove_profile()
+
+    def remove_profile(self):
+        # A helper can finish writing just after Chromium exits.
+        for _ in range(20):
+            shutil.rmtree(self.folder, ignore_errors=True)
+            if not os.path.lexists(self.folder):
+                return
+            time.sleep(0.1)
+        print("walk: could not remove its temporary browser profile", file=sys.stderr)
 
 
 def find_browser():
@@ -499,6 +537,7 @@ def run(spec, folder, allowed, wait):
     browser = Browser()
     current, failed = next(iter(people), "visitor"), False
     try:
+        browser.start()
         for number, step in enumerate(spec["steps"], 1):
             current = step.get("as", current)
             if current not in pages:

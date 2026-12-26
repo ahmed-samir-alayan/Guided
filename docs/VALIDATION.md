@@ -7,7 +7,7 @@ Run on 26 December 2026, with Python, Playwright Chromium on macOS, and native-t
 | Check | Observed result |
 | --- | --- |
 | Family standard and tools | All four packages passed the structure, reference, script-help, and skill metadata checks. 119 family tests passed, including admission and evaluator fixtures. |
-| Guided Build | 201 tests passed, including a real browser walk through application fixtures. |
+| Guided Build | 202 tests passed, including real browser walks and cleanup after an interrupted run. |
 | Guided Tour | 262 web tests passed, covering the engine, single-file build, auditors, generator, and bilingual demo. Two additional native harness tests passed for Flutter and SwiftUI (iPhone simulator). |
 | Guided Decisions | 223 tests passed, including calculations, approval checks, and supported decision types. |
 | Marketplace | Claude Code's local manifest validator passed. |

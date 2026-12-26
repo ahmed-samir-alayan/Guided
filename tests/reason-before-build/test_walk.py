@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 import unittest
+from unittest import mock
 
 import desk_app
 from helpers import SCRIPTS, TempRepo, run
@@ -84,6 +85,16 @@ class Walks(TempRepo):
         process.communicate(timeout=30)
         self.assertEqual(process.returncode, 2)
         self.assertEqual(list(temp.glob("guided-walk-*")), [])
+
+    def test_interrupted_start_releases_the_temporary_profile(self):
+        temp = self.root.parent / "startup-profile"
+        temp.mkdir()
+        spec = {"base": self.base, "steps": [{"open": "/"}]}
+        with mock.patch.object(walk.tempfile, "tempdir", str(temp)):
+            with mock.patch.object(walk, "Socket", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    walk.run(spec, None, None, 1)
+        self.assertEqual(list(temp.iterdir()), [])
 
     def test_script_errors_fail_the_step(self):
         self.assertIn("script error: ReferenceError", self.walk([{"open": "/broken"}], code=1))
