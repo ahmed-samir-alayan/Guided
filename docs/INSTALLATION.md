@@ -20,7 +20,7 @@ From the extracted folder, run the following in a POSIX shell. Set `AGENT_SKILLS
 (
   set -eu
   skill_id=reason-before-build
-  install_parent="${AGENT_SKILLS_DIR:?Set AGENT_SKILLS_DIR to your host's skills directory}"
+  install_parent="${AGENT_SKILLS_DIR:?Set AGENT_SKILLS_DIR to a supported skills directory}"
   install_target="$install_parent/$skill_id"
   test -f "./skills/$skill_id/SKILL.md"
   if [ -e "$install_target" ] || [ -L "$install_target" ]; then
