@@ -1,4 +1,4 @@
-/** Guided extras 3.0.0. Hint, nudge, checklist, what's new. Same functions on window.GuidedTour after build_one_file.py --extras. */
+/** Guided extras 2.0.0. Hint, nudge, checklist, what's new. Same functions on window.GuidedTour after build_one_file.py --extras. */
 import type { TourOptions, TourStep } from './guided-tour';
 type Text = string | (() => string);
 

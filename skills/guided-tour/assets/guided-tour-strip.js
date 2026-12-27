@@ -1,5 +1,5 @@
 /**
- * Guided Tour strip 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour strip 2.0.0. MIT. Made by Eng. Ahmed Samir.
  * Help that sits in the page: where a strip fits beside the target, and a shield so that a press on
  * the guide never reaches the app's own "click outside" handlers.
  */

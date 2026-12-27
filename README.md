@@ -16,7 +16,7 @@ Guided is a growing family of skills for working with AI agents. Each skill give
 
 ## Get started
 
-[Download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip). Copy the skill you want into the skills directory supported by your agent, then name it in your request. The [installation guide](docs/INSTALLATION.md) explains how to set up or update any skill.
+[Download Guided Version 2](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip). Copy the skill you want into the skills directory supported by your agent, then name it in your request. The [installation guide](docs/INSTALLATION.md) explains how to set up or update any skill.
 
 Each skill's page has its own guide and examples. More skills will join the family as they find a distinct job to do.
 

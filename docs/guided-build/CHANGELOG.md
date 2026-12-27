@@ -1,10 +1,6 @@
 # Changelog
 
-## 3.0.0 (2026-12-26)
-
-- The browser walk closes its isolated browser and removes the temporary profile when cancelled, including during startup.
-
-Version 2.0.0 was a working version and was never published. People who use 1.1.0 get both steps at once.
+## 2.0.0 (2026-12-27)
 
 ### New
 
@@ -22,11 +18,12 @@ Version 2.0.0 was a working version and was never published. People who use 1.1.
 
 ### Changed
 
+- The browser walk closes its isolated browser and removes the temporary profile when cancelled, including during startup.
 - The description now covers new apps, bugs with an unknown cause, and release questions. One-line fixes and renames stay out.
 - A fix is reported as: the right answer, what to do now, each cause in one line, what else it affected, and what was not run.
 - The reply leaves out file lists and the skill's own words, and always names what was not run.
 
-### Added in 2.0.0, first published here
+### Other additions
 
 - Seven steps, a gate before the first edit, and a table that pairs each claim with its proof.
 - `scout.py` and `reconcile.py`.

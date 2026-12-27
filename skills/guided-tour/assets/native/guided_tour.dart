@@ -1,4 +1,4 @@
-/// Guided Tour for Flutter 3.0.0. MIT. Made by Eng. Ahmed Samir.
+/// Guided Tour for Flutter 2.0.0. MIT. Made by Eng. Ahmed Samir.
 ///
 /// One file, no packages. Wrap the screen in [GuidedTourScope], wrap each control in [TourTarget],
 /// and call `controller.start()` from a Help button. The app stays usable: the dim never takes a tap.

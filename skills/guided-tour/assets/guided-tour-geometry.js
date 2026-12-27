@@ -1,5 +1,5 @@
 /**
- * Guided Tour geometry 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour geometry 2.0.0. MIT. Made by Eng. Ahmed Samir.
  * Finds targets, measures what the user can see of them, and picks a place for the card.
  * All boxes use client coordinates.
  */

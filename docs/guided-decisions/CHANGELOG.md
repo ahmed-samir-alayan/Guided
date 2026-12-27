@@ -1,8 +1,6 @@
 # Changelog
 
-## 3.0.0 (2026-12-26)
-
-Version 2.0.0 was finished but never published. This entry lists what is new since the published version 1.1.0.
+## 2.0.0 (2026-12-27)
 
 ### New for you
 

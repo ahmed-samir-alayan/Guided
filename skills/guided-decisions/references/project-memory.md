@@ -84,7 +84,7 @@ Write one JSON file for each explicit use, named by its ID, in `.reasoned-call/e
   "schema_version": 1,
   "invocation_id": "example-2026-12-12-a",
   "invoked_at": "2026-12-12T09:30:00Z",
-  "skill_version": "3.0.0",
+  "skill_version": "2.0.0",
   "status": "open",
   "memory": "hit",
   "followups": null,

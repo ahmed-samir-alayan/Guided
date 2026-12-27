@@ -1,5 +1,5 @@
 /**
- * Guided Tour survey 3.0.0, browser side. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour survey 2.0.0, browser side. MIT. Made by Eng. Ahmed Samir.
  * Paste or inject into a running page, then call GuidedSurvey.read(). It reads, and leaves nothing behind.
  * Returns { page, library, look, controls, lists, stops, notes }. survey.py prints it and can press things first.
  */

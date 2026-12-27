@@ -4,7 +4,7 @@ description: "Turns a choice, a backlog, a half-finished project, a disputed cla
 license: MIT
 metadata:
   author: "Eng. Ahmed Samir"
-  version: "3.0.0"
+  version: "2.0.0"
 ---
 
 # Guided Decisions

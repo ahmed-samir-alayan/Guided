@@ -1,5 +1,5 @@
 /**
- * Guided Tour auditor 3.0.0, browser side. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour auditor 2.0.0, browser side. MIT. Made by Eng. Ahmed Samir.
  * Paste or inject into a running page. Works with the bundled engine, driver.js, React Joyride,
  * or any tour through custom selectors. It reads the page and changes nothing.
  *

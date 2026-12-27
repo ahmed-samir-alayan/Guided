@@ -1,4 +1,4 @@
-// Guided Tour for SwiftUI 3.0.0. MIT. Made by Eng. Ahmed Samir. iOS and iPadOS 17 or later, Swift 5.9 or later.
+// Guided Tour for SwiftUI 2.0.0. MIT. Made by Eng. Ahmed Samir. iOS and iPadOS 17 or later, Swift 5.9 or later.
 //
 // One file, no packages. The app stays usable: the dim never takes a tap.
 //

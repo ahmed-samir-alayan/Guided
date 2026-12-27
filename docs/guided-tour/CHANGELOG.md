@@ -1,8 +1,6 @@
 # Changelog
 
-## 3.0.0 (2026-12-26)
-
-Version 2.0.0 was never published. Everything listed under it below reaches you with this release.
+## 2.0.0 (2026-12-27)
 
 ### Added
 
@@ -34,9 +32,7 @@ Version 2.0.0 was never published. Everything listed under it below reaches you 
 - The auditor checks labels in the text, covered controls, false claims after Skip, a second run, Escape on an open menu, Cancel, failed and late saves, presses on the card, repeated numbers, and motion. Each finding prints its fix.
 - One hint shows no count and no second way out. A subject that moves into a hidden tab has a regression case, and the auditor detects an app redraw that replaces the guide.
 
-## 2.0.0 (never published)
-
-### Added
+### Other additions
 
 - A tour engine in `assets/`: opt-in start, practice steps that wait for the app's real result, Skip practice, Back, recovery when a target is missing, right-to-left placement, live language switch, reduced motion, and full cleanup.
 - `watchOperation`, a helper that ignores the result of a save started before the tour was reopened.
@@ -47,16 +43,13 @@ Version 2.0.0 was never published. Everything listed under it below reaches you 
 - Short guides for apps that already use driver.js or React Joyride.
 - Migration instructions for installations using the old `guided-ui` ID.
 
-### Changed
+### Interaction refinements
 
 - SKILL.md is now eight numbered steps, a stop table, one worked example, and a list of real traps.
 - The three long reference files are now six short ones. Each says when to open it.
 - Progress counts the cards a learner sees, so no two cards share a number.
 - Tours aim for about four stops. Longer lessons become chapters.
 - When someone is typing in the app, closing the tour leaves focus in that field. The same holds for a menu button they were using. Otherwise focus returns to the launcher, as before.
-
-### Removed
-
 
 ## Guided collection 1.1.0
 

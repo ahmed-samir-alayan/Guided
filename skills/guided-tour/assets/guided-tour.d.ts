@@ -1,4 +1,4 @@
-/** Guided Tour engine 3.0.0. The whole public surface. The one-file build has the same functions on window.GuidedTour. */
+/** Guided Tour engine 2.0.0. The whole public surface. The one-file build has the same functions on window.GuidedTour. */
 /** What steps get as their argument when the tour has a subject. */
 export interface About { subject: string | null; item: Element | null; place: string; startPlace: string }
 type Text = string | Node | ((about: About) => string | Node);

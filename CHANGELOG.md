@@ -2,9 +2,7 @@
 
 Record changes that affect skill behavior, installation, or compatibility.
 
-## 3.0.0 (2026-12-26)
-
-Version 2.0.0 was a working version and was never published. Everything since 1.1.0 arrives here.
+## 2.0.0 (2026-12-27)
 
 - **Guided Build:** eight modes, from a question to a release. One command opens the work with a worksheet about your app, one closes it. 24 kinds of change with their edge cases, an impact check, a browser walk as two people, and access and double-submit tests. See its [changelog](docs/guided-build/CHANGELOG.md).
 - **Guided Tour:** picks the right kind of help first. New engine with motion, optional touch feedback, form guidance, checklists, hints, and what's-new notes, plus SwiftUI and Flutter templates. A page survey, a quick start for what's-new notes, and an audit that detects help lost during a redraw. See its [changelog](docs/guided-tour/CHANGELOG.md).

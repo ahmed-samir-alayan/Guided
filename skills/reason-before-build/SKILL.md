@@ -4,7 +4,7 @@ description: "Build, change, repair, or check an application the way a principal
 license: MIT
 metadata:
   author: "Eng. Ahmed Samir"
-  version: "3.0.0"
+  version: "2.0.0"
 ---
 
 # Guided Build
