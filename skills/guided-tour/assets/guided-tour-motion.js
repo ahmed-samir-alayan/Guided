@@ -1,5 +1,5 @@
 /**
- * Guided Tour motion 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour motion 2.0.0. MIT. Made by Eng. Ahmed Samir.
  * The ring and dim are twelve small pieces moved by transform only, so a glide costs no layout.
  * Springs start from wherever things are, so a quick second press never waits and never jumps.
  */

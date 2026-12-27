@@ -1,5 +1,5 @@
 /**
- * Guided extras 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Guided extras 2.0.0. MIT. Made by Eng. Ahmed Samir.
  * Hint with a beacon, nudge after a behaviour, setup checklist, and what's new.
  * They share the tour's card, so keyboard, right-to-left, dark mode and placement are the same.
  * Needs guided-tour.js (and its two modules), guided-tour.css and guided-extras.css beside it.

@@ -1,5 +1,5 @@
 /**
- * Guided Tour engine 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour engine 2.0.0. MIT. Made by Eng. Ahmed Samir.
  * Dependency-free, opt-in, non-modal. Needs the four guided-tour-*.js modules and guided-tour.css beside it.
  * Options and step fields: guided-tour.d.ts.
  * Practice results are heard from start to exit, so acting early counts and work from an

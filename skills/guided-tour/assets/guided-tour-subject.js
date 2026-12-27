@@ -1,5 +1,5 @@
 /**
- * Guided Tour subject 3.0.0. MIT. Made by Eng. Ahmed Samir.
+ * Guided Tour subject 2.0.0. MIT. Made by Eng. Ahmed Samir.
  * Follow the thing the person works on, by its id, wherever it goes. And teach the way that fits the device.
  */
 import { isShown, resolve } from './guided-tour-geometry.js';
