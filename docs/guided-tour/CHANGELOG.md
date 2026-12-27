@@ -45,8 +45,7 @@ Version 2.0.0 was never published. Everything listed under it below reaches you 
 - `scripts/audit_tour.py` and `scripts/tour-audit.js`: walk a tour in a real browser and check every step. They also read driver.js and React Joyride tours. One size runs first, and the rest follow when it passes.
 - `scripts/check_anchors.py`: finds steps whose selector or translation key is gone.
 - Short guides for apps that already use driver.js or React Joyride.
-- A bilingual demo, automated tests, six behavior cases, and 24 trigger prompts.
-- Claude Code setup and a migration step from the old `guided-ui` ID.
+- Migration instructions for installations using the old `guided-ui` ID.
 
 ### Changed
 
@@ -58,7 +57,6 @@ Version 2.0.0 was never published. Everything listed under it below reaches you 
 
 ### Removed
 
-- The section on learning from a trial, which was about improving the skill and not about building tours. Its method for counting correction rounds is now in [validation](VALIDATION.md#comparing-versions).
 
 ## Guided collection 1.1.0
 

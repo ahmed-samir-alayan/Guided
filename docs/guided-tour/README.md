@@ -70,13 +70,9 @@ You can also just describe it, in any language. If a tour is the wrong answer, f
 
 Try the [interactive demo](https://ahmed-samir-alayan.github.io/Guided/docs/guided-tour/demo/), a small bilingual app with switches that try to break the guide. To run it locally, start `python3 -m http.server` from the repository root and open `http://localhost:8000/docs/guided-tour/demo/`.
 
-[What was tested, and what was not](VALIDATION.md).
-
 ## Install
 
-Copy the whole [guided-tour folder](../../skills/guided-tour) into the skill directory documented by your agent. For Claude Code, that is `~/.claude/skills/guided-tour/`, or `.claude/skills/guided-tour/` inside one project. Keep `SKILL.md` directly inside `guided-tour/` with its supporting files.
-
-Pick a coding agent that supports Agent Skills and can access your project. See the [installation guide](INSTALLATION.md) for copy and setup options. **If you still have the old `guided-ui` folder, remove it.**
+Copy the whole [guided-tour folder](../../skills/guided-tour) into the skill directory documented by your host. See the [installation guide](INSTALLATION.md) for setup and migration from an older copy.
 
 ## Quick start
 
@@ -85,7 +81,7 @@ Use Guided Tour to lead people through saving their first report.
 Start it from the Help button on the Reports screen.
 ```
 
-The screen and the task are enough. [More example prompts](examples/README.md) cover a hint, a checklist, a review, a native app, and Arabic.
+The screen and the task are enough. [More example requests](examples/README.md) cover a hint, a checklist, a review, a native app, and Arabic.
 
 ## Guided family
 

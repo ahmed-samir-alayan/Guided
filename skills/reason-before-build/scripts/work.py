@@ -73,7 +73,7 @@ KIND_WORDS = OrderedDict([
     ("schedule", r"\bjob|cron|schedul|nightly|automatic|every (day|night|hour|morning)|تلقائ|كل يوم"), ("delete", r"\bdelet|remov|undo|restore|حذف|مسح|استرجاع"),
     ("bulk", r"\bbulk|select all|all at once|many .* at once|دفعة"), ("search", r"\bsearch|filter|sort\b|بحث|فلتر"), ("upload", r"upload|attach|photo|image|\bfile\b|صور|مرفق"),
     ("report", r"report|dashboard|\btotal|average|\brate\b|percent|chart|count|summary|overview|تقرير|إجمالي|نسبة|متوسط|عدد"), ("form", r"\bform\b|\bedit|\bfield|\bfill|تعديل|نموذج"),
-    ("webhook", r"webhook"), ("external", r"\bapi of|third.?party|integrat|gateway|provider|تكامل"), ("ai", r"\bai\b|\bllm|gpt|claude|generated|ذكاء"), ("tenant", r"tenant|each (company|customer|branch)|workspace"),
+    ("webhook", r"webhook"), ("external", r"\bapi of|third.?party|integrat|gateway|provider|تكامل"), ("ai", r"\bai\b|\bllm\b|language model|chatbot|generated|ذكاء"), ("tenant", r"tenant|each (company|customer|branch)|workspace"),
     ("offline", r"offline|sync"), ("realtime", r"live|real.?time|instantly|لحظ"), ("settings", r"setting|preference|configur|إعداد"),
 ])
 # The cases worth a row of their own. The others stay one command away.

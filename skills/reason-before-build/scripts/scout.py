@@ -250,7 +250,7 @@ def walk(root):
         for name in sorted(dirs):
             rel = prefix + name
             if (name in SKIP_DIRS or (name in MAYBE_SKIP and beside_manifest)
-                    or rel in ignored or name in ignored or rel == ".claude/worktrees"):
+                    or rel in ignored or name in ignored or re.fullmatch(r"\.[^/]+/worktrees", rel)):
                 skipped.append(rel)
             elif not os.path.islink(os.path.join(here, name)):
                 keep.append(name)
@@ -608,9 +608,10 @@ def rank(rows):
 
 def guidance(files):
     pattern = re.compile(
-        r"(^|/)(AGENTS|CLAUDE|GEMINI|CONTRIBUTING|README|ARCHITECTURE|DESIGN|PRODUCT|SPEC|PRD|PROJECT[-_]CONTEXT|CONTEXT)\.mdx?$"
-        r"|^\.cursor/rules/|^\.cursorrules$|^\.github/copilot-instructions\.md$|^docs?/.*\.mdx?$|(^|/)adrs?/.*\.md$", re.I)
-    order = ("agents.md", "claude.md", "project-context", "product", "policy", "architecture", "design", "readme")
+        r"(^|/)(AGENTS|INSTRUCTIONS|GUIDELINES|CONTRIBUTING|README|ARCHITECTURE|DESIGN|PRODUCT|SPEC|PRD|PROJECT[-_]CONTEXT|CONTEXT)\.mdx?$"
+        r"|^[^/]+\.mdx?$|^\.[^/]+/rules/.*\.(mdx?|mdc)$|^\.[^/]*rules$"
+        r"|^\.github/(?:[\w.-]+-)?instructions\.md$|^docs?/.*\.mdx?$|(^|/)adrs?/.*\.md$", re.I)
+    order = ("agents.md", "instructions", "project-context", "product", "policy", "architecture", "design", "readme")
 
     def importance(rel):
         low = rel.lower()

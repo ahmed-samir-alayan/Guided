@@ -12,7 +12,6 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
-.codex/
 
 # Local work, generated archives, and Python caches
 /work/
@@ -24,5 +23,7 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Results of paid eval runs
-evals/results/
+# Private maintainer material
+/tests/
+/private/
+/**/evals/

@@ -29,10 +29,3 @@ The box at the side lists every event the guide reports. Nothing leaves the page
 | `tours.js` | How the steps connect to the app |
 | `demo.js` | The app, its checklist, hint, and news |
 | `demo.css` | How the app's colors map to the guide, in one block |
-| `tour-audit.json` | The audit config |
-
-To audit it:
-
-```sh
-python3 skills/guided-tour/scripts/audit_tour.py docs/guided-tour/demo/tour-audit.json --serve .
-```

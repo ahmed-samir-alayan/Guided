@@ -110,9 +110,7 @@ Memory is off until you ask for it. "Chat only" and "read only" always win.
 
 ## Install
 
-Copy the whole [guided-decisions folder](../../skills/guided-decisions) into your agent’s skill directory. For Claude Code, that is `~/.claude/skills/guided-decisions/`, or `.claude/skills/guided-decisions/` inside one project. Follow the [installation guide](INSTALLATION.md) for other agents and for updates.
-
-Then name the skill in your request. In Claude Code you can type `/guided-decisions`. In Codex, use `$guided-decisions`.
+Copy the whole [guided-decisions folder](../../skills/guided-decisions) into the skills directory supported by your host. Follow the [installation guide](INSTALLATION.md), then name **Guided Decisions** in your request.
 
 ```text
 Use Guided Decisions to compare the two options below.
@@ -121,7 +119,7 @@ We expect [amount], it could be [low] to [high].
 [Name] has approved [what, up to how much].
 ```
 
-[More example prompts](examples/README.md).
+[More example requests](examples/README.md).
 
 ## Guided family
 

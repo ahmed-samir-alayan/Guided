@@ -1,39 +1,26 @@
-# Install
+# Install Guided
 
-Each skill has its own setup page, with the folders for Claude Code, Codex, Copilot CLI, and Cursor:
+Guided skills follow the [Agent Skills format](https://agentskills.io/specification). Choose a host that supports this format and use its documented skills directory.
 
-- [Guided Build](guided-build/INSTALLATION.md)
-- [Guided Tour](guided-tour/INSTALLATION.md)
-- [Guided Decisions](guided-decisions/INSTALLATION.md)
-- [Guided Upgrade](../family/README.md), for people who write skills
+1. [Download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip) and extract it.
+2. Copy a whole folder from `skills/` to your host's skills directory. Keep the folder name and leave `SKILL.md`, the license, and supporting files together.
+3. Open a new session or reload the host's skill list, then name the skill in your request.
 
-In Claude Code, two lines install all three:
-
-```text
-/plugin marketplace add ahmed-samir-alayan/Guided
-/plugin install guided@guided
-```
-
-Replacing an older copy? Move the old folder away first, `guided-ui` included. Two copies of one skill compete for the same requests.
-
-## Manual copy
-
-Extract the [skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip). Copy the entire skill folder so that its `SKILL.md`, license, and supporting files stay together.
-
-| Host | Personal folder | Project folder |
+| Skill | Folder | Setup |
 | --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `.agents/skills/` |
-| [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) | `~/.agents/skills/` or `~/.copilot/skills/` | `.agents/skills/` or `.github/skills/` |
-| [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/` | `.cursor/skills/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
+| Guided Build | `reason-before-build` | [Installation guide](guided-build/INSTALLATION.md) |
+| Guided Tour | `guided-tour` | [Installation guide](guided-tour/INSTALLATION.md) |
+| Guided Decisions | `guided-decisions` | [Installation guide](guided-decisions/INSTALLATION.md) |
 
-For a shell install on macOS or Linux, run this from the directory containing `skills/`. Change `skill_id` to `guided-tour` or `guided-decisions` if needed. Set `AGENT_SKILLS_DIR` to use a different destination from the default.
+## Shell install
+
+From the extracted folder, run the following in a POSIX shell. Set `AGENT_SKILLS_DIR` to your host's actual skills directory and edit `skill_id` to choose a different skill.
 
 ```sh
 (
   set -eu
   skill_id=reason-before-build
-  install_parent="${AGENT_SKILLS_DIR:-$HOME/.agents/skills}"
+  install_parent="${AGENT_SKILLS_DIR:?Set AGENT_SKILLS_DIR to your host's skills directory}"
   install_target="$install_parent/$skill_id"
   test -f "./skills/$skill_id/SKILL.md"
   if [ -e "$install_target" ] || [ -L "$install_target" ]; then
@@ -46,4 +33,6 @@ For a shell install on macOS or Linux, run this from the directory containing `s
 )
 ```
 
-Use your host's skill list to confirm discovery. On Windows you can use your file manager to copy the folder.
+## Update or remove
+
+Keep your local edits before replacing the whole skill folder. If an older Guided Tour is installed under `guided-ui`, remove that copy after saving any edits. For a repeatable install, choose a [versioned release](https://github.com/ahmed-samir-alayan/Guided/releases).

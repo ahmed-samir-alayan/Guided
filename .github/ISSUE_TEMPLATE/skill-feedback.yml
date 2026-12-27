@@ -13,10 +13,10 @@ body:
     validations:
       required: true
   - type: textarea
-    id: prompt
+    id: request
     attributes:
-      label: Prompt and project context
-      description: Include the sanitized prompt, relevant project rules, and whether you invoked the skill explicitly.
+      label: Request and project context
+      description: Include the sanitized request, relevant project rules, and whether you invoked the skill explicitly.
     validations:
       required: true
   - type: textarea

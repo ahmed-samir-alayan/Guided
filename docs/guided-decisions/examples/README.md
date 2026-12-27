@@ -1,4 +1,4 @@
-# Example prompts
+# Example requests
 
 ## Choose an implementation approach
 

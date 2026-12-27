@@ -1,9 +1,0 @@
-# Made by Eng. Ahmed Samir
-interface:
-  display_name: "Guided Build"
-  short_description: "Start, change, fix, and prove apps"
-  brand_color: "#6B86A9"
-  default_prompt: "Use $reason-before-build to plan or build this change, and prove it for each person who uses it."
-
-policy:
-  allow_implicit_invocation: true

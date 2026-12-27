@@ -47,13 +47,13 @@ You do not run these. The agent does.
 
 It checks that a proof is there and is real. It cannot judge whether the proof is a good one.
 
-## What it does that a prompt does not
+## What Guided Build checks
 
 **It lists every reader of a value.** Add "cancelled" beside "approved" and "rejected", and the agent runs one command. It finds the lists, labels, checks, exports, jobs, and translations. It also finds the quiet ones: "waiting = all minus approved", "not rejected", and "has no date". After the edit, the same command shows what is still missing. It reads JavaScript, TypeScript, Python, Ruby, PHP, Java, Kotlin, C#, Go, Swift, Dart, SQL, templates, styles, JSON, and YAML.
 
 **It tries the app as each person.** One small file lets the agent sign in as two people, keep both screens open, and press the real buttons. So it sees what the second person sees when the first one was faster. It needs an installed Chrome, Edge, or Chromium, and no extra package.
 
-**It attacks the API politely.** Each role calls each route. Ten requests arrive at once. Every page of a list is walked. Each field gets empty, huge, and hostile values. Only on your computer, or on a test host that you name.
+**It checks the API under normal and unusual conditions.** Each role calls each route. Ten requests arrive at once. Every page of a list is walked. Each field gets empty, huge, and hostile values. Only on your computer, or on a test host that you name.
 
 **It knows 208 edge cases by kind of change.** Twenty-four kinds, from money and time zones to imports, approvals, and AI text. Each case says what should happen and how to see it. The agent prints only the kinds it needs.
 
@@ -95,8 +95,9 @@ It asks before new schema, real data, removing something people use, or a decisi
 
 [Browse the full collection](../../README.md). [Guided Tour](../guided-tour/README.md) teaches people to use an app inside the app. [Guided Decisions](../guided-decisions/README.md) compares options when there is no app change yet.
 
-Maintainers: see the [maintenance notes](../MAINTAINING.md) and the [visual style](../STYLE.md). The behavior cases and the coverage map are in [`evals`](../../skills/reason-before-build/evals).
 
 ## Author and license
 
 Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan). Licensed under the [MIT License](../../LICENSE).
+
+If it improves your workflow, a GitHub star helps others discover it.

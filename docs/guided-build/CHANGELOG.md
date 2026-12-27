@@ -30,7 +30,6 @@ Version 2.0.0 was a working version and was never published. People who use 1.1.
 
 - Seven steps, a gate before the first edit, and a table that pairs each claim with its proof.
 - `scout.py` and `reconcile.py`.
-- Behavior cases and trigger prompts for maintainers.
 
 ## 1.1.0
 
