@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ahmed-samir-alayan/Guided/main/docs/assets/hero.webp?v=sunbreak-hd" alt="Sunbreak · Moving Crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling waves." width="100%">
+  <img src="https://raw.githubusercontent.com/ahmed-samir-alayan/Guided/e50f2425b464df29c3fe433738ce2cf67bc530af/docs/assets/hero.webp" alt="Sunbreak · Moving Crests. Ivory Guided lettering over an oil-painted sunset with drifting clouds and rolling waves." width="100%">
 </p>
 
 # Guided
