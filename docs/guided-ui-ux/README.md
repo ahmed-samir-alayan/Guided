@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="assets/cover.png"><img src="assets/cover.webp" alt="Guided UI/UX, a skill by Eng. Ahmed Samir. Ivory and gold lettering beside oil-painted interface panels." width="100%"></a>
+  <a href="assets/cover.png"><img src="assets/cover.webp" alt="Guided UI/UX, a skill by Eng. Ahmed Samir. Ivory and gold lettering beside a painted editorial layout on torn paper." width="100%"></a>
 </p>
 
 <h1 align="center">Guided UI/UX</h1>
@@ -12,7 +12,7 @@
 
 Guided UI/UX gives your AI agent a repeatable workflow for improving an existing product. It starts with what someone is trying to do, keeps the product recognizable, and checks the same task after the change. Use it on an existing dashboard, storefront, mobile app, or other interface where a screen can look right and still get in the way.
 
-**Preview · v0.15.1.** Available as a separate download while the exact-version independent comparison required for stable Guided admission is pending.
+**Version 1** · [Release notes](CHANGELOG.md)
 
 ## What it helps with
 
@@ -26,9 +26,13 @@ For example, a settings screen can show the same number after a mode change whil
 
 Use [Guided Tour](../guided-tour/README.md) for help or walkthroughs inside the product and [Guided Build](../guided-build/README.md) for a broader implementation.
 
+<img src="assets/metric-switch.webp" width="340" alt="Arabic RTL example showing three tasks after switching modes and reloading.">
+
+*Local demo. The value stays at 3 after switching modes and reloading. The displayed unit correctly changes from hours to tasks.*
+
 ## Install
 
-1. Download [guided-ui-ux.zip](https://github.com/ahmed-samir-alayan/Guided/releases/download/guided-ui-ux-v0.15.1/guided-ui-ux.zip), or copy the whole [skill folder](../../skills/guided-ui-ux).
+1. Download [guided-ui-ux.zip](https://github.com/ahmed-samir-alayan/Guided/releases/download/guided-ui-ux-v1.0.0/guided-ui-ux.zip), or copy the whole [skill folder](../../skills/guided-ui-ux).
 2. Put the extracted `guided-ui-ux` folder in the skill directory documented by your agent. Keep `SKILL.md`, `references/`, `scripts/`, and `assets/` together.
 3. Start a fresh session or refresh skills in your agent, then ask for Guided UI/UX by name. See the [Guided installation guide](../INSTALLATION.md) for general setup.
 
@@ -51,7 +55,7 @@ Development included **26 product-and-round comparisons across 11 rounds**, cove
 
 In one recorded comparison on three products, two masked AI reviewers scored **Guided UI/UX v0.14 at 19.17/24**, **Codex without a design skill at 20.25/24**, and **[Impeccable](https://github.com/pbakaus/impeccable) v4.13.20 at 21.33/24**. The original screens averaged 13.67/24. All three setups passed the 36 task replays in that sample. The ranking is specific to those tasks and versions.
 
-For **v0.15.1**, 414 regression checks passed across 13 suites, along with a focused local browser test for RTL, keyboard input, saved-state labels, and failure feedback. Its comparative design score is still to be measured.
+Version 1 was tested with 414 regression checks across 13 suites and a local browser test for RTL, keyboard input, saved-state labels, and failure feedback. The historical comparison above used a development build.
 
 ## Author and license
 

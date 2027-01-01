@@ -13,14 +13,11 @@ Guided is a growing family of skills for working with AI agents. Each skill give
 | [**Guided Build**](docs/guided-build/README.md) | Plan, build, and verify software changes in the context of the project and the people using it. |
 | [**Guided Tour**](docs/guided-tour/README.md) | Give people help inside your product through walkthroughs, hints, checklists, and what's-new notes that fit its interface. |
 | [**Guided Decisions**](docs/guided-decisions/README.md) | Compare options, understand what could change the answer, and leave with a decision you can act on. |
-
-## Preview
-
-[**Guided UI/UX**](docs/guided-ui-ux/README.md) helps an agent audit, improve, and verify the interface and journeys in an existing product. It has its own preview download.
+| [**Guided UI/UX**](docs/guided-ui-ux/README.md) | Audit, refine, and verify existing interfaces and the tasks people use them for. |
 
 ## Get started
 
-[Download Guided Version 2](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip). Copy the skill you want into the skills directory supported by your agent, then name it in your request. The [installation guide](docs/INSTALLATION.md) explains how to set up or update any skill.
+Choose a skill above for its download and examples. The [installation guide](docs/INSTALLATION.md) explains how to set up or update a skill and links to the Guided Version 2 bundle.
 
 Each skill's page has its own guide and examples. More skills will join the family as they find a distinct job to do.
 
