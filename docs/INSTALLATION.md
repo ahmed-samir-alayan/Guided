@@ -2,8 +2,8 @@
 
 Guided skills follow the [Agent Skills format](https://agentskills.io/specification). Choose a host that supports this format and use its documented skills directory.
 
-1. Download the skill from its page below, or download the [Guided Version 2 bundle](https://github.com/ahmed-samir-alayan/Guided/releases/download/v2.0.0/guided-skills.zip) for Guided Build, Guided Tour, and Guided Decisions. Extract the ZIP.
-2. Copy the skill folder to your host's skills directory. Keep the folder name and leave `SKILL.md`, the license, and supporting files together.
+1. [Download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip) and extract it.
+2. Copy one of the three skill folders to your host's skills directory. Keep the folder name and leave `SKILL.md`, the license, and supporting files together.
 3. Open a new session or reload the host's skill list, then name the skill in your request.
 
 | Skill | Folder | Setup |
@@ -11,7 +11,6 @@ Guided skills follow the [Agent Skills format](https://agentskills.io/specificat
 | Guided Build | `reason-before-build` | [Installation guide](guided-build/INSTALLATION.md) |
 | Guided Tour | `guided-tour` | [Installation guide](guided-tour/INSTALLATION.md) |
 | Guided Decisions | `guided-decisions` | [Installation guide](guided-decisions/INSTALLATION.md) |
-| Guided UI/UX | `guided-ui-ux` | [Installation guide](guided-ui-ux/README.md#install) |
 
 ## Shell install
 

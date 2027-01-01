@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="assets/cover.png"><img src="assets/cover.webp" alt="Guided UI/UX, a skill by Eng. Ahmed Samir. Ivory and gold lettering beside a painted editorial layout on torn paper." width="100%"></a>
+  <a href="assets/cover.png"><img src="assets/cover.webp" alt="Guided UI/UX, a skill by Eng. Ahmed Samir. The same painted feature and primary action reflow between wide and narrow layouts." width="100%"></a>
 </p>
 
 <h1 align="center">Guided UI/UX</h1>
@@ -12,7 +12,9 @@
 
 Guided UI/UX gives your AI agent a repeatable workflow for improving an existing product. It starts with what someone is trying to do, keeps the product recognizable, and checks the same task after the change. Use it on an existing dashboard, storefront, mobile app, or other interface where a screen can look right and still get in the way.
 
-**Version 1** · [Release notes](CHANGELOG.md)
+**Version 1 · Prerelease** · [Release notes](CHANGELOG.md)
+
+This first public version is ready to try. Guided family admission is pending an independent blind comparison.
 
 ## What it helps with
 
