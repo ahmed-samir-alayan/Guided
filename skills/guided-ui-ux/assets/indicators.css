@@ -1,0 +1,14 @@
+/* Severity indicators: color + shape + text label, readable on light, dark and forced colors.
+   Verified with: python scripts/palette.py assets/indicators.json
+   Markup: <span class="ind" data-level="high">High</span>  (add class "solid" for a filled badge) */
+:root{--ind-low:#007d58;--ind-medium:#946200;--ind-high:#9a3b00;--ind-critical:#8c0028;--ind-low-solid:#4cc38a;--ind-low-on:#111111;--ind-medium-solid:#ffdd33;--ind-medium-on:#111111;--ind-high-solid:#e8710a;--ind-high-on:#111111;--ind-critical-solid:#b3152f;--ind-critical-on:#ffffff;}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not(.light){--ind-low:#83f0c8;--ind-medium:#ffdd33;--ind-high:#ffa25e;--ind-critical:#f4627d;}}
+:root[data-theme=dark],:root.dark{--ind-low:#83f0c8;--ind-medium:#ffdd33;--ind-high:#ffa25e;--ind-critical:#f4627d;}
+.ind{display:inline-flex;align-items:center;gap:.4em;color:var(--c);font-weight:600}
+.ind::before{content:"";flex:none;width:.75em;height:.75em;background:currentColor;clip-path:var(--shape)}
+.ind.solid{background:var(--fill);color:var(--on);border:1.5px solid var(--c);border-radius:999px;padding:.1em .65em}
+.ind[data-level=low]{--c:var(--ind-low);--fill:var(--ind-low-solid);--on:var(--ind-low-on);--shape:circle(50%)}
+.ind[data-level=medium]{--c:var(--ind-medium);--fill:var(--ind-medium-solid);--on:var(--ind-medium-on);--shape:polygon(50% 0,100% 100%,0 100%)}
+.ind[data-level=high]{--c:var(--ind-high);--fill:var(--ind-high-solid);--on:var(--ind-high-on);--shape:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ind[data-level=critical]{--c:var(--ind-critical);--fill:var(--ind-critical-solid);--on:var(--ind-critical-on);--shape:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+@media (forced-colors:active){.ind,.ind.solid{forced-color-adjust:none;background:Canvas;color:CanvasText;border-color:CanvasText}.ind::before{background:CanvasText}}
