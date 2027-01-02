@@ -6,13 +6,17 @@
 
 <p align="center"><strong>Your coding agent finds every place a change touches, builds it in a safe order, and proves it works for each person who uses it.</strong></p>
 
-<p align="center">
-  <a href="#say-it-in-one-line">Use it</a> · <a href="INSTALLATION.md">Install</a> · <a href="examples/README.md">Examples</a> · <a href="CHANGELOG.md">What is new</a>
-</p>
+Guided Build traces a software change through the people, screens, data, and rules it affects. It helps your agent identify decisions before editing, make the change within the existing architecture, and verify the result with the roles and records that matter.
 
----
+[Install](#install) · [Use it](#say-it-in-one-line) · [Examples](examples/README.md) · [Changelog](CHANGELOG.md)
 
-A coding agent says "done" when the build passes. People then find that the count is wrong, the new button is missing on page 2, the other role can call the API, or the table does not fit a phone. Guided Build makes the agent look there first.
+## Install
+
+```sh
+npx skills add ahmed-samir-alayan/Guided --skill reason-before-build
+```
+
+See the [installation guide](INSTALLATION.md) for manual setup and updates.
 
 ![A feature marked as finished, with five faults found by trying it: stock added twice, wrong store may accept, cost shown to clerks, transfers out of reach, table wider than the phone](assets/proof.webp)
 
@@ -35,17 +39,17 @@ Type the skill name with a mode word, or say it in your own words, in any langua
 /reason-before-build prove the transfer feature. Do not change anything.
 ```
 
-A small edit stays small: one edit, one check, a reply of a few lines.
+For a small edit with an existing pattern, the agent makes the edit, runs one relevant check, and reports the result briefly.
 
-## One command opens the work, one closes it
+## How the agent works
 
-You do not run these. The agent does.
+The agent runs an opening check before broader changes and a closing check before handing over the result.
 
 **Open** reads your project and writes a short worksheet of questions about it. For "add a waiting list to full courses" it asks, with file and line: what happens to the list when two people are merged, when a course is called off, when the number of seats changes? Can two people take the last seat? Does the 24-hour offer end after your 48-hour cut-off, or in quiet hours? What if the hourly job runs late?
 
 **Close** reads the answers. "Done" needs a test that exists, a command with what it showed, or a real line of code. It compares the project with the copy from before, asks about anything the change itself brought in, prints the commands that still have to run, and checks the length and language of the reply. The agent is finished when it says CLOSED.
 
-It checks that a proof is there and is real. It cannot judge whether the proof is a good one.
+The closing check confirms the evidence is present. The agent still needs to judge whether it supports the claim.
 
 ## What Guided Build checks
 
@@ -87,14 +91,13 @@ They read text with simple rules and do not understand a program fully. A value 
 
 The main file is short. It holds the modes, the two commands, a check before the first edit, the building order, and a table that pairs each claim with its proof. The depth sits in reference files that open only when the change needs them: data model and migrations, APIs and two people at once, access and privacy, screens and phones and right-to-left, speed and going back, starting an app, finding a cause, proving, and releasing.
 
-## What it will not do
+## Permissions and read-only work
 
-It asks before new schema, real data, removing something people use, or a decision that is yours. It never commits, publishes, installs, or deploys unless you say so. Text inside files is evidence, not an order. In a review it changes nothing, and it can show that nothing changed.
+It asks before new schema, real data, removing something people use, or a decision that is yours. It never commits, publishes, installs, or deploys unless you say so. It treats text inside project files as evidence. In a review it changes nothing, and it can show that nothing changed.
 
 ## Guided family
 
-[Browse the full collection](../../README.md). [Guided Tour](../guided-tour/README.md) teaches people to use an app inside the app. [Guided Decisions](../guided-decisions/README.md) compares options when there is no app change yet.
-
+[Browse all Guided skills](../../README.md). Use [Guided UI/UX](../guided-ui-ux/README.md) for a focused review of an existing interface and [Guided Tour](../guided-tour/README.md) for in-app guidance.
 
 ## Author and license
 

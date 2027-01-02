@@ -6,15 +6,23 @@
 
 <p align="center"><strong>One call you can act on, and the exact number that would change it.</strong></p>
 
-<p align="center">
-  <a href="#install">Install</a> · <a href="#what-you-can-ask">What you can ask</a> · <a href="examples/README.md">Examples</a>
-</p>
+Guided Decisions helps your agent turn a difficult choice into a recommendation you can explain and act on. It checks assumptions, compares realistic options, and shows what would change the recommendation. It also identifies the next step and who needs to approve it.
 
----
+[Install](#install) · [Try it](#try-it) · [Modes](#what-you-can-ask) · [Examples](examples/README.md)
+
+## Install
+
+```sh
+npx skills add ahmed-samir-alayan/Guided --skill guided-decisions
+```
+
+See the [installation guide](INSTALLATION.md) for manual setup. Name **Guided Decisions** when you want the skill to take the lead.
+
+## Try it
 
 You ask: "Two storage offers. We expect 180 pallets a month, maybe 90, maybe 260. Which one?"
 
-A plain comparison looks at the two offers. This skill also finds the plan that nobody listed:
+In this example, the skill finds a third option by combining the offers.
 
 | Plan | Cost for the year at 180 pallets |
 | --- | --- |
@@ -22,7 +30,7 @@ A plain comparison looks at the two offers. This skill also finds the plan that 
 | Reserve 4 blocks | 19,200 USD |
 | Pay by pallet for everything | 20,520 USD |
 
-Then it tells you what the table hides:
+The recommendation comes with the assumptions and trade-offs you need to check.
 
 - **Where it turns.** From 193 pallets a month, a fourth block pays for itself. You expect 180.
 - **What a bad year costs.** Reserved blocks stay paid. At 90 pallets this plan costs 4,140 USD more than paying by pallet.
@@ -31,7 +39,7 @@ Then it tells you what the table hides:
 
 Try the sum yourself from the skill folder: `python3 scripts/compare.py --example mix | python3 scripts/compare.py -`
 
-It starts only when you name it. A yes or no question gets a few sentences, not a report.
+For a simple yes-or-no question, you get a short answer and the next step.
 
 ## What you can ask
 
@@ -87,7 +95,7 @@ Python 3.9 or later, no packages, no network, and no hidden weights. Numbers are
 | `rate` | What 0 failures in 60 tries proves, and whether two groups really differ |
 | `sum` | Side sums, and the largest amount that still fits a limit |
 
-It proves the sums, not the inputs, so a guess stays marked as a guess. It does no interest, loan, or discounting calculations. Without Python, the agent works through the same questions by hand.
+The calculator verifies arithmetic from the values you supply. Estimates remain marked as estimates. Without Python, the agent works through the same questions by hand.
 
 A second script reads a draft before you send it: numbers with no source, promises, leaks, and length.
 
@@ -108,9 +116,7 @@ python3 scripts/check.py outcomes <your project>/.reasoned-call/decisions
 
 Memory is off until you ask for it. "Chat only" and "read only" always win.
 
-## Install
-
-Copy the whole [guided-decisions folder](../../skills/guided-decisions) into the skills directory supported by your host. Follow the [installation guide](INSTALLATION.md), then name **Guided Decisions** in your request.
+## Write your own request
 
 ```text
 Use Guided Decisions to compare the two options below.
@@ -123,13 +129,7 @@ We expect [amount], it could be [low] to [high].
 
 ## Guided family
 
-[Browse the full skill collection](../../README.md).
-
-Guided is a family of reusable guidelines for AI agents. Each skill teaches the agent what to inspect, how to handle the task, and how to check its result.
-
-- [Guided Build](../guided-build/README.md) — Evaluate and verify application changes.
-- [Guided Tour](../guided-tour/README.md) — Build walkthroughs that help people use a product.
-- **Guided Decisions** — Compare options and make evidence-backed recommendations.
+[Browse all Guided skills](../../README.md). Use [Guided Build](../guided-build/README.md) when the task includes implementing a software change.
 
 ## Author and license
 

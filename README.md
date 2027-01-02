@@ -6,14 +6,14 @@
 
 **Less guesswork for people and AI.**
 
-Guided is a collection of skills that give AI agents a clear way to approach a task and check the result. The skills help people make decisions, improve software, and learn how to use it.
+Guided gives AI agents a repeatable way to make decisions, build software, improve existing interfaces, and help people use them. Choose the skill that matches the task you want to finish.
 
 | Skill | Use it when you want to |
 | --- | --- |
 | [**Guided Build**](docs/guided-build/README.md) | Plan, implement, and verify a change that fits your project. |
 | [**Guided Tour**](docs/guided-tour/README.md) | Help people learn a task through a walkthrough, checklist, or hint inside your product. |
 | [**Guided Decisions**](docs/guided-decisions/README.md) | Compare options, test assumptions, and make a decision you can act on. |
-| [**Guided UI/UX**](docs/guided-ui-ux/README.md) · Prerelease | Improve an existing interface and verify the task people use it for. |
+| [**Guided UI/UX**](docs/guided-ui-ux/README.md) · Prerelease | Audit or improve an existing interface, then replay the task people use it for. |
 
 ## Install
 
@@ -30,7 +30,7 @@ Use Guided UI/UX to review the mobile checkout.
 Keep the current design and show where people might get stuck.
 ```
 
-The [installation guide](docs/INSTALLATION.md) has setup options, individual downloads, and update instructions.
+For a manual install, a specific skill ID, or an update, see the [installation guide](docs/INSTALLATION.md).
 
 Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan). Released under the [MIT License](LICENSE).
 

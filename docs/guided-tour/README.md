@@ -6,36 +6,30 @@
 
 <p align="center"><strong>Help people learn your app while they use it.</strong></p>
 
-<p align="center">
-  <a href="#install">Install</a> · <a href="#quick-start">Quick start</a> · <a href="examples/README.md">Examples</a>
-</p>
+Guided Tour helps your agent build walkthroughs, hints, checklists, and what's-new notes inside your product. It uses the existing interface and follows the actions people take. Your agent can then replay the guide in a browser to check that it advances at the right time.
 
----
+[Install](#install) · [Try it](#quick-start) · [Examples](examples/README.md)
 
-Your agent builds help into your product: a tour, a single hint, a setup checklist, or a short what's new. People start it themselves, do the real task, and the guide follows what they do. Then the agent walks it in a real browser before it says "done".
+## Install
+
+```sh
+npx skills add ahmed-samir-alayan/Guided --skill guided-tour
+```
+
+See the [installation guide](INSTALLATION.md) for manual setup and migration from an older copy.
 
 <p align="center">
   <img src="assets/demo.webp" alt="The demo app. A guide leads from the Record a sample button to the pH field, then to Save reading, then to the new row in the table. The language switches to Arabic while the guide is open, and everything mirrors." width="100%">
 </p>
 
-Say it the way you would say it to a colleague:
-
-```text
-/guided-tour  Show new volunteers how to save their first reading. They use phones.
-```
-
 ## What people notice
 
-| Usual tours | A guide from this skill |
+| In the product | How the guide responds |
 | --- | --- |
-| A card floats over a dimmed page | For a task, a quiet strip in the page beside the thing itself. It covers nothing, and it moves into the drawer with you |
-| Points at the first row, whatever you do | Follows the item you took, to its new place. Undo leads back |
-| One big box over the whole form | The highlight goes to the field in use, then to the button |
-| The card covers what it talks about | The card stays off the fields, open menus, calendars, and every control its text names |
-| Next, next, next, "Well done!" | It moves on when your app confirms the result. Fast people are followed, a Cancel leads back |
-| "Your report is saved" after Skip | It says so only when it is true |
-| Jumps from place to place | It glides between steps and fades when the person prefers reduced motion |
-| Breaks in Arabic | Mirrors, and switches language while it is open |
+| Someone opens a menu, calendar, or form | Places the guidance where the real controls stay usable. |
+| The item moves to another view | Follows the same item, including when the person undoes an action. |
+| A person starts early, cancels, or skips a step | Tracks the real state and reports completion when the app confirms it. |
+| Someone prefers reduced motion or switches to Arabic | Uses a quieter transition and mirrors the guide for right-to-left layouts. |
 
 ## Ask for what you need
 
@@ -70,10 +64,6 @@ You can also just describe it, in any language. If a tour is the wrong answer, f
 
 Try the [interactive demo](https://ahmed-samir-alayan.github.io/Guided/docs/guided-tour/demo/), a small bilingual app with switches that try to break the guide. To run it locally, start `python3 -m http.server` from the repository root and open `http://localhost:8000/docs/guided-tour/demo/`.
 
-## Install
-
-Copy the whole [guided-tour folder](../../skills/guided-tour) into the skill directory documented by your host. See the [installation guide](INSTALLATION.md) for setup and migration from an older copy.
-
 ## Quick start
 
 ```text
@@ -85,13 +75,7 @@ The screen and the task are enough. [More example requests](examples/README.md) 
 
 ## Guided family
 
-[Browse the full skill collection](../../README.md).
-
-Guided is a family of reusable guidelines for AI agents. Each skill teaches the agent what to inspect, how to handle the task, and how to check its result.
-
-- [Guided Build](../guided-build/README.md) — Evaluate and verify application changes.
-- **Guided Tour** — Build walkthroughs that help people use a product.
-- [Guided Decisions](../guided-decisions/README.md) — Compare options and make evidence-backed recommendations.
+[Browse all Guided skills](../../README.md). Use [Guided UI/UX](../guided-ui-ux/README.md) to improve the underlying interface or [Guided Build](../guided-build/README.md) for broader implementation.
 
 ## Author and license
 
