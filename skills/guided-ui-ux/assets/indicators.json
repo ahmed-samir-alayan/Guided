@@ -1,0 +1,60 @@
+{
+ "themes": {
+  "light": {
+   "surfaces": [
+    "#ffffff",
+    "#f4f4f5"
+   ],
+   "levels": {
+    "low": {
+     "fg": "#007d58",
+     "solid": "#4cc38a",
+     "on": "#111111"
+    },
+    "medium": {
+     "fg": "#946200",
+     "solid": "#ffdd33",
+     "on": "#111111"
+    },
+    "high": {
+     "fg": "#9a3b00",
+     "solid": "#e8710a",
+     "on": "#111111"
+    },
+    "critical": {
+     "fg": "#8c0028",
+     "solid": "#b3152f",
+     "on": "#ffffff"
+    }
+   }
+  },
+  "dark": {
+   "surfaces": [
+    "#121212",
+    "#262626"
+   ],
+   "levels": {
+    "low": {
+     "fg": "#83f0c8",
+     "solid": "#4cc38a",
+     "on": "#111111"
+    },
+    "medium": {
+     "fg": "#ffdd33",
+     "solid": "#ffdd33",
+     "on": "#111111"
+    },
+    "high": {
+     "fg": "#ffa25e",
+     "solid": "#e8710a",
+     "on": "#111111"
+    },
+    "critical": {
+     "fg": "#f4627d",
+     "solid": "#b3152f",
+     "on": "#ffffff"
+    }
+   }
+  }
+ }
+}

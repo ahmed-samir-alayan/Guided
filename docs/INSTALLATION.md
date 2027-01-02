@@ -1,16 +1,35 @@
 # Install Guided
 
-Guided skills follow the [Agent Skills format](https://agentskills.io/specification). Choose a host that supports this format and use its documented skills directory.
+Guided skills follow the [Agent Skills format](https://agentskills.io/specification).
 
-1. [Download the skills ZIP](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip) and extract it.
-2. Copy one of the three skill folders to your host's skills directory. Keep the folder name and leave `SKILL.md`, the license, and supporting files together.
-3. Open a new session or reload the host's skill list, then name the skill in your request.
+## Install with the CLI
 
-| Skill | Folder | Setup |
+With Node.js 22.20 or newer, run this from your project directory. Choose the skills and agent when prompted.
+
+```sh
+npx skills add ahmed-samir-alayan/Guided
+```
+
+To select just one skill, use its ID.
+
+```sh
+npx skills add ahmed-samir-alayan/Guided --skill guided-ui-ux
+```
+
+For the CLI's options and supported agents, see the [skills CLI documentation](https://github.com/vercel-labs/skills#quick-start).
+
+## Install manually
+
+1. Download the skill from its page below or clone this repository.
+2. Copy the entire skill folder to your agent's skill directory. Keep the folder name, `SKILL.md`, license, and supporting files together.
+3. Open a new session or reload your agent's skills, then name the skill in your request.
+
+| Skill | ID | Setup |
 | --- | --- | --- |
 | Guided Build | `reason-before-build` | [Installation guide](guided-build/INSTALLATION.md) |
 | Guided Tour | `guided-tour` | [Installation guide](guided-tour/INSTALLATION.md) |
 | Guided Decisions | `guided-decisions` | [Installation guide](guided-decisions/INSTALLATION.md) |
+| Guided UI/UX | `guided-ui-ux` | [Installation guide](guided-ui-ux/README.md#install) |
 
 ## Shell install
 
@@ -39,4 +58,4 @@ Run the following in a POSIX shell from the extracted package. The same command 
 
 ## Update or remove
 
-Keep your local edits before replacing the whole skill folder. If an older Guided Tour is installed under `guided-ui`, remove that copy after saving any edits. For a repeatable install, choose a [versioned release](https://github.com/ahmed-samir-alayan/Guided/releases).
+Keep your local edits before replacing the whole skill folder. If an older Guided Tour is installed under `guided-ui`, remove that copy after saving any edits. Each skill page links to its source or download. For a reproducible install, use a [tagged release](https://github.com/ahmed-samir-alayan/Guided/releases).

@@ -6,19 +6,31 @@
 
 **Less guesswork for people and AI.**
 
-Guided is a growing family of skills for working with AI agents. Each skill gives an agent a clear way to approach a task and check the result, whether the person asking is shipping a change, learning a product, or making a decision.
+Guided is a collection of skills that give AI agents a clear way to approach a task and check the result. The skills help people make decisions, improve software, and learn how to use it.
 
-| Skill | What it helps you do |
+| Skill | Use it when you want to |
 | --- | --- |
-| [**Guided Build**](docs/guided-build/README.md) | Plan, build, and verify software changes in the context of the project and the people using it. |
-| [**Guided Tour**](docs/guided-tour/README.md) | Give people help inside your product through walkthroughs, hints, checklists, and what's-new notes that fit its interface. |
-| [**Guided Decisions**](docs/guided-decisions/README.md) | Compare options, understand what could change the answer, and leave with a decision you can act on. |
+| [**Guided Build**](docs/guided-build/README.md) | Plan, implement, and verify a change that fits your project. |
+| [**Guided Tour**](docs/guided-tour/README.md) | Help people learn a task through a walkthrough, checklist, or hint inside your product. |
+| [**Guided Decisions**](docs/guided-decisions/README.md) | Compare options, test assumptions, and make a decision you can act on. |
+| [**Guided UI/UX**](docs/guided-ui-ux/README.md) · Prerelease | Improve an existing interface and verify the task people use it for. |
 
-## Get started
+## Install
 
-[Download Guided Version 2](https://github.com/ahmed-samir-alayan/Guided/releases/latest/download/guided-skills.zip). Copy the skill you want into the skills directory supported by your agent, then name it in your request. The [installation guide](docs/INSTALLATION.md) explains how to set up or update any skill.
+With Node.js 22.20 or newer, run this from your project directory and choose the skills and agent you use.
 
-Each skill's page has its own guide and examples. More skills will join the family as they find a distinct job to do.
+```sh
+npx skills add ahmed-samir-alayan/Guided
+```
+
+Open a new session or reload your agent's skills, then name the skill in your request.
+
+```text
+Use Guided UI/UX to review the mobile checkout.
+Keep the current design and show where people might get stuck.
+```
+
+The [installation guide](docs/INSTALLATION.md) has setup options, individual downloads, and update instructions.
 
 Made by **Eng. Ahmed Samir** · [@ahmed-samir-alayan](https://github.com/ahmed-samir-alayan). Released under the [MIT License](LICENSE).
 

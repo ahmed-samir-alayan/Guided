@@ -1,0 +1,42 @@
+# Two ways to finish the same job
+
+Use when visual excellence matters in an existing product. In Refine, try two reversible structures on a single representative screen before spreading a change. Keep the current screen as a third option. In an audit without edit permission, compare existing frames and describe any unbuilt alternative honestly. A narrow fix stays narrow.
+
+## Spend the design budget on one decision
+
+1. Write one question a person must answer while doing the task. Mark the smallest group that answers it, such as title + price + current category, or selected seats + film + total. Identify two cues that make the product recognizable. Keep a screenshot and a behavior check of the strongest existing state.
+2. Capture the current screen with realistic disposable content. Include the hard case first, such as similar names with different values, a long mixed-language title, or a selected object near the screen edge. Freeze the data, selection, zoom, viewport, scroll entry, fonts, error conditions and motion preference. Exercise the same input sequence. Let natural scrolling after input differ and record it.
+3. Make A and B answer different needs. Write what each makes easier and what it may displace. Change the dominant object, grouping or reading order. Reuse the working handlers, tokens and assets. A temporary local stylesheet or alternate template is enough. Avoid two live copies of controls, hidden downloads and duplicate IDs. Keep logical focus and reading order aligned when moving controls. Remove abandoned variants from the product.
+4. Compare the initial frame, decisive working state and first visible result at the same size. Test the tighter size, then check a wide frame. Inspect at actual scale. If budget is tight, render two small local trials at the critical state, then finish and verify the stronger one. If multiple directions were requested, protect time for both. Label incomplete or unrendered work explicitly. Never count a different tint as another layout.
+
+## Choose the right competition
+
+- **Read a history or add an entry.** Try a compact statement with aligned amounts beside a quiet form, then a short form above the history with the balance in sight. Count fully identifiable rows and check whether submit, confirmation and the changed value remain visible together. Add a fractional amount. Remove the second of two similar entries by its stable identity. Verify the exact remaining records and totals after reload. Reject an attractive false success on a failed write.
+- **Browse imagery or compare offers.** Try photo-led spreads and a compact index with thumbnails and a consistent price edge. Count complete name–price pairs at entry, inspect a portrait asset and a landscape asset, then filter from low in the list. Check the selected label, result set, image associations, order, keyboard state and clear path. Do not trade away required information to fit a count. A thumbnail that cuts off the distinctive part of the product also fails. Inspect image bytes and time to usable content.
+- **Choose on a physical map.** Try a large central map with a receipt beneath, then a selection summary adjacent to the choice. For RTL localize the reading order and isolate foreign titles and amounts. Derive coordinates from the actual venue or source of truth. Never mirror physical positions by assumption. Check opposite corners, adjacent seats and unavailable objects by identity, pointer and keyboard. Confirm the visible total for a second price and persistence. Recheck a long selection, large text and short viewport so a summary never covers the next target.
+- **Transfer to a different product.** In an editor compare document-first and tool-first. In a queue compare exception-first and scan-first. Write a concrete paired test, such as “Can I see both the selected incident and its owner while assigning it?” Use [composition](composition.md) for the relevant checks.
+
+## Make the decision falsifiable
+
+Prefer a clean review with labels hidden and left/right order reversed for a second reviewer. Ask each person or agent separately what they see first, what changed and what they would do next. Record split judgments and the source of the ratings. Use [visual excellence](visual-excellence.md) for the dimensions. A blind visual preference is evidence about appearance. Test behavior separately.
+
+Before promoting a direction, independently check the correct object, recovery, input reach, accessibility and identity. Veto a broken task or newly hidden critical state. Compare readiness and the exact interaction separately against the current version and the original. Keep cold starts separate from warm updates. Investigate slower pairs even when the median looks good. Repeat inconsistent results under quieter matching conditions and keep both sets. When speed is unresolved, keep the current path or mark the candidate provisional. Never average a hard loss away. A tie favors the simpler working option. If combining strengths, re-render and retest as a new candidate.
+
+One short decision record is enough. Name the job, retained cues, A/B hypotheses, matched frame references, verified gain, sacrifice, timing and Keep / Revise / Adopt decision. State how to undo the change. If repeating this exercise at scale, use the optional [screening helper](../scripts/directions.py). It has no browser or runtime cost in the app.
+
+## Optional offline comparison
+
+Run `python scripts/directions.py trial.json` from the skill folder. The input is one JSON object with these keys.
+
+- `profile` is the matched environment, task and dataset ID. `threshold_pct` is a preselected positive percentage below 100.
+- `control` maps at least three distinct case IDs such as narrow-arrival, narrow-working and narrow-result to distinct capture references. Add all critical cases. `choices` maps at least two alternative names to objects with `structure`, `frames` and `timing`.
+- Each structure is a distinct short description. Frames map exactly the control case IDs to objects like `{"capture":"a/working.png","outcome":true,"review":"gain","reason":"Both item and price in view"}`. Use a unique reference per capture. Outcome is true for a verified task, false for a failure or null when unknown. Review is gain, same, loss or unknown relative to control. Use loss for a critical sacrifice. Record noncritical tradeoffs in the reason.
+- Timing contains `ready` and `action`, each an array of at least five matched blocks like `{"block":"1","before":{"ok":true,"value":42},"after":{"ok":true,"value":39}}`. Use raw, lower-is-better measurements with the same unit and control for all variants. Include failed runs with ok false. See [paired comparison](../scripts/performance.py).
+
+Exit 2 means invalid evidence. Exit 1 means no alternative is ready for manual inspection. Exit 0 means at least one is eligible for inspection. Read every result. Hold a loss, investigate missing evidence or variable timing and keep the control without a gain. This helper checks declared observations only. It cannot see the images, assess taste, detect a false declaration, certify parity or authorize deployment.
+
+## If the favorite costs more
+
+Recheck the basic task against the untouched product, even if every redesign looks polished. A peer can be just as slow. Compare both the original and the stronger revision to a stripped-down trial on the same device. Keep semantics, focus ring, keyboard operation, target size, legible type and error handling. Try removing one expensive layer at a time, such as a repeated mask, texture, filter or per-item decoration. Keep recognizable detail at the group level. Avoid rewriting unchanged storage during initial rendering. Name exactly what changed together when the cause cannot be isolated.
+
+A comparison with failures only on the candidate is held. Incomplete or failed control blocks leave speed unverified. Consistent increases in at least three quarters of pairs trigger review even below the main threshold. Probe the state after the next action too. A floating Undo can cover the next duplicate. For persisted data, change an existing amount in a disposable second session between initial render and submit. Check that an unrelated entry cannot overwrite it. Deny the write on another run. Any temporary selection needs honest persistence feedback. Verify the message, the next control and the actual data after reload.
